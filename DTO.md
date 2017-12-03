@@ -27,30 +27,59 @@ Each CDP4 DTO contains 2 constructors:
 
 ## Data Model Properties
 
-Properties defined by the [[CDP4 Data Model]] are all decorated in the DTO's with the [[UmlInformation]] C# annotation providing meta-data regarding that property. In case a property is a derived property it should only be used in a `Get` operation and not with a `Set` operation. In case the setter is called on such a property an `InvalidOperationException` is thrown. The getter of a derived property is implemented in the hand-coded partial class in a method of the same name, but prefixed with the word `Get`.
-
-An example is the DTO called `PrefixedUnit` which exposes a property called `ConversionFactor`
-
-```C#
-[UmlInformation(aggregation: AggregationKind.None, isDerived: true, isOrdered: false, isNullable: false, isPersistent: false)]
-public override string ConversionFactor
-{
-    get { return this.GetDerivedConversionFactor(); }
-    set { throw new InvalidOperationException("Forbidden Set value for the derived property PrefixedUnit.ConversionFactor"); }
-}
-```
-
-The `GetDerivedConversionFactor` method is implemented in the hand-coded `PrefixedUnit` class as follows:
-
-```C#
-protected string GetDerivedConversionFactor()
-{
-    return this.Prefix == null ? string.Empty : this.Prefix.ConversionFactor;
-}
-```
+Properties defined by the [[CDP4 Data Model]] are all decorated in the DTO's with the [[UmlInformation]] C# annotation providing meta-data regarding that property. Derived properties are provided in the DTO's for completeness only, the getters and setters should not be called, an `InvalidOperationException` exception will be thrown. Derived properties are also decorated with the `XmlIgonore` C# attribute so that XML serialization frameworks of .NET ignore these properties.
 
 ## Helper methods and Properties
 
+The DTO's expose helper properties and helper methods to assist in using the DTO's in the CDP4-SDK framework. These methods and properties are described below.
+
+### IterationContainerId
+
+> Coming soon
+
+### ContainerLevelKind
+
+> Coming soon
+
+### ContainerLists
+
+> Coming soon
+
+### QuerySourceThing and RegisterSourceThing
+
+> Coming soon
+
+### Route
+
+> Coming soon
+
+### InstantiatePoco
+
+> Coming soon
+
+### Contains
+
+> Coming soon
+
+### AddContainer
+
+> Coming soon
+
+### ComputedRoute
+
+> Coming soon
+
+### GetTopContainerRoute
+
+> Coming soon
+
+### DeepClone
+
+> Coming soon
+
+### ResolveCopy and ResolveCopyReference
+
+> Coming soon
 
 
 
