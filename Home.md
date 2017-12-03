@@ -32,7 +32,7 @@ The [[RHEA Group|https://www.rheagroup.com]] also provides the [[CDP4-SDK Enterp
 ## Contributing
 
 * [[CLA]]
-* [[CONTRIBUTING]]
+* [How to contribute](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/.github/CONTRIBUTING.md)
 
 ## Other Links
 
