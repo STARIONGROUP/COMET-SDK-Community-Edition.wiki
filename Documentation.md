@@ -1,9 +1,3 @@
-## ECSS-E-TM-10-25A
-1. [Overview](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/wiki/ECSS-E-TM-10-25A)
-1. [Annex A](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/wiki/ECSS-E-TM-10-25A-Annex-A)
-1. [[Annex B]]
-1. [[Annex C]]
-
 ## CDP4Common-CE
 1. [[DTO]]
 1. [[POCO]]
@@ -33,3 +27,9 @@
 ## CDP4ServicesDal-CE
 
 ## CDP4WspDal-CE
+
+## ECSS-E-TM-10-25A
+1. [Overview](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/wiki/ECSS-E-TM-10-25A)
+1. [Annex A](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/wiki/ECSS-E-TM-10-25A-Annex-A)
+1. [[Annex B]]
+1. [[Annex C]]
