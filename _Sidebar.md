@@ -4,7 +4,7 @@
 
 ## CDP4 Data Model
 1. Overview
-2. Code Generation
+1. Code Generation
 
 ## CDP4Common-CE
 1. [[DTO]]
