@@ -3,8 +3,8 @@
 1. [[Documentation]] Overview
 
 ## CDP4 Data Model
-1. Overview
-1. Code Generation
+1. [Overview](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/wiki/CDP4-Data-Model)
+1. [[Code Generation]]
 
 ## CDP4Common-CE
 1. [[DTO]]
