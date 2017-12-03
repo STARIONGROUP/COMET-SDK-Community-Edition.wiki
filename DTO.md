@@ -1,6 +1,6 @@
 ## Introduction
 
-A **Data Transfer Object** or DTO is an object that carries data between processes. DTO's are used to transfer data between the end-user applications such as the [CDP4-IME](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition) and the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). Each class defined in [[ECSS E TM 10 25A Annex A]] is implemented, by means of code-generation and hand-coding, as a DTO and a [[POCO]]. [[ECSS E TM 10 25A Annex A]] only defines properties and no methods. Properties defined by [[ECSS E TM 10 25A Annex A]] are attributed with the [[UmlInformation]] C# annotation providing meta-data regarding that property.
+A **Data Transfer Object** or DTO is an object that carries data between processes. DTO's are used to transfer data between the end-user applications such as the [CDP4-IME](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition) and the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). Each class defined in the CDP4 Data-Model is implemented, by means of code-generation and hand-coding, as a DTO and a [[POCO]]. The CDP4 Data-Model only defines properties and no methods. Properties defined by the CDP4 Data-Model are attributed in the DTO's with the [[UmlInformation]] C# annotation providing meta-data regarding that property.
 
 ## Thing
 
@@ -8,16 +8,13 @@ In [[ECSS-E-TM-10-25A-Annex-A]] there is one abstract super class from which all
 
 The CDP4-SDK contains more concepts to facilitate Concurrent Design than are prescribed by [[ECSS E TM 10 25A Annex A]]. These extensions also derive from the `Thing` class and are processed by the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition).
 
-## TopContainer and Containment
+## Containment
 
 [[ECSS-E-TM-10-25A-Annex-A]] specifies an abstract super class called [TopContainer](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenDto/TopContainer.cs). The following definition applies to the `TopContainer` class:
 
-```
-representation of a top container
-Note 1: A concrete subclass of [TopContainer](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenDto/TopContainer.cs) must be instantiated as a singleton in a dataset. This singleton instance is the top containing object of all objects in the composite tree of objects in the dataset, and therefore also the natural first entry point for navigating to all data contained in the dataset through composite structure.
-Note 2: The revisionNumber of a [TopContainer](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenDto/TopContainer.cs) object is by definition equal to the highest _revisionNumber_ in any of its directly or indirectly contained objects. See also Thing. This enables sending a request to a persistent data store to get all new and updated objects with a _revisionNumber_ greater than a given _revisionNumber_. When a request with _revisionNumber_ equal to zero is sent, all objects contained in a [TopContainer](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenDto/TopContainer.cs) will be returned.
-```
+> Representation of a top container. A concrete subclass of [TopContainer](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenDto/TopContainer.cs) must be instantiated as a singleton in a dataset. This singleton instance is the top containing object of all objects in the composite tree of objects in the dataset, and therefore also the natural first entry point for navigating to all data contained in the dataset through composite structure.
 
+Each class in the CDP4 data-model is 
 
 ## Constructor
 
