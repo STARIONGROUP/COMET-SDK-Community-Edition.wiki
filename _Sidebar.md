@@ -3,7 +3,7 @@
 1. [[Documentation]] Overview
 
 ## CDP4 Data Model
-1. [Overview](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/wiki/CDP4-Data-Model)
+1. [[Overview|CDP4-Data-Model]]
 1. [[Code Generation]]
 
 ## CDP4Common-CE
@@ -12,9 +12,9 @@
 1. [[Cache]]
 1. [[Types]]
 1. [[Meta Data]]
-   - [[Uml Information]]
-   - [[MetaInfo Classes]]
-   - [[CDP Version]]
+   - [[Uml Information|Meta-Data#umlinformationattribute]]
+   - [[MetaInfo Classes|Meta-Data#metainfo-classes]]
+   - [[CDP Version|Meta-Data#cdp-version]]
 1. [[TypeResolver]]
 1. [[Permissions]]
 1. [[Sentinel Things]]
@@ -38,7 +38,7 @@
 ## CDP4WspDal-CE
 
 ## ECSS-E-TM-10-25A
-1. [Overview](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/wiki/ECSS-E-TM-10-25A)
-1. [Annex A](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/wiki/ECSS-E-TM-10-25A-Annex-A)
+1. [[Overview|ECSS-E-TM-10-25A]]
+1. [[Annex A|ECSS-E-TM-10-25A-Annex-A]]
 1. [[Annex B]]
 1. [[Annex C]]
