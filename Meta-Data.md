@@ -22,12 +22,9 @@ The `CDPVersion` attribute has one property called `Version`, this denotes the v
 
 The [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) make use of this attribute to return valid data to a client that makes use of the REST API. In case a client does not specify what version of the CDP4 Data Model it supports, the response will be pure [[ECSS-E-TM-10-25A Annex C.2|Annex C]]. In case the `CDPVersion` is specified, including the actual version number, those classes and properties that are a member of that version will be returned. This mechanimsm ensures that multiple implementations of the [[CDP4 Data Model]] can be used in combination in one Concurrent Design environment.
 
-
-
-
 ### MetaInfo Classes
 
-> Description coming soon
+All the classes that are part of the [[CDP4 Data Model] are implemented as a [[DTO]] and a [[POCO]]. Next to the [[DTO]]s and the [[POCO]]s, the CDP4-SDK also provides for each of these classes a `MetaInfo` Class. 
 
 
 
