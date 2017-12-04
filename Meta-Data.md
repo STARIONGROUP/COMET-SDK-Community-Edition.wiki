@@ -278,8 +278,4 @@ namespace CDP4Common.MetaInfo
 }
 
 ```
-
-
-
-
-
+These `MetaInfo` classes can be accessed by means of the [MetaDataProvider](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenMetaInfo/MetaDataProvider.cs) or the [StaticMetadataProvider](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/MetaInfo/StaticMetadataProvider.cs). The `MetaDataProvider` implements the [IMetaDataProvider](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/MetaInfo/IMetaDataProvider.cs) interface and should be used in combination with a Dependency Injection Framework such as Autofac or MEF. The `StaticMetadataProvider` exposes the same functionality as static class and should be used when a Dependency Injection Framework is not available.
