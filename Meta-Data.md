@@ -16,7 +16,14 @@ The `UmlInformationAttribute` can be used with reflection to extract all attribu
 
 ### CDP Version
 
-The [[CDP4 Data Model]] is in essence an extension of [[ECSS-E-TM-10-25]]
+The [[CDP4 Data Model]] is in essence an extension of [[ECSS-E-TM-10-25A]]. It includes extra classes and properties on existing classes that extend the data model based on experience gained in the last 10+ years with CDP3. The properties and classes in the data model that are extensions of [[ECSS-E-TM-10-25A]] are decorated with the [CDPVersionAttribute](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Attributes/CDPVersionAttribute.cs).
+
+The `CDPVersion` attribute has one property called `Version`, this denotes the version of the data-model that the extension (a class or a property) is a member of. 
+
+The [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) make use of this attribute to return valid data to a client that makes use of the REST API. In case a client does not specify what version of the CDP4 Data Model it supports, the response will be pure [[ECSS-E-TM-10-25A Annex C.2|Annex C]]. In case the `CDPVersion` is specified, including the actual version number, those classes and properties that are a member of that version will be returned. This mechanimsm ensures that multiple implementations of the [[CDP4 Data Model]] can be used in combination in one Concurrent Design environment.
+
+
+
 
 ### MetaInfo Classes
 
