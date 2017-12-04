@@ -24,7 +24,7 @@ The [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-
 
 ### MetaInfo Classes
 
-All the classes that are part of the [[CDP4 Data Model]] are implemented as a [[DTO]]s and a [[POCO]]s. Next to the [[DTO]]s and the [[POCO]]s, the CDP4-SDK also provides for each of these classes a `MetaInfo` Class. The `MetaInfo` classes provide helper methods that would otherwise require a lot of reflection which would make any implementation slow. These helper methods are used by the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) to determine how the database needs to be queried in an optimal way.
+All the classes that are part of the [[CDP4 Data Model]] are implemented as a [[DTO]]s and a [[POCO]]s. Next to the [[DTO]]s and the [[POCO]]s, the CDP4-SDK also provides for each of these classes a `MetaInfo` Class. The `MetaInfo` classes provide helper methods that would otherwise require a lot of reflection which would make any implementation slow. These helper methods are used by the [[CDP4JsonSerializer]] and the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) to determine how the database needs to be queried in an optimal way.
 
 Each [[CDP4 Data Model]] class is represented by an Interface that adheres to the following naming convention:
 
