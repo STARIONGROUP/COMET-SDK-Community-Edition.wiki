@@ -12,7 +12,7 @@ The [UmlInformationAttribute](https://github.com/RHEAGROUP/CDP4-SDK-Community-Ed
   - **IsNullable**: A value that indicates whether the property is `nullable`
   - **IsPersistent**: A value that indicates whether the property is `persistent`. Persistent properties are stored by a server implementation, non-persistent properties are not stored by a server implementation and are only used client-side.
 
-
+The `UmlInformationAttribute` can be used with reflection to extract all attributes that are decorated with this attribute. In combination with [LINQ](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/linq/) developers can query specific attributes and operate on them. It also provide a self-documenting mechanism for the [[DTO]] and [[POCO]] classes. For Example: the fact that a property is persisted by the server or not is now also apparent from the code in the CDP4-SDK.
 
 ### MetaInfo Classes
 
