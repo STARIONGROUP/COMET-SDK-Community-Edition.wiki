@@ -14,12 +14,13 @@ The [UmlInformationAttribute](https://github.com/RHEAGROUP/CDP4-SDK-Community-Ed
 
 The `UmlInformationAttribute` can be used with reflection to extract all attributes that are decorated with this attribute. In combination with [LINQ](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/linq/) developers can query specific attributes and operate on them. It also provide a self-documenting mechanism for the [[DTO]] and [[POCO]] classes. For Example: the fact that a property is persisted by the server or not is now also apparent from the code in the CDP4-SDK.
 
+### CDP Version
+
+The [[CDP4 Data Model]] is in essence an extension of [[ECSS-E-TM-10-25]]
+
 ### MetaInfo Classes
 
 > Description coming soon
 
-### CDP Version
-
-> Description coming soon
 
 
