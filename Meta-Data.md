@@ -4,7 +4,15 @@ The CDP4-SDK provides different means to use and inspect the structure of the [[
 
 ### UmlInformationAttribute
 
-> Description coming soon
+The [UmlInformationAttribute](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Attributes/UmlInformationAttribute.cs) is used to decorate properties of [[CDP4 Data Model]] classes with information derived from the UML model. The `UmlInformationAttribute` has the following properties:
+
+  - Aggregation: Specification of the `AggregationKind` which has as possible values `None`, `Shared`, and `Composite`
+  - IsOrdered: A value that indicates whether the property is `ordered`. Ordered properties are encapsulated by the [OrderedItem](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/3a39211b174fb266d63adfe2d793352b7f372a8e/CDP4Common/Types/OrderedItem.cs) class that makes use of a key/value pair to maintain the order.
+  - IsDerived: A value that indicates whether the property is `derived`. Derived properties are included on the [[DTO]] classes for completeness but will throw an `InvalidOperation` exception when called. The [[POCO]] classes also contain the derived properties, where the getter is hand-coded in a partial class.
+  - IsNullable: A value that indicates whether the property is `nullable`
+  - IsPersistent: A value that indicates whether the property is `persistent`. Persistent properties are stored by a server implementation, non-persistent properties are not stored by a server implementation and are only used client-side.
+
+
 
 ### MetaInfo Classes
 
