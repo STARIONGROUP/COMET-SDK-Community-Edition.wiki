@@ -27,7 +27,7 @@ Each CDP4 DTO contains 2 constructors:
 
 ## Data Model Properties
 
-Properties defined by the [[CDP4 Data Model]] are all decorated in the DTO's with the [[UmlInformation|Meta-Data#umlinformationattribute]] C# annotation providing meta-data regarding that property. Derived properties are provided in the DTO's for completeness only, the getters and setters should not be called, an `InvalidOperationException` exception will be thrown. Derived properties are also decorated with the `XmlIgonore` C# attribute so that XML serialization frameworks of .NET ignore these properties.
+Properties defined by the [[CDP4 Data Model]] are all decorated in the DTO's with the [[UmlInformation|Meta-Data#umlinformationattribute]] C# annotation providing meta-data regarding that property as well as the [DataMember](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=netframework-4.7.1) attribute. Derived properties are provided in the DTO's for completeness only, the getters and setters should not be called, an `InvalidOperationException` exception will be thrown. Derived properties are also decorated with the `XmlIgonore` C# attribute so that XML serialization frameworks of .NET ignore these properties.
 
 ## Helper methods and Properties
 
