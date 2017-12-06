@@ -19,6 +19,8 @@ The containment tree is expressed in the [[CDP4 Data Model]] by means of [compos
   - the `PropertyName` that specifies the name of the property that contains the decorated class.
 A class in the [[CDP4 Data Model]] will always only be contained by 1 other class in the [[CDP4 Data Model]].
 
+Read more about containment [[here|CDP4-Data-Model#containment]].
+
 ## Constructor
 
 Each CDP4 DTO contains 2 constructors:
