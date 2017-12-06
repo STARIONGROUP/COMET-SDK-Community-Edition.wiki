@@ -13,7 +13,7 @@ The JSON REST API is a particular flavor of REST. Two HTTP verbs are supported: 
 
 ### GET requests
 
-In order to retrieve data from a server a GET request must be performed. A GET request is performed along the [[containment hierarchy|CDP4-Data-Model#containment]] specified by Annex A. Annex A provides two so-called `TopContainer` classes, the `SiteDirectory` and `EngineeringModel`. The GET requests can only be performed on either the `SiteDirectory` and `EngineeringModel` URI's. The subsequent parts of the URI follow the [[aggregate composition|CDP4-Data-Model#containment]] properties of Annex A. To GET a specific `Thing` the unique identifier, represented by the `{iid}` token, needs to be specified as well.
+In order to retrieve data from a server a GET request must be performed. A GET request is performed along the [[containment hierarchy|CDP4-Data-Model#containment]] specified by Annex A. Annex A provides two so-called `TopContainer` classes, the `SiteDirectory` and `EngineeringModel`. The GET requests can only be performed on either the `SiteDirectory` and `EngineeringModel` URI's. The subsequent parts of the URI follow the [[aggregate composition|CDP4-Data-Model#containment]] properties of Annex A. To GET a specific `Thing` the unique identifier, represented by the `{iid}` token, needs to be specified as well. The `{iid}` token must be a valid [UUID](http://www.ietf.org/rfc/rfc4122.txt) version 4.
 
 | nr. | Method | Request | Notes |
 |---- | ------ | ----- | ------- |
