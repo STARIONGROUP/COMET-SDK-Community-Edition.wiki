@@ -14,7 +14,7 @@ The [[CDP4 Data Model]] contains more concepts to facilitate Concurrent Design t
 
 > Representation of a top container. A concrete subclass of [TopContainer](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenDto/TopContainer.cs) must be instantiated as a singleton in a dataset. This singleton instance is the top containing object of all objects in the composite tree of objects in the dataset, and therefore also the natural first entry point for navigating to all data contained in the dataset through composite structure.
 
-The containment tree is expressed in the [[CDP4 Data Model]] by means of [composite aggregation](https://en.wikipedia.org/wiki/Class_diagram#Aggregation). Classes that are contained by another class in the [[CDP4 Data Model]] are decorated by the [[Container]] C# attribute. The [[Container]] attribute has 2 properties:
+The containment tree is expressed in the [[CDP4 Data Model]] by means of [composite aggregation](https://en.wikipedia.org/wiki/Class_diagram#Aggregation). Classes that are contained by another class in the [[CDP4 Data Model]] are decorated by the [[Container|meta-data#ContainerAttribute]] C# attribute. The [[Container|meta-data#ContainerAttribute]] attribute has 2 properties:
   - the `ClassType` that specifies the `Type` of the container,
   - the `PropertyName` that specifies the name of the property that contains the decorated class.
 A class in the [[CDP4 Data Model]] will always only be contained by 1 other class in the [[CDP4 Data Model]].
