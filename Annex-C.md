@@ -13,7 +13,7 @@ The JSON REST API is a particular flavor of REST. Two HTTP verbs are supported: 
 
 ### GET requests
 
-In order to retrieve data from a server a GET request must be performed. A GET request is performed along the [[containment hierarchy|CDP4-Data-Model#containment]] specified by Annex A. 
+In order to retrieve data from a server a GET request must be performed. A GET request is performed along the [[containment hierarchy|CDP4-Data-Model#containment]] specified by Annex A. Annex A provides two so-called `TopContainer` classes, the `SiteDirectory` and `EngineeringModel`. The GET requests can only be performed on either the `SiteDirectory` and `EngineeringModel` URI's. The subsequent parts of the URI follow the aggregate composition properties of Annex A.
 
 > More information coming soon
 
