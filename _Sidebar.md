@@ -3,7 +3,10 @@
 1. [[Documentation]] Overview
 
 ## CDP4 Data Model
-1. [[Overview|CDP4-Data-Model]]
+1. [[The Data Model|CDP4-Data-Model]]
+   - [[Introduction|CDP4-Data-Model#Introduction]]
+   - [[Containment|CDP4-Data-Model#Containment]]
+   - [[Annex-A Extensions|CDP4-Data-Model#ECSS-E-TM-10-25A-Annex-A Extensions]]
 1. [[Code Generation]]
 
 ## CDP4Common-CE
