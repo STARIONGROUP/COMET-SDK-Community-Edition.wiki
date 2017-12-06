@@ -1,6 +1,6 @@
 ## Introduction
 
-**ECSS-E-TM-10-25A Annex C** specifies the implementation technology that is required to exchange data that complies with the data model specified in [[ECSS-E-TM-10-25A Annex A|ECSS-E-TM-10-25A-Annex-A]]. Annex C prescribes 2 technologies that need to be supported by an implementation for it to be fully compliant with ECSS-E-TM-10-25A:
+**ECSS-E-TM-10-25A Annex C** specifies the implementation technology that is required to exchange data that complies with the data model specified in [[ECSS-E-TM-10-25A Annex A|ECSS-E-TM-10-25A-Annex-A]]. Annex C prescribes 2 technologies that need to be supported by an implementation for it to be fully compliant with [ECSS-E-TM-10-25A](http://ecss.nl/hbstms/ecss-e-tm-10-25a-engineering-design-model-data-exchange-cdf-20-october-2010/):
 
 * [[JSON REST API|Annex-C#json-rest-api]]
 * [[JSON Exchange File Format|Annex-C#file-based-exchange]]
