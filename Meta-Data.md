@@ -2,6 +2,10 @@
 
 The CDP4-SDK provides different means to use and inspect the structure of the [[CDP4 Data Model]]. This can be useful for serialization and deserialization purposes, but also for the construction of the full object graph based on the [[POCO]] classes. Two mechanisms are provided for this purpuse. The `UmlInformationAttribute` C# attribute and the `MetaInfo` classes.
 
+### ContainerAttribute
+
+> More information coming soon
+
 ### UmlInformationAttribute
 
 The [UmlInformationAttribute](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Attributes/UmlInformationAttribute.cs) is used to decorate properties of [[CDP4 Data Model]] classes with information derived from the UML model. The `UmlInformationAttribute` has the following properties:
