@@ -10,7 +10,7 @@ Containment, or composite aggregation, is an important aspect of the [[CDP4 Data
 
 > EngineeringModel: An Engineering Model represents a Concurrent Design activity or project that is performed on a Concurrent Design repository. It contains concepts to capture the problem specification, e.g. the requirements, and the solution, e.g. a parametric architecture. 
 
-The [[DTO] and [[POCO]] classes expose methods to interact with this containment hierarchy or `route`. The route of an object starts at a `TopContainer`, either `SiteDirectory` or `EngineeringModel`, and follows the properties that express an `aggregate composition` relationship. An example:
+The [[DTO]] and [[POCO]] classes expose methods to interact with this containment hierarchy or `route`. The route of an object starts at a `TopContainer`, either `SiteDirectory` or `EngineeringModel`, and follows the properties that express an `aggregate composition` relationship. An example:
 
 > An `Email Address` is contained by a `Person`. A `Person` is in turn contained by the `SiteDirectory`. The route is expressed as follows: `SiteDirectory\{iid}\person\{iid}\email\{iid}`
 
