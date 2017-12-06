@@ -2,6 +2,20 @@
 
 The CDP4 Data Model is a UML model that contains the concepts and their relationships that are used to perform Concurrent Design. The CDP4 Data Model is derived from [[ECSS-E-TM-10-25A-Annex-A]]. Due to the fact that the CDP4 Data Model is a pure extension of [[ECSS-E-TM-10-25A-Annex-A]] the implementations of it are 100% interoperable with other [[ECSS-E-TM-10-25A-Annex-A]] implementations. The [CDP4-SDK](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition), the [CDP4 Desktop Application](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition) and the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) are all implementations of the CDP4 Data Model.
 
+## Containment
+
+Containment, or composite aggregation, is an important aspect of the [[CDP4 Data Model]]. All concrete classes, and most abstract classes, are accessible via the so-called containment hierarchy. This mechanism is supported in the CDP4-SDK, but also provides the mechanism to access data via the REST API that is described in [[Annex C]]. The [[CDP4 Data Model]] is partitioned along 2 containment hierarchies starting at [SiteDirectory](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/SiteDirectory.cs) and [EngineeringModel](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/EngineeringModel.cs). Both the `SiteDirectory` class and the `EngineeringModel` class derive from the abstract super class [[TopContainer|https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/TopContainer.cs]].
+
+> `SiteDirectory`: The Site-Directory is a singleton that represents an instance of one Concurrent Design repository, e.g. the [[CDP4 Web Services]]. It contains all the information regarding the different Engineering Models, Reference Data and users that exist in that repository.
+
+> EngineeringModel: An Engineering Model represents a Concurrent Design activity or project that is performed on a Concurrent Design repository. It contains concepts to capture the problem specification, e.g. the requirements, and the solution, e.g. a parametric architecture. 
+
+The [[DTO] and [[POCO]] classes expose methods to interact with this containment hierarchy or `route`. The route of an object starts at a `TopContainer`, either `SiteDirectory` or `EngineeringModel`, and follows the properties that express an `aggregate composition` relationship. An example:
+
+> An `Email Address` is contained by a `Person`. A `Person` is in turn contained by the `SiteDirectory`. The route is expressed as follows: `SiteDirectory\{iid}\person\{iid}\email\{iid}`
+
+Note that this route contains the `{iid}` symbol. This is the unique identifier of the object. Also not that only `SiteDirectory` is Capitalized, all the other parts of the route are in lower-case only.
+
 ## ECSS-E-TM-10-25A-Annex-A Extensions
 
 The following paragraphs provide a high-level overview of the concepts that are added to the CDP4 Data Model as extensions of [[ECSS-E-TM-10-25A-Annex-A]]. These extensions are based on concepts used in the CDP3, the [RHEA Group](https://www.rheagroup.com) Concurrent Design Platform that the CDP4 is an evolution of.
