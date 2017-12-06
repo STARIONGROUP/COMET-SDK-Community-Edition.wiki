@@ -1,9 +1,11 @@
 ## Introduction
 
-**ECSS-E-TM-10-25A Annex C** specifies the implementation technology in order to exchange data that complies with the data model specified in [[ECSS-E-TM-10-25A Annex A|ECSS-E-TM-10-25A-Annex-A]]. Annex C contains prescribes 2 technologies that need to be supported by an implementation for it to be fully compliant with ECSS-E-TM-10-25A:
+**ECSS-E-TM-10-25A Annex C** specifies the implementation technology that is required to exchange data that complies with the data model specified in [[ECSS-E-TM-10-25A Annex A|ECSS-E-TM-10-25A-Annex-A]]. Annex C prescribes 2 technologies that need to be supported by an implementation for it to be fully compliant with ECSS-E-TM-10-25A:
 
 * [[JSON REST API|Annex-C#json-rest-api]]
 * [[JSON Exchange File Format|Annex-C#file-based-exchange]]
+
+The CDP4 is fully compliant with the standard. The CDP4-SDK can be used to create applications client and server side that implement the [[JSON REST API|Annex-C#json-rest-api]]. It also provides an implementation of to read from and write a file that conforms to the [[JSON Exchange File Format|Annex-C#file-based-exchange]]. The CDP4 Desktop application can communicate with a [[JSON REST API|Annex-C#json-rest-api]], of which the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) are an implementation. The [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) can export data to a [[JSON Exchange File Format|Annex-C#file-based-exchange]] and can be seeded from a [[JSON Exchange File Format|Annex-C#file-based-exchange]].
 
 ## JSON REST API
 
