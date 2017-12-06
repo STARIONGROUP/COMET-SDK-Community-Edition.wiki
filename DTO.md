@@ -35,45 +35,24 @@ Properties defined by the [[CDP4 Data Model]] are all decorated in the DTO's wit
 
 The DTO's expose helper properties and helper methods to assist in using the DTO's in the CDP4-SDK framework. These methods and properties are described below.
 
-### IterationContainerId
+### Containment and Routes 
+
+1. IterationContainerId
+1. ContainerLevelKind
+1. ContainerLists
+1. Contains
+1. Route
+1. AddContainer
+1. GetTopContainerRoute
+1. ComputedRoute
 
 > Coming soon
 
-### ContainerLevelKind
+### POCO
 
-> Coming soon
-
-### ContainerLists
-
-> Coming soon
-
-### QuerySourceThing and RegisterSourceThing
-
-> Coming soon
-
-### Route
-
-> Coming soon
-
-### InstantiatePoco
-
-> Coming soon
-
-### Contains
-
-> Coming soon
-
-### AddContainer
-
-> Coming soon
-
-### ComputedRoute
-
-> Coming soon
-
-### GetTopContainerRoute
-
-> Coming soon
+1. InstantiatePoco: used to instantiate a [[POCO]] on the basis of a [[DTO]]. All the value properties of the POCO are set to the value properties of the [[DTO].
+1. RegisterSourceThing: When a [[POCO]] is transformed into a [[DTO]] the `RegisterSourceThing` function is used to register the source [[POCO]] with the [[DTO]].
+1. QuerySourceThing: returns the [[POCO]] that was registered with the [[DTO]] using the `RegisterSourceThing` function.
 
 ### DeepClone
 
@@ -81,9 +60,4 @@ The DTO's expose helper properties and helper methods to assist in using the DTO
 
 ### ResolveCopy and ResolveCopyReference
 
-> Coming soon
-
-
-
-  
-
+The `ResolveCopy` and `ResolveCopyReference` helper methods are convenience methods used by the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). These should not be used by API developers. These methods are planned to be removed from the CDP4-SDK and moved to the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) project.
