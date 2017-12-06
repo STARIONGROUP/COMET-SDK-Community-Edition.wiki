@@ -11,6 +11,8 @@
 
 The JSON REST API is a particular flavor of REST. Two HTTP verbs are supported: **GET** and **POST**, DELETE, PUT and PATCH are not supported. GET requests are used to retrieve data. POST requests are used to create, update and delete data; multiple operations are supported in one POST request, allowing an API user to add, update and delete different objects with one request.
 
+> More information coming soon
+
 ## JSON Exchange File Format
 
 > More information coming soon
