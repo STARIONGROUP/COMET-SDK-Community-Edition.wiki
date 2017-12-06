@@ -2,7 +2,7 @@
 
 A **Plain Old CLR Object** or POCO is an object that is a constituent of a de-referenced object graph. POCO's are used in  end-user applications such as the [CDP4-IME](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition) where the full object graph is used to represent information to the end-user and to implement business logic of end-user applications. Each class defined in the CDP4 Data-Model is implemented, by means of code-generation and hand-coding, as a POCO and a [[DTO]]. All POCO's are code-generated as `partial` classes in the `AutoGenPoco` solution folder. Hand-coded logic is coded in class files with the same namespace and name in the `Poco` solution folder.
 
-In the CDP4-SDK [[DTO]] instances are converted to [[POCO]] instances where properties of the [[DTO]]s that represent relationships, implemented as unique identifiers, are transformed into actual pointers to other [[POCO]] instances that match those unique identifiers.
+In the CDP4-SDK [[DTO]] instances are converted to [[POCO]] instances where properties of the [[DTO]]s that represent relationships, implemented as unique identifiers, are transformed into actual pointers to other [[POCO]] instances that match those unique identifiers. [[POCO]]s are stored in the [[Cache]] for _easy access_, and to compute updates to these objects by means of comparing the cached object and a temporary [[POCO]] that is updated by means of GUI interaction. 
 
 ## Data Model Properties
 
