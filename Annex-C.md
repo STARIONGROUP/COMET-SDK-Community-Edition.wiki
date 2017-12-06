@@ -24,6 +24,18 @@ In order to retrieve data from a server a GET request must be performed. A GET r
 | [5] | GET an `EngineeringModel` specified by its unique identifier | http[s]://cdp4services-public.rheagroup.com/EngineeringModel/{iid} | - | 
 | [6] | GET the `Iteration` object, specified by its unique identifier, that is contained by the specified `EngineeringModel` |  http[s]://cdp4services-public.rheagroup.com/EngineeringModel/{iid}/iteration/{iid} | Note that `iteration` is a property of the `EngineeringModel` and that it is provided with lower-case. | 
 
+The result of a GET request is JSON array of JSON objects that represent ECSS-E-TM-10-25 Annex A objects. The `ClassKind` property of the `Thing` class denotes its type and is used for serialization and deserialization purposes.
+
+Annex C also supports query parameters. These query parameters are used to either narrow or widen the scope of the expected result. The following query parameters are supported and may be used in combination, unless specified otherwise:
+
+| parameter | value | description | Combination | 
+| --------- | ----- | ----------- | ----------- | 
+| revisionNumber | an integer value greater than or equal to zero | Returns the set of all objects contained by the object specified in the URI, that have a revisionNumber that is greater than the given value. This enables getting the net change of objects since a previous revision. Note: Specifying revisionNumber=0 is equivalent to specifying extent=deep. | revisionNumber=n may only be used as a single query parameter, no combination with other query parameters shall be allowed nor supported. | 
+| extent | `shallow` (default value) or `deep` | when deep is specified the requested object including all the objects contained by it along the complete containment tree  | includeReferenceData, includeAllContainers, includeFileData |
+| includeReferenceData | `false` (default value) or `true` | For a request on a SiteDirectory return all contained reference data objects. For a request on an EngineeringModel return all reference data objects from the chain of required *ReferenceDataLibrary objects referenced by that EngineeringModel, as defined through the requiredRdl properties. Be aware that the reference data will come from the SiteDirectory database. | extent, includeAllContainers, includeFileData |
+| includeAllContainers | `false` (default value) or `true` | In addition to the requested object, return all containers in the containing composite structure from the lowest level specified in the URI up to the top container. | extent, includeReferenceData, includeFileData |
+| includeFileData | `false` (default value) or `true` | In addition to the requested object(s), return all data associated with FileRevision objects (i.e. file content) in the (multi-part) reply. | extent, includeReferenceData, includeAllContainers |
+
 > More information coming soon
 
 ### POST requests
