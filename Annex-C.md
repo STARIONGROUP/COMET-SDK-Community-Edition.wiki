@@ -9,7 +9,19 @@
 
 ## JSON REST API
 
-The JSON REST API is a particular flavor of REST. Two HTTP verbs are supported: **GET** and **POST**, DELETE, PUT and PATCH are not supported. GET requests are used to retrieve data. POST requests are used to create, update and delete data; multiple operations are supported in one POST request, allowing an API user to add, update and delete different objects with one request.
+The JSON REST API is a particular flavor of REST. Two HTTP verbs are supported: **GET** and **POST**, _DELETE_, _PUT _and _PATCH_ are not supported. GET requests are used to retrieve data. POST requests are used to create, update and delete data; multiple operations are supported in one POST request, allowing an API user to add, update and delete different objects with one request.
+
+### GET requests
+
+In order to retrieve data from a server a GET request must be performed. A GET request is performed along the [[containment hierarchy|CDP4-Data-Model#containment]] specified by Annex A. 
+
+> More information coming soon
+
+### POST requests
+
+> More information coming soon
+
+### Side Effects
 
 > More information coming soon
 
