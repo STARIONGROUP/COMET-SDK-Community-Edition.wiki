@@ -50,9 +50,9 @@ The DTO's expose helper properties and helper methods to assist in using the DTO
 
 ### POCO
 
-1. InstantiatePoco: used to instantiate a [[POCO]] on the basis of a [[DTO]]. All the value properties of the POCO are set to the value properties of the [[DTO].
-1. RegisterSourceThing: When a [[POCO]] is transformed into a [[DTO]] the `RegisterSourceThing` function is used to register the source [[POCO]] with the [[DTO]].
-1. QuerySourceThing: returns the [[POCO]] that was registered with the [[DTO]] using the `RegisterSourceThing` function.
+1. **InstantiatePoco**: used to instantiate a [[POCO]] on the basis of a [[DTO]]. All the value properties of the POCO are set to the value properties of the [[DTO]].
+1. **RegisterSourceThing**: When a [[POCO]] is transformed into a [[DTO]] the `RegisterSourceThing` function is used to register the source [[POCO]] with the [[DTO]].
+1. **QuerySourceThing**: returns the [[POCO]] that was registered with the [[DTO]] using the `RegisterSourceThing` function.
 
 ### DeepClone
 
