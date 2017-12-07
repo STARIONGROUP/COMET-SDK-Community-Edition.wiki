@@ -14,3 +14,15 @@ The `Key` of ConcurrentDictionary is a Tuple of `Guid`, the `Value` is a `Lazy<T
 
 ## Notes on using the ConcurrentDictionary
 
+To maintain performance of the `ConcurrentDictionary` it is important to limit the use of methods that **acquire** all locks on the `ConcurrentDictionary`. The following operations in the dictionary cause it to acquire **all the locks** and should be avoided:
+
+* Count, IsEmpty properties
+* Keys, Values properties (which create a snapshot of the dictionary keys/values)
+* CopyTo (explicit ICollection implementation)
+* Clear
+* ToArray
+
+These functionality provided by these methods can be implemented using alternative strategies: 
+
+* Instead of `dictionary.Count()` use `dictionary.Skip(0).Count()`
+* Instead of `Keys` and `Values` properties use a LINQ select like this: `dictionary.Select(item => item.Key)`
