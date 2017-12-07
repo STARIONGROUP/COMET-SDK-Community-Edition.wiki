@@ -35,11 +35,11 @@
 
 ## CDP4Dal-CE
 
-1. Session
-1. Assembler
-1. CDPMessageBus
-1. IDal and Dal
-1. DalExportAttribute
+1. [[Session]]
+1. [[Assembler]]
+1. [[CDPMessageBus]]
+1. [[Dal]]
+1. [[DalExportAttribute]]
 
 ## CDP4JsonFileDal-CE
 
