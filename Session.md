@@ -1,0 +1,1 @@
+The `Session` class is the core class of the CDP4-SDK for API developers that wish to develop C# applications that need to interface with ECSS-E-TM-10-25A [[Annex C]]. It provides a layer of abstraction exposes the following methods that can be used to Create, Read, Update and Delete objects from an [[Annex C]] data-source.
