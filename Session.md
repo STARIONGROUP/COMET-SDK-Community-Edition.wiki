@@ -6,14 +6,14 @@ The [Session](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/maste
 
 The `Session` class implements the [ISession](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Dal/ISession.cs) interface that exposes the following core methods:
 
-| method  | description | async support |
-| ------- | ----------- | ------------- |
-| Open    | Open a connection to a data-source | x |
-| Read    | Read `Things` from a data-source | x |
-| Write   | Write updates to `Things` to a data-source | x |
-| Refresh | Update the [[Cache]] with updated `Things` from a data-source | x |
-| Reload  | Reload all `Things` from a data-source for all _open_ `TopContainers` | x |
-| Close   | Close the connection to a data-source and clear the [[Cache]] | - |
+| method  | description | async |
+| ------- | ----------- | ----- |
+| Open    | Open a connection to a data-source | y |
+| Read    | Read `Things` from a data-source | y |
+| Write   | Write updates to `Things` to a data-source | y |
+| Refresh | Update the [[Cache]] with updated `Things` from a data-source | y |
+| Reload  | Reload all `Things` from a data-source for all _open_ `TopContainers` | y |
+| Close   | Close the connection to a data-source and clear the [[Cache]] | n |
 
 The `ISession` interface exposes more convenience methods that are explained in the following sections.
 
