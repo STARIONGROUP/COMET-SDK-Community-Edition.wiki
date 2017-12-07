@@ -2,6 +2,10 @@
 
 The [Session](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Dal/Session.cs) class is the core class of the CDP4-SDK for API developers that wish to develop C# applications that need to interface with ECSS-E-TM-10-25A [[Annex C]]. It provides a layer of abstraction that exposes the following methods that can be used to Create, Read, Update and Delete objects from an [[Annex C]] data-source. 
 
+## Credentials
+
+The [Credentials](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Dal/DAL/Credentials.cs) class is used to capture information required to connect to a data-source. It carries the username, password and URI of the data-source. The `Credentials` are used to instantiate a `Sesssion` object and cannot be changed while the `Session` is active.
+
 ## ISession interface
 
 The `Session` class implements the [ISession](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Dal/ISession.cs) interface that exposes the following core methods:
@@ -17,7 +21,30 @@ The `Session` class implements the [ISession](https://github.com/RHEAGROUP/CDP4-
 
 The `ISession` interface exposes more convenience methods that are explained in the following sections.
 
+### Session Constructor
+
+> more information coming soon
+
 ### Open
 
+> more information coming soon
 
+### Read
 
+> more information coming soon 
+
+### Write
+
+> more information coming soon 
+
+### Refresh
+
+> more information coming soon 
+
+### Reload
+
+> more information coming soon 
+
+### Close
+
+> more information coming soon 
