@@ -10,7 +10,13 @@ The CDP4 cache is implemented using the [ConcurrentDictionary](https://docs.micr
 ConcurrentDictionary<Tuple<Guid, Guid?>, Lazy<Thing>> cache
 ```
  
-The `Key` of ConcurrentDictionary is a Tuple of `Guid`, the `Value` is a `Lazy<Thing>`.
+The `Key` of ConcurrentDictionary is a Tuple of `Guid` and `Guid?`, the `Value` is a `Lazy<Thing>`. The first key of the `Tuple` is the unique identifier of the cached `Thing`. The second key of the `Tuple` is the unique identifier of the `Iteration` that the `Thing` may be contained by. If the `Thing` is not in the containment tree of an `Iteration` this `Guid?` is `null`. 
+
+> An `Iteration` in an `EngineeringModel` is a snapshot of the state of the design at a certain point in time. When a `Iteration` is created all the data is copied from an existing `Iteration` to a new `Iteration`. All the unique identifiers of the objects in the `Iteration` are maintained. Therefore the same object (Thing) may exist in multiple `Iteration`s with the same unique identifier. The CDP4-SDK Cache provides the capability to store data from multiple `Iteration`s of the same `EngineeringModel`. To distinguish between these objects the `Key` of the `ConcurrentDictionary` is the combination of the unique identifier of the `Thing` and the container `Iteration`.
+
+## Atomicity (execution protection)
+
+An operation acting on shared memory is atomic if it completes in a single step relative to other threads. Despite being thread-safe, the code executed by delegates of `AddOrUpdate` and `GetOrAdd` methods of the `ConcurrentDictionary` is not subject to the atomicity of the operation. To solve that issue we use `Lazy<T>` types as `Value` of the `ConcurrentDictionary`. Although in this case we are using `Lazy<T>` mainly to ensure operation atomicity while working with the `ConcurrentDictionary`, deferring the creation of an object until it is first used also improves performance, avoids wasteful computation, and reduces program memory requirements.
 
 ## Notes on using the ConcurrentDictionary
 
