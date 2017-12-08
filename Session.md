@@ -36,6 +36,20 @@ var session = new Session(dal, credentials);
 
 The `Open` method connects to the data-source and requests data from the `SiteDirectory` route provided by the [[Annex C]] data-source. The data-source returns an array of [[DTO]] instances that are processed by the [[Assembler]], converted into [[POCO]] instances that are add to the [[Cache]].
 
+```C#
+try
+{
+    await session.Open();
+}
+catch(Exception ex)
+{
+    // handle the exception here and don't forget to do some logging
+}
+
+```
+
+Any 
+
 > The data that is returned contains enough information for the current user to select an `Iteration` or a `Reference Data Library` to work with.
 
 ### Read
