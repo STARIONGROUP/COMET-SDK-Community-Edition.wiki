@@ -57,9 +57,9 @@ The `Open` method should be used in combination with `await` operator, `await` c
 ### Read
 
 Three distinct `Read` methods are provided by the `ISession` interface;
-1. `Iteration`: reads data from the data-source related to a specific `Iteration`.
-1. `ReferenceDataLibrary`: reads data from the data-source related to a specific `ReferenceDataLibrary`.
-1. `Thing`: reads any `Thing` from the data-source.
+1. `public async Task Read(Iteration iteration, DomainOfExpertise domain)`: reads data from the data-source related to a specific `Iteration`.
+1. `public async Task Read(ReferenceDataLibrary rdl)`: reads data from the data-source related to a specific `ReferenceDataLibrary`.
+1. `public async Task Read(Thing thing)`: reads any `Thing` from the data-source.
 
 ### Write
 
