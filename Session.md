@@ -101,10 +101,15 @@ Messages are produced for the objects that are added and/or updated to the [[Cac
 [[Annex C]] provides the capability to query only those objects that have changed, meaning: changed since the last time the `Thing` was updated. This is a means to limit the trafic between the client and data-source. The `ISession` interface exposes the `Update` method for this purpose. The revision numnber, which is maintained by the data-source for each `Thing` is used to determine the delta's that need to be returned by the server.
 
 ```C#
-
+try
+{
     // Update the Iteration that was previously read using the Read method.
     await session.Update(iteration);
-
+}
+catch(Exception ex)
+{
+    // handle the exception here and don't forget to do some logging
+}
 ```
 
 Messages are produced for the objects that are added and/or updated to the [[Cache]] by means of the [[CDP Message Bus|CDPMessageBus]].
@@ -144,7 +149,15 @@ The following example shows how to add an `ElementDefinition` to an `Iteration`:
     // finalize the transaction, the result is an OperationContainer that the session class uses to write the changes
     // to the Iteration object (the list of contained elements is updated) and and the new ElementDefinition.
     var operationContainer = this.transaction.FinalizeTransaction();
+
+try
+{
     await session.Write(operationContainer);
+}
+catch(Exception ex)
+{
+    // handle the exception here and don't forget to do some logging
+}
 ```
 
 ### Refresh
@@ -152,7 +165,14 @@ The following example shows how to add an `ElementDefinition` to an `Iteration`:
 The `Refresh` method is used to query a data-source for all `Things` that have changed. The `Refresh` method uses the `Update` method performs an `Update` on the `SiteDirectory` and all `Iterations` that have been `Read` by the session.
 
 ```C#
+try
+{
     await session.Refresh();
+}
+catch(Exception ex)
+{
+    // handle the exception here and don't forget to do some logging
+}
 ```
 
 Messages are produced for the objects that are added and/or updated to the [[Cache]] by means of the [[CDP Message Bus|CDPMessageBus]].
@@ -162,7 +182,14 @@ Messages are produced for the objects that are added and/or updated to the [[Cac
 The `Reload` method is used to query a data-source for all `Things` in the context of the `SiteDirectory` and the open `Iterations` of the session. Where the [[Refresh|Session#refresh]] method is used to get the delta's, the `Reload` method is used to get all data, regardless of whether it has been changed or not.
 
 ```C#
+try
+{
     await session.Refresh();
+}
+catch(Exception ex)
+{
+    // handle the exception here and don't forget to do some logging
+}
 ```
 
 Messages are produced for the objects that are added and/or updated to the [[Cache]] by means of the [[CDP Message Bus|CDPMessageBus]].
@@ -172,3 +199,14 @@ Messages are produced for the objects that are added and/or updated to the [[Cac
 The `Close()` method closses the connection the underlying `IDal` has to the datasource, clears the [[Cache]], the `OpenReferenceDataLibraries` as well as the `OpenIterations`.
 
 Once the `Session` has been closed a `SessionEvent` is sent through the [[CDP Message Bus|CDPMessageBus]] notifying listeners that the `Session` has been closed. This can used by GUI implementations to perform any clean-up that may be required once a `Session` has been closed.
+
+```C#
+try
+{
+    await session.Close();
+}
+catch(Exception ex)
+{
+    // handle the exception here and don't forget to do some logging
+}
+```
