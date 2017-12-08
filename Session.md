@@ -16,6 +16,7 @@ The `Session` class implements the [ISession](https://github.com/RHEAGROUP/CDP4-
 | ------- | ----------- | ----- |
 | Open    | Open a connection to a data-source | y |
 | Read    | Read `Things` from a data-source | y |
+| Update  | Update changed `Things` from a data-source | y | 
 | Write   | Write updates to `Things` to a data-source | y |
 | Refresh | Update the [[Cache]] with updated `Things` from a data-source | y |
 | Reload  | Reload all `Things` from a data-source for all _open_ `TopContainers` | y |
@@ -62,20 +63,112 @@ Three distinct `Read` methods are provided by the `ISession` interface:
 1. `public async Task Read(ReferenceDataLibrary rdl)`: reads data from the data-source related to a specific `ReferenceDataLibrary`, including all the objects that are contained by the specified `Iteration`.
 1. `public async Task Read(Thing thing)`: reads any `Thing` from the data-source.
 
-Most concepts contained by an `Iteration` are owned by a `DomainOfExpertise`. 
+Most concepts contained by an `Iteration` are owned by a `DomainOfExpertise`. The `Session` class maintains a list of opened `Iterations` and the `DomainOfExpertise` used to open that `Iteration` in the `OpenIterations` property.
+
+In order to read an `Iteration` from a data-source a temporary container `EngineeringModel` and `Iteration` object need to be created. The `session.Open()` method retrieves data from the `SiteDirectory` which does not contain the `EngineeringModel` and `Iteration` objects. It does however contain the `EngineeringModelSetup` and `IterationSetup` objects. These _setup_ objects represent meta-data regarding the `EngineeringModel` and `Iteration` that we can use to create the `Iteration` object used in the `Read` method.
+
+```C#
+try
+{
+    // assume that you know the unqiue identifier of the EngineeringModel, the Iteration, and DomainOfExpertise object that you want to open.
+    // These can be retrieved from the cache based on the EngineeringModelSetup and IterationSetup objects that were returned with the Open method
+
+    var engineeringModel = new EngineeringModel(Guid.Parse("694508eb-2730-488c-9405-6ca561df68dd"), session.Assembler.Cache, session.Credentials.Uri);
+
+    var iteration = new Iteration(Guid.Parse("44647ff6-ffe3-44ff-9ed9-3256e2a97f9d"), session.Assembler.Cache, session.Credentials.Uri);
+
+    // construct a containment chain -> this is used to compute the route of the Iteration that is to be retrieved from the data-source
+    engineeringModel.Iteration.Add(iteration);
+
+    // get the DomainOfExpertise from the Cache (loaded when the session.Open method was called)
+    Lazy<Thing> lazyDomainOfExpertise; 
+    session.Assembler.Cache.TryGetValue(new Tuple<Guid, Guid?>(Guid.Parse("8790fe92-d1fa-42ea-9520-e0ddac52f1ad"), null), out lazyDomainOfExpertise); 
+
+    // read the Iteration
+    await session.Read(iteration, (DomainOfExpertise)lazyDomainOfExpertise.Value);
+}
+catch(Exception ex)
+{
+    // handle the exception here and don't forget to do some logging
+}
+
+```
+
+Messages are produced for the objects that are added and/or updated to the [[Cache]] by means of the [[CDP Message Bus|CDPMessageBus]].
+
+### Update
+
+[[Annex C]] provides the capability to query only those objects that have changed, meaning: changed since the last time the `Thing` was updated. This is a means to limit the trafic between the client and data-source. The `ISession` interface exposes the `Update` method for this purpose. The revision numnber, which is maintained by the data-source for each `Thing` is used to determine the delta's that need to be returned by the server.
+
+```C#
+
+    // Update the Iteration that was previously read using the Read method.
+    await session.Update(iteration);
+
+```
+
+Messages are produced for the objects that are added and/or updated to the [[Cache]] by means of the [[CDP Message Bus|CDPMessageBus]].
 
 ### Write
 
-> more information coming soon 
+The `Write` method is used to write updates to `Things`. Multiple `Things` can be updated in one transaction. [[Annex C]] specifies that 2 routes can be used to update any data in a data-source. The `SiteDirectory` and `Iteration` routes support updates, any other routes do not support updates. Any data that is contained in the `SiteDirectory` [[containment|CDP4-Data-Model#Containment]] that needs to be _added_, _updated_ or _deleted_ is sent to the `SiteDirectory` route; Any data that is contained in the `EngineeringModel\{iid}\Iteration{iid}` [[containment|CDP4-Data-Model#Containment]] that needs to be _added_, _updated_ or _deleted_ is sent to the `EngineeringModel\{iid}\Iteration{iid}` route. In CDP4-SDK terms this is handled by the `ThingTransaction`, `OperationContainer` and `Operation` classes. [[Annex C]] does not allow `Things` contained by the `SiteDirectory` and an `Iteration` to be updated in the same transaction.
+
+> Note: concepts that are contained by an `EngineeringModel`, but are not in the containment tree of an `Iteration` are also sent to an `Iteration` route, e.g. `ModelLogEntry`.
+
+The following example shows how to add an `ElementDefinition` to an `Iteration`:
+
+```C#
+    // get the Iteration that the new ElementDefinition needs to be added to from the cache
+    Lazy<Thing> lazyIteration; 
+    session.Assembler.Cache.TryGetValue(new Tuple<Guid, Guid?>(Guid.Parse("44647ff6-ffe3-44ff-9ed9-3256e2a97f9d"), null), out lazyIteration);
+    var iteration = (Iteration)lazyIteration.Value;
+
+    // set the context of the transaction to the iteration the new ElementDefinition needs to be added to.
+    // Only a SiteDirectory or Iteration object can be set as context.
+    var context = TransactionContextResolver.ResolveContext(iteration);
+    var transaction = new ThingTransaction(context);
+
+    // Create a shallow clone of the iteration, the new ElementDefintion will be added to this object. The cached
+    // Iteration object should not be changed, so we record the change on a clone.
+    var iterationClone = iteration.Clone(false);
+
+    // Create a new instance of ElementDefinition
+    var elementDefinition = new ElementDefinition(Guid.NewGuid(), null, null);
+    elementDefinition.ShortName = "BAT";
+    elementDefinition.Name = "Battery";
+    elementDefinition.Owner = domainOfExpertise;
+
+    // register the new ElementDefinition and the container Iteration (clone) with the transaction.
+    transaction.Create(elementDefinition, iterationClone);
+
+    // finalize the transaction, the result is an OperationContainer that the session class uses to write the changes
+    // to the Iteration object (the list of contained elements is updated) and and the new ElementDefinition.
+    var operationContainer = this.transaction.FinalizeTransaction();
+    await session.Write(operationContainer);
+```
 
 ### Refresh
 
-> more information coming soon 
+The `Refresh` method is used to query a data-source for all `Things` that have changed. The `Refresh` method uses the `Update` method performs an `Update` on the `SiteDirectory` and all `Iterations` that have been `Read` by the session.
+
+```C#
+    await session.Refresh();
+```
+
+Messages are produced for the objects that are added and/or updated to the [[Cache]] by means of the [[CDP Message Bus|CDPMessageBus]].
 
 ### Reload
 
-> more information coming soon 
+The `Reload` method is used to query a data-source for all `Things` in the context of the `SiteDirectory` and the open `Iterations` of the session. Where the [[Session#Refresh]] method is used to get the delta's, the `Reload` method is used to get all data, regardless of whether it has been changed or not.
+
+```C#
+    await session.Refresh();
+```
+
+Messages are produced for the objects that are added and/or updated to the [[Cache]] by means of the [[CDP Message Bus|CDPMessageBus]].
 
 ### Close
 
-> more information coming soon 
+The `Close()` method closses the connection the underlying `IDal` has to the datasource, clears the [[Cache]], the `OpenReferenceDataLibraries` as well as the `OpenIterations`.
+
+Once the `Session` has been closed a `SessionEvent` is sent through the [[CDP Message Bus|CDPMessageBus]] notifying listeners that the `Session` has been closed. This can used by GUI implementations to perform any clean-up that may be required once a `Session` has been closed.
