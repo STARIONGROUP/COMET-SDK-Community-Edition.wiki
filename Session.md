@@ -56,10 +56,13 @@ The `Open` method should be used in combination with `await` operator, `await` c
 
 ### Read
 
-Three distinct `Read` methods are provided by the `ISession` interface;
-1. `public async Task Read(Iteration iteration, DomainOfExpertise domain)`: reads data from the data-source related to a specific `Iteration`.
-1. `public async Task Read(ReferenceDataLibrary rdl)`: reads data from the data-source related to a specific `ReferenceDataLibrary`.
+Three distinct `Read` methods are provided by the `ISession` interface:
+
+1. `public async Task Read(Iteration iteration, DomainOfExpertise domain)`: reads data from the data-source related to a specific `Iteration`, including all the objects that are contained by the specified `Iteration`.
+1. `public async Task Read(ReferenceDataLibrary rdl)`: reads data from the data-source related to a specific `ReferenceDataLibrary`, including all the objects that are contained by the specified `Iteration`.
 1. `public async Task Read(Thing thing)`: reads any `Thing` from the data-source.
+
+Most concepts contained by an `Iteration` are owned by a `DomainOfExpertise`. 
 
 ### Write
 
