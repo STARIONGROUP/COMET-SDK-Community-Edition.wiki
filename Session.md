@@ -1,6 +1,6 @@
 ## Introduction
 
-The [Session](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Dal/Session.cs) class is the core class of the CDP4-SDK for API developers that wish to develop C# applications that need to interface with ECSS-E-TM-10-25A [[Annex C]]. It provides a layer of abstraction that exposes the following methods that can be used to Create, Read, Update and Delete objects from an [[Annex C]] data-source. 
+The [Session](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Dal/Session.cs) class is the core class of the CDP4-SDK for API developers that wish to develop C# applications that need to interface with ECSS-E-TM-10-25A [[Annex C]]. It provides a layer of abstraction that exposes the methods that can be used to **Create**, **Read**, **Update** and **Delete** objects from an [[Annex C]] data-source. 
 
 ## Credentials
 
@@ -48,7 +48,7 @@ catch(Exception ex)
 
 ```
 
-Any 
+The `Open` method should be used in combination with `await` operator, `await` can only be used in an asynchronous method modified by the `async` keyword.
 
 > The data that is returned contains enough information for the current user to select an `Iteration` or a `Reference Data Library` to work with.
 
