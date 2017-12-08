@@ -1,6 +1,8 @@
 ## Introduction
 
-The [Session](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Dal/Session.cs) class is the core class of the CDP4-SDK for API developers that wish to develop C# applications that need to interface with ECSS-E-TM-10-25A [[Annex C]]. It provides a layer of abstraction that exposes the methods that can be used to **Create**, **Read**, **Update** and **Delete** objects from an [[Annex C]] data-source. 
+The [Session](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Dal/Session.cs) class is the core class of the CDP4-SDK for API developers that wish to develop C# applications that need to interface with ECSS-E-TM-10-25A [[Annex C]]. It provides a layer of abstraction for the `IDal` interface that exposes the methods that can be used to **Create**, **Read**, **Update** and **Delete** objects from an [[Annex C]] data-source. 
+
+> The `ISession` interface works with [[POCO]] instances, the `IDal` interface works with [[DTO]] instances.
 
 ## Credentials
 
@@ -34,7 +36,7 @@ var session = new Session(dal, credentials);
 ```
 ### Open
 
-The `Open` method connects to the data-source and requests data from the `SiteDirectory` route provided by the [[Annex C]] data-source. The data-source returns an array of [[DTO]] instances that are processed by the [[Assembler]], converted into [[POCO]] instances that are add to the [[Cache]].
+The `Open` method connects to the data-source and requests data from the `SiteDirectory` route provided by the [[Annex C]] data-source. The data-source returns an array of [[DTO]] instances that are processed by the [[Assembler]], converted into [[POCO]] instances that are add to the [[Cache]]. Messages are produced for the objects that are added to the [[Cache]] by means of the [[CDP Message Bus|CDPMessageBus]].
 
 ```C#
 try
@@ -54,7 +56,10 @@ The `Open` method should be used in combination with `await` operator, `await` c
 
 ### Read
 
-> more information coming soon 
+Three distinct `Read` methods are provided by the `ISession` interface;
+1. `Iteration`: reads data from the data-source related to a specific `Iteration`.
+1. `ReferenceDataLibrary`: reads data from the data-source related to a specific `ReferenceDataLibrary`.
+1. `Thing`: reads any `Thing` from the data-source.
 
 ### Write
 
