@@ -159,7 +159,7 @@ Messages are produced for the objects that are added and/or updated to the [[Cac
 
 ### Reload
 
-The `Reload` method is used to query a data-source for all `Things` in the context of the `SiteDirectory` and the open `Iterations` of the session. Where the [[Session#Refresh]] method is used to get the delta's, the `Reload` method is used to get all data, regardless of whether it has been changed or not.
+The `Reload` method is used to query a data-source for all `Things` in the context of the `SiteDirectory` and the open `Iterations` of the session. Where the [[Refresh|Session#refresh]] method is used to get the delta's, the `Reload` method is used to get all data, regardless of whether it has been changed or not.
 
 ```C#
     await session.Refresh();
