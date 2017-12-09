@@ -20,7 +20,6 @@
    - [[Uml Information|Meta-Data#umlinformationattribute]]
    - [[CDP Version|Meta-Data#cdp-version]]
    - [[MetaInfo Classes|Meta-Data#metainfo-classes]]
-1. [[TypeResolver]]
 1. [[Permissions]]
 1. [[Sentinel Things]]
 1. [[Comparers]]
