@@ -1,0 +1,1 @@
+The ThingTransaction class is responsible for _create_, _update_ or _delete_ requests that are then sent to an isntance of `IDAL`.
