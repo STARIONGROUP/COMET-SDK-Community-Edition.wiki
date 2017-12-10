@@ -138,7 +138,7 @@ The following example shows how to add an `ElementDefinition` to an `Iteration`:
     var iterationClone = iteration.Clone(false);
 
     // Create a new instance of ElementDefinition
-    var elementDefinition = new ElementDefinition(Guid.NewGuid(), null, null);
+    var elementDefinition = new ElementDefinition();
     elementDefinition.ShortName = "BAT";
     elementDefinition.Name = "Battery";
     elementDefinition.Owner = domainOfExpertise;
