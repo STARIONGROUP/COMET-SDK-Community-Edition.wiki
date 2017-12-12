@@ -29,7 +29,6 @@
 1. [[Classless DTO]]
 1. [[Exceptions]]
 1. [[PocoThingFactory]]
-1. [[Transactions and Operations]]
 1. [[NestedElementTreeGenerator]]
 
 ## CDP4JsonSerializer-CE
@@ -38,6 +37,7 @@
 
 1. [[Overview|CDP4Dal Overview]]
 1. [[Session]]
+1. [[Transactions and Operations]]
 1. [[Assembler]]
 1. [[CDPMessageBus]]
 1. [[Dal]]

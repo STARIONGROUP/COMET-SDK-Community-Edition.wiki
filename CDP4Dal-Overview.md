@@ -5,6 +5,7 @@ The CDP4Dal library is a library that provides the basis to implement the user s
 The following concepts are the core of the CDP4Dal library
 
 1. [[Session]]
+1. [[Transactions and Operations]]
 1. [[Assembler]]
 1. [[CDPMessageBus]]
 1. [[Dal]]
