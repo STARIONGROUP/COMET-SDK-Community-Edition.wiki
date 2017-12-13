@@ -30,7 +30,7 @@ The `Session` class constructor expects 2 arguments, an instance of `IDal` and a
 
 ```C#
 var uri = new Uri("https://cdp4services-public.rheagroup.com");
-var credentrials = new Credentials("some-user-name", "some-password", uri);
+var credentials = new Credentials("some-user-name", "some-password", uri);
 var dal = new CdpServicesDal();
 
 var session = new Session(dal, credentials);
