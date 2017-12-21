@@ -4,7 +4,22 @@ The CDP4-SDK provides different means to use and inspect the structure of the [[
 
 ### ContainerAttribute
 
-> More information coming soon
+The [ContainerAttribute](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Attributes/ContainerAttribute.cs) is used to decorate classes that take part in a [[containment|CDP4-Data-Model#containment]] relationship. The attribute has 2 properties:
+
+  - **ClassType**: The `Type` that is the container of the decorated class.
+  - **PropertyName**: The name of the property of the  container `Type` that is used to _contain_ the decorated class.
+
+The following code snippet demonstrates the use of the attribute on the `EmailAddress` class which has a composite aggregation relationship with the `Person` class.
+
+```C#
+[Container(typeof(Person), "EmailAddress")]
+public sealed partial class EmailAddress : Thing
+{
+
+}
+```
+
+The ContainerAttribute can be used in combination with reflection to determine what the [[containment hierarchy|CDP4-Data-Model#containment]] is of class.
 
 ### UmlInformationAttribute
 
