@@ -39,3 +39,7 @@ ConcurrentDictionary<Tuple<Guid, Guid?>, Lazy<Thing>> cache
 ```
 
 The Assembler class manages one [[Cache]], the [[Cache]] that corresponds to the data-source URI that the Assembler was constrcuted with. This [[Cache]] object can be access through the **Cache** property of the **Assembler** class.
+
+## PocoThingFactory
+
+The [PocoThingFactory](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Helpers/PocoThingFactory.cs) class is used by the Assembler to resolve the references of [[POCO] ojects to other [[POCO]] objects.

@@ -28,7 +28,6 @@
 1. [[Validation]]
 1. [[Classless DTO]]
 1. [[Exceptions]]
-1. [[PocoThingFactory]]
 1. [[NestedElementTreeGenerator]]
 
 ## CDP4JsonSerializer-CE
