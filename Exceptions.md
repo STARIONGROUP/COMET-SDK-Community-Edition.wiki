@@ -2,10 +2,10 @@
 
 The following CDP4-SDK exceptions are part of the CDP4Common library:
 
-1. [[Cdp4ModelValidationException|Exceptions#Cdp4ModelValidationException]]
-1. [[ContainmentException|Exceptions#ContainmentException]]
-1. [[IncompleteModelException|Exceptions#IncompleteModelException]]
-1. [[NestedElementTreeException|Exceptions#NestedElementTreeException]]
+1. [[Cdp4ModelValidationException|Exceptions#cdp4modelvalidationexception]]
+1. [[ContainmentException|Exceptions#containmentexception]]
+1. [[IncompleteModelException|Exceptions#incompletemodelexception]]
+1. [[NestedElementTreeException|Exceptions#nestedrlementtreeexception]]
 
 > CDP4-SDK exceptions must derive from `System.Exception`
 

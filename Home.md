@@ -34,6 +34,15 @@ The [[RHEA Group|https://www.rheagroup.com]] also provides the [[CDP4-SDK Enterp
 * [[CLA]]
 * [How to contribute](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/.github/CONTRIBUTING.md)
 
+## Build status
+
+AppVeyor is used to build and test the C# CDP4-SDK
+
+Branch | Build Status
+------- | :------------
+Master |  [![Build Status](https://ci.appveyor.com/api/projects/status/0u3qa0lt0l3phwn6/branch/master?svg=true)](https://ci.appveyor.com/api/projects/status/0u3qa0lt0l3phwn6)
+Development |  [![Build Status](https://ci.appveyor.com/api/projects/status/0u3qa0lt0l3phwn6/branch/development?svg=true)](https://ci.appveyor.com/api/projects/status/0u3qa0lt0l3phwn6)
+
 ## Other Links
 
 * [[RHEA Group|https://www.rheagroup.com/cdp]]
