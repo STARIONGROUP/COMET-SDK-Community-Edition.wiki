@@ -18,7 +18,14 @@ Note that this route contains the `{iid}` symbol. This is the unique identifier 
 
 ## ECSS-E-TM-10-25A-Annex-A Extensions
 
-The following paragraphs provide a high-level overview of the concepts that are added to the CDP4 Data Model as extensions of [[ECSS-E-TM-10-25A-Annex-A]]. These extensions are based on concepts used in the CDP3, the [RHEA Group](https://www.rheagroup.com) Concurrent Design Platform that the CDP4 is an evolution of.
+The following paragraphs provide a high-level overview of the concepts that are added to the CDP4 Data Model as extensions of [[ECSS-E-TM-10-25A-Annex-A]]. These extensions are based on concepts used in the CDP3, the [RHEA Group](https://www.rheagroup.com) Concurrent Design Platform that the CDP4 is an evolution of. The CDP4 extensions, both classes and extra properties on existing classes, have been modelled in the UML master model and have been decorated with a `CDPVersion` stereotype. Plain or vanilla [[ECSS-E-TM-10-25A-Annex-A]] has an implicit version of `1.0.0`. The version scheme follows [Semantic Versioning](https://semver.org/). 
+
+The following table specifies the released versions of [[ECSS-E-TM-10-25A-Annex-A]] and how these map to CDP4 version numbers. The CDP4 extensions will increase the **MINOR** and **PATCH** version numbers. The [[ECSS-E-TM-10-25A-Annex-A]] version updates will increase the **MAJOR** version
+
+| [[ECSS-E-TM-10-25A-Annex-A]] | CDP4 meta-model Version | Comment |
+| ---------------------------- | ----------------------- | ------- | 
+| 2.4.1 | 1.0.0 | plain [[ECSS-E-TM-10-25A-Annex-A]]
+| 2.4.1 | 1.1.0 | [[ECSS-E-TM-10-25A-Annex-A]] wtih CDP4 exentensions
 
 ### Person and Domain-Of-Expertise permission handling
 
