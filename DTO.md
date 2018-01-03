@@ -37,16 +37,13 @@ The DTO's expose helper properties and helper methods to assist in using the DTO
 
 ### Containment and Routes 
 
-1. IterationContainerId
-1. ContainerLevelKind
-1. ContainerLists
-1. Contains
-1. Route
-1. AddContainer
-1. GetTopContainerRoute
-1. ComputedRoute
-
-> Coming soon
+1. IterationContainerId: The unique identifier of the [Iteration](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/Iteration.cs) that contains this `Thing`. If this is null or the empty Guid then the `Thing` is not contained by an Iteration, but by the [SiteDirectory](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/SiteDirectory.cs) or an [EngineeringModel](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/EngineeringModel.cs)
+1. ContainerLevelKind: 
+1. ContainerLists: A convenience property that contains a collection of properties that represent a containment relationship.
+1. Contains: a method that is used to check if a [[DTO]] is contained by another [[DTO]].
+1. Route: The route property represents the containment path of a [[DTO]]. It is similar to a URI, the containment starts at either the [SiteDirectory](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/SiteDirectory.cs) or an [EngineeringModel](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/EngineeringModel.cs). A containment property and unique identifier are separated by a forward slash `/`. e.g. SiteDirectory/{iid}/person/{iid}/emailAddress.
+1. AddContainer: A method that is used to create the containment Route of a [[DTO]]. The [ClassKind](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ClassKind.cs) and unique identifier of each container is added. The immidiate container of the subject [[DTO]] is added first, the [SiteDirectory](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/SiteDirectory.cs) or [EngineeringModel](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/EngineeringModel.cs) is added to the list last.
+1. GetTopContainerRoute: Returns either the [SiteDirectory](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/SiteDirectory.cs) route, or [Iteration](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/Iteration.cs) route of a [[DTO]].
 
 ### POCO
 
@@ -56,7 +53,7 @@ The DTO's expose helper properties and helper methods to assist in using the DTO
 
 ### DeepClone
 
-> Coming soon
+The `DeeplCone<T>` method creates and returns a clone of a [[DTO]] where all properties that are defined as part of the [[CDP4 Data Model]] are copied. 
 
 ### ResolveCopy and ResolveCopyReference
 
