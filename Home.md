@@ -2,7 +2,7 @@
 
 The CDP4 is the RHEA Group Concurrent Design Solution that allows a team of engineers to perform Concurrent Design. Concurrent Design is a methodology that is applied to the design of complex multidisciplinary systems. Concurrent Design is a design approach in which all design disciplines and stakeholders are brought together to create an integrated design in a collaborative way of working. The CDP4 is used to collaboratively create a design that is shared by means of a central repository that is the single-source-of-truth. The CDP4-SDK Community Edition is a software development toolkit that can be used to create Concurrent Design applications. The [CDP4-WebServices-Community-Edition](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/) and the [CDP4-IME-Community-Edition](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition) are built on the CDP4-SDK.
 
-The CDP4-SDK comprises 5 components:
+The CDP4-SDK comprises 6 components:
 
   * CDP4Common
   * CDP4JsonSerializer
