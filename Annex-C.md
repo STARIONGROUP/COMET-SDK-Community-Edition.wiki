@@ -129,13 +129,39 @@ The following snippet provides an example of the content of the **header** fiel
 
 ### SiteDirectory File
 
+  - The archive contains one SiteDirectory File which is named "SiteDirectory.json".
+  - The content of the SiteDirectory File is a JSON array of JSON objects, each JSON object is a serialized of an ECSS-E-TM-10-25 object.
+  - The ECSS-E-TM-10-25 objects contained in the SiteDirectory File comprise the complete composite structure (i.e. the directly and indirectly contained object graph) of an ECSS-E-TM-10-25 SiteDirectory object, with the exception of the composite structures of SiteReferenceDataLibrary and ModelReferenceDataLibrary objects.
+  - The SiteReferenceDataLibrary and ModelReferenceDataLibrary objects themselves are included in the SiteDirectory File, while their contained object graphs are stored in the SiteReferenceDataLibrary and ModelReferenceDataLibrary Files respectively, as specified below.
+
 ### SiteReferenceDataLibrary Files
+
+  - The archive contains one SiteReferenceDataLibrary File for each SiteReferenceDataLibrary object in the SiteDirectory File.
+  - The SiteReferenceDataLibrary Files are located in a folder in the archive named "SiteReferenceDataLibraries".
+  - The name of a SiteReferenceDataLibrary File is "<iid>.json", where <iid> is the iid of the corresponding SiteReferenceDataLibrary object, a UUID v4 serialised string.
+  - Each SiteReferenceDataLibrary File contains a JSON array of JSON objects that is the serialisation of the complete contained composite structure of the corresponding ECSS-E-TM-10-25 SiteReferenceDataLibrary object, excluding the SiteReferenceDataLibrary object itself. The SiteReferenceDataLibrary object resides in the SiteDirectory File.
 
 ### ModelReferenceDataLibrary Files
 
+  - The archive contains one ModelReferenceDataLibrary File for each ModelReferenceDataLibrary object in the SiteDirectory File.
+  - The ModelReferenceDataLibrary Files are located in a folder in the archive named "ModelReferenceDataLibraries".
+  - The name of a ModelReferenceDataLibrary File is "<iid>.json", where <iid> is the iid of the corresponding ModelReferenceDataLibrary object, a UUID serialised string.
+  - Each ModelReferenceDataLibrary File contains a JSON array of JSON objects that is the serialisation of the complete contained composite structure of the corresponding ECSS-E-TM-10-25 ModelReferenceDataLibrary object, excluding the ModelReferenceDataLibrary object itself. The ModelReferenceDataLibrary object resides in the SiteDirectory File.
 
 ### EngineeringModel Files
 
+  - The EngineeringModel Files are located in a folder in the archive named "EngineeringModels".
+  - The "EngineeringModels" folder contains one EngineeringModel Folder for each EngineeringModelSetup object in the SiteDirectory File. The name of each folder is the serialized iid of the corresponding EngineeringModel object, which is the same as the serialized engineeringModelIid property of the corresponding EngineeringModelSetup object.
+  - Each EngineeringModel Folder contains the following:
+    - One EngineeringModel File named "<iid>.json", where <iid> is the serialized iid of the corresponding EngineeringModel object. This file contains a JSON array of JSON objects that is the serialisation of the corresponding EngineeringModel object and its contained objects, excluding any Iteration object and objects it contains.
+      - An Iterations Folder named "Iterations".
+      - A FileRevisions Folder named "FileRevisions".
+  - The Iterations Folder contains one or more Iteration Files where each Iteration File is named "<iid>.json", where <iid> is the serialized iid of the corresponding Iteration object_ and contains a JSON array of JSON objects that is the serialisation of the the corresponding Iteration object and its contained objects.
+  - Typically at least the latest Iteration object will always be included, and optionally older Iteration objects.
+  - The FileRevisions Folder contains zero or more files, where each file is named by the SHA1 contentHash of the corresponding FileRevision object and the content is its byte stream. In case multiple FileRevision objects have the same SHA1 contentHash, the content is stored only once.
 
 ### Extensions Folder
 
+  - The archive may contain a folder named "Extensions".
+  - The Extensions Folder may contain any file or folder content that is used by an implementation in addition to the standardised content as specified in the rest of this file format.
+  - It is recommended that the content of Extensions Folder conforms to similar JSON formats as the rest of this file format.
