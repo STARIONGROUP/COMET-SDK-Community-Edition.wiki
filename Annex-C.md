@@ -50,4 +50,92 @@ Annex C also supports query parameters. These query parameters are used to eithe
 
 ## JSON Exchange File Format
 
-> More information coming soon
+The JSON Exchange File Format is used to exhange a Site Directory, Reference Data Libraries and Engineering Models between 2 parties. The CDP4 Web Services can be initialized, or seeded, from such a file. The archive is an implementation neutral means to exchange ECSS-E-TM-10-25 data. 
+
+> ECSS-E-TM-10-25 does not specify how Annex C.2 implentations should store the data, this is an implementation detail. The CDP4 Web Services make use of a relational database called PostgreSQL. Other impementations may use a different kind of database, or different SQL schema.
+
+The exchange file is a ZIP archive that contains multiple folders and files. These files contain ECSS-E-TM-10-25 objects that are serialized as a JSON array of JSON objects; the serialization is similar to serialization used in the response of a GET request as specified in Annex C.2. The following folders and files are contained in the ZIP archive:
+
+  - One Header File named Header.json, in the root folder;
+  - One SiteDirectory File named SiteDirectory.json, in the root folder;
+  - A SiteReferenceDataLibraries folder that contains zero or more SiteReferenceDataLibrary File;
+  - A ModelReferenceDataLibraries folder that contains zero or more ModelReferenceDataLibrary File;
+  - An EngineeringModels folder containing zero or more EngineeringModel Folder, where each EngineeringModel Folder contains:
+    - One EngineeringModel File;
+    - One Iterations folder that contains one or more Iteration File;
+    - One FileRevisions folder that contains zero or more FileRevision File;
+  - Zero or one Extensions folder that may contain any application-dependent folders and files.
+
+### Header File
+
+
+  - The archive contains one Header File which is named "Header.json".
+  - The Header File is stored in the root folder of the archive.
+  - The Header File contains the following information, in the form of a single JSON object with the following string or null valued properties:
+    - mediaType: fixed identifier of the media type, which shall be **application/ecss-e-tm-10-25+json**.
+    - dataModelVersion: version identifier of the ECSS-E-TM-10-25 Annex A Data Model that was used to produce the file.
+    - exchangeFileFormatVersion: version identifier of the ECSS-E-TM-10-25 Annex C JSON Exchange File Format (i.e. this specification) that was used to produce the file.
+    - creatorOrganization: a JSON object representing the organization that created the archive, with the following properties name, organizationalUnit, locality, iid.
+        - name: the common name of the creator organization.
+        - organizationalUnit: the name or abbreviation of a unit inside the creator organization (optional).
+        - locality: a description of the geographic location of the creator organization (optional).
+        - iid: a UUID v4 serialised string that should match the iid of the corresponding Organization object inside the SiteDirectory File (optional).
+    - copyright: textual copyright information (optional).
+    - creatorPerson: identification of the person responsible for the archive.
+        - givenName: given name of the person (optional).
+        - surname: surname of the person.
+        - email: e-mail address of the person responsible for the archive (optional).
+        - iid: a UUID v4 serialised string that should match the iid of the corresponding Person object inside the SiteDirectory File (optional).
+    - createdOn: created-on timestamp.
+        - utc: a timestamp in ISO 8601 UTC format.
+        - local: a timestamp in ISO 8601 local timezone format (optional).
+    - lastModifiedOn: last-modified timestamp in ISO 8601 UTC format (optional).
+        - utc: a timestamp in ISO 8601 UTC format.
+        - local: a timestamp in ISO 8601 local timezone format (optional).
+    - remark: free format textual remark (optional).
+    - extensions: freely usable JSON object to capture any extensions used by an implementation (optional). It can be used to describe corresponding content in the Extensions Folder of the archive.
+  - Optional properties shall be assigned the value null when not used.
+  - For human readability the JSON object should be formatted as indented pretty print
+
+The following snippet provides an example of the content of the **header** fiel
+
+```
+{
+    "mediaType": "application/ecss-e-tm-10-25+json",
+    "dataModelVersion": "2.5.0",
+    "exchangeFileFormatVersion": "1.0.0",
+    "creatorOrganization": {
+        "iid": null,
+        "name": "RHEA Group",
+        "unit": "SEMT",
+        "site": "Leiden, The Netherlands"
+    },
+    "creatorPerson": {
+        "iid": "26b47595-371e-45f4-aea5-3dbb7448852f",
+        "givenName": "John",
+        "surname": "Doe",
+        "email": "john.doe@cdp4.org"
+    },
+    "copyright": "Copyright 2018 © RHEA Group. The information contained in this file may only be used in the context of work on Programme Z by members of the Programme Z development team.",
+    "createdOn": {
+        "local": "2018-08-20T12:00:00+02",
+        "utc": "2015-08-27T10:10:00Z"
+    },
+    "lastModifiedOn": null,
+    "remark": "This is an example ECSS-E-TM-10-25 exchange file created by the CDP4",
+    "extensions": null
+}
+```
+
+### SiteDirectory File
+
+### SiteReferenceDataLibrary Files
+
+### ModelReferenceDataLibrary Files
+
+
+### EngineeringModel Files
+
+
+### Extensions Folder
+
