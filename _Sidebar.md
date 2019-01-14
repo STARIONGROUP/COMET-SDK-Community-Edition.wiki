@@ -30,6 +30,7 @@
 1. [[Classless DTO]]
 1. [[Exceptions]]
 1. [[NestedElementTreeGenerator]]
+1. [[CopyInfo]]
 
 ## CDP4JsonSerializer-CE
 
