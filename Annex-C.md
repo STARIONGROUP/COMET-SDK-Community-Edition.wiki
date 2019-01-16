@@ -150,6 +150,9 @@ When an object with an ordered compound property is specified in the _delete par
 }
 ```
 
+#### Copy
+The copy operation is available on CDP4 Web-Services. The protocol is described [here](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/wiki/Copy-Operation-Protocol)
+
 ### Side Effects
 
 Instances of particular classes can only be created and deleted by the CDP4 WebServices and not by an application that is using the CDP4 Web API. The creation these classes occurs as a side-effect of a create, update and/or delete of other classes. The following sections specify these side-effects.
