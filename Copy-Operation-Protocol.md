@@ -67,4 +67,5 @@ This option just specifies the identifier of the domain responsible for the oper
 **NOTE: ** 
 
 * Option and State-dependency of parameters are only kept when copying an object in the same iteration. They are otherwise dropped.
+* Categories shall be discarded during the copy operation if the category are not available in the targetted engineering-model
 
