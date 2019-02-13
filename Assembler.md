@@ -35,7 +35,7 @@ The **SiteDirectory** object is a singleton in a specific data-source. The **Ret
 The CDP4 cache is implemented using the [ConcurrentDictionary](https://docs.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2?view=netframework-4.7). The `ConcurrentDictionary` represents a thread-safe collection of key/value pairs that can be accessed by multiple threads concurrently.
 
 ```C#
-ConcurrentDictionary<Tuple<Guid, Guid?>, Lazy<Thing>> cache
+ConcurrentDictionary<CacheKey, Lazy<Thing>> cache
 ```
 
 The Assembler class manages one [[Cache]], the [[Cache]] that corresponds to the data-source URI that the Assembler was constrcuted with. This [[Cache]] object can be access through the **Cache** property of the **Assembler** class.

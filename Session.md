@@ -82,7 +82,7 @@ try
 
     // get the DomainOfExpertise from the Cache (loaded when the session.Open method was called)
     Lazy<Thing> lazyDomainOfExpertise; 
-    session.Assembler.Cache.TryGetValue(new Tuple<Guid, Guid?>(Guid.Parse("8790fe92-d1fa-42ea-9520-e0ddac52f1ad"), null), out lazyDomainOfExpertise); 
+    session.Assembler.Cache.TryGetValue(new CacheKey(Guid.Parse("8790fe92-d1fa-42ea-9520-e0ddac52f1ad"), null), out lazyDomainOfExpertise); 
 
     // read the Iteration
     await session.Read(iteration, (DomainOfExpertise)lazyDomainOfExpertise.Value);
@@ -125,7 +125,7 @@ The following example shows how to add an `ElementDefinition` to an `Iteration`:
 ```C#
     // get the Iteration that the new ElementDefinition needs to be added to from the cache
     Lazy<Thing> lazyIteration; 
-    session.Assembler.Cache.TryGetValue(new Tuple<Guid, Guid?>(Guid.Parse("44647ff6-ffe3-44ff-9ed9-3256e2a97f9d"), null), out lazyIteration);
+    session.Assembler.Cache.TryGetValue(new CacheKey(Guid.Parse("44647ff6-ffe3-44ff-9ed9-3256e2a97f9d"), null), out lazyIteration);
     var iteration = (Iteration)lazyIteration.Value;
 
     // set the context of the transaction to the iteration the new ElementDefinition needs to be added to.

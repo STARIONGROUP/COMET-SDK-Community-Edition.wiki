@@ -9,10 +9,10 @@ Caching enables storage data in memory for rapid access. When the data is access
 The CDP4 cache is implemented using the [ConcurrentDictionary](https://docs.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2?view=netframework-4.7). The `ConcurrentDictionary` represents a thread-safe collection of key/value pairs that can be accessed by multiple threads concurrently.
 
 ```C#
-ConcurrentDictionary<Tuple<Guid, Guid?>, Lazy<Thing>> cache
+ConcurrentDictionary<CacheKey, Lazy<Thing>> cache
 ```
  
-The `Key` of ConcurrentDictionary is a Tuple of `Guid` and `Guid?`, the `Value` is a `Lazy<Thing>`. The first key of the `Tuple` is the unique identifier of the cached `Thing`. The second key of the `Tuple` is the unique identifier of the `Iteration` that the `Thing` may be contained by. If the `Thing` is not in the containment tree of an `Iteration` this `Guid?` is `null`. 
+The `Key` of ConcurrentDictionary is a CacheKey that encapsulates the unique identifier of a `Thing` and it's container `Iteration` in case the `Thing` is contained by an `Iteration`, the `Value` is a `Lazy<Thing>`. If the `Thing` is not in the containment tree of an `Iteration` this `Iteration` is set to null.
 
 > An `Iteration` in an `EngineeringModel` is a snapshot of the state of the design at a certain point in time. When a `Iteration` is created all the data is copied from an existing `Iteration` to a new `Iteration`. All the unique identifiers of the objects in the `Iteration` are maintained. Therefore the same object (Thing) may exist in multiple `Iteration`s with the same unique identifier. The CDP4-SDK Cache provides the capability to store data from multiple `Iteration`s of the same `EngineeringModel`. To distinguish between these objects the `Key` of the `ConcurrentDictionary` is the combination of the unique identifier of the `Thing` and the container `Iteration`.
 
