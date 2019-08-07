@@ -7,7 +7,7 @@ The following table provides an overview of the Rules:
 | MA-0010 | Checks whether the ShortName of a ShortNamedThing is valid | Error | - |
 | MA-0020 | Checks whether the specified LanguageCode is a valid LanguageCode as specified in ISO 639-1 part 1 or part 2 | Warning | - |
 | MA-0030 | Checks whether EmailAddress.value is a valid email address as specified in IETF RFC 5321 | Error | - |
-| MA-0040 | Checks whether TelephoneNumber.value is a valid email address as specified in IETF RFC 3966 | Error | - |
+| MA-0040 | Checks whether TelephoneNumber.value is a valid telephone number as specified in IETF RFC 3966 | Error | - |
 | MA-0100 | Checks whether the specified LanguageCode exists in the SiteDirectory | Warning | - |
 | MA-0110 | Checks whether the Owner DomainOfExpertise is one of the activeDomains of the EngineeringModelSetup that is referenced by the container EngineeringModel | Warning | - |
 | MA-0200 | Checks whether a referenced Category is the in chain of Reference Data Libraries | Error | - |
