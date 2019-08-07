@@ -10,7 +10,7 @@ The following table provides an overview of the Rules:
 | MA-0040 | Checks whether TelephoneNumber.value is a valid email address as specified in IETF RFC 3966 | Error | - |
 | MA-0100 | Checks whether the specified LanguageCode exists in the SiteDirectory | Warning | - |
 | MA-0110 | Checks whether the Owner DomainOfExpertise is one of the activeDomains of the EngineeringModelSetup that is referenced by the container EngineeringModel | Warning | - |
-| MA-0200 | Checks wheter a referenced Category is the in chain of Reference Data Libraries | Error | - |
+| MA-0200 | Checks whether a referenced Category is the in chain of Reference Data Libraries | Error | - |
 | MA-0210 | Checks whether a referenced FileType is the in chain of Reference Data Libraries | Error | - |
 | MA-0220 | Checks whether a referenced ParameterType is the in chain of Reference Data Libraries | Error | - |
 | MA-0230 | Checks whether a referenced MeasurementScale is the in chain of Reference Data Libraries | Error | - |
@@ -21,7 +21,7 @@ The following table provides an overview of the Rules:
 | MA-0300 | Checks whether a CategorizableThing is a member of the same Category more than once, including via category sub-classing | Warning | - |
 | MA-0310 | Checks whether a CategorizableThing is a member of an abstract Category | Error | - |
 | MA-0400 | Checks wheteher a DefinedThing as at most one Definition  per natural language | Error | - |
-| MA-0500 | Checks whether a Thing references a Deprecated Thing where DeprecatableThing.isDeprecated = true | Warning | DeprecatableThing where DeprecatableThingisDeprecated = true are igmored |
+| MA-0500 | Checks whether a Thing references a Deprecated Thing where DeprecatableThing.isDeprecated = true | Warning | DeprecatableThing where DeprecatableThingisDeprecated = true are ignored |
 | MA-0510 | Checks whether the source and target property of a BinaryRelationship are contained by the same Iteration that contains the BinaryRelationship | Warning | - |
 | MA-0520 | Checks whether a Parameter references a CompoundParameterType where CompoundParameterType.isFinalized = false | Warning | - |
 | MA-0610 | Checks whether an ElementDefinition contains parameters that have unique names | Error | - |
@@ -32,4 +32,4 @@ The following table provides an overview of the Rules:
 | MA-0730 | Checks whether a Category.name is unique within its containing ReferenceDataLibrary | Error | - |
 | MA-0740 | Checks whether a ParameterTypeComponent has a valid scale | Error | - |
 | MA-0750 | Checks whether the QuantityKind.defaultScale is in the collection of all PossibleScales | Error | - |
-| MA-0800 | Checks whether the Requirement.shortname unique within its containing RequirementsSpecification | Warn | - |
+| MA-0800 | Checks whether the Requirement.shortname unique within its containing RequirementsSpecification | Warning | - |
