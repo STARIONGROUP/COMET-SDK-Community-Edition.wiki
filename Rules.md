@@ -4,12 +4,12 @@ The following table provides an overview of the Rules:
 
 | ID     | Description | Default Severity | Notes |
 | ------ | ----------- | ---------------- | ----- |
-| MA-0010 | Checks whether the ShortName of a ShortNamedThing is valid | Error | - |
-| MA-0020 | Checks whether the specified LanguageCode is a valid LanguageCode as specified in ISO 639-1 part 1 or part 2 | Warning | - |
+| **MA-0010** | Checks whether the ShortName of a ShortNamedThing is valid | Error | - |
+| **MA-0020** | Checks whether the specified LanguageCode is a valid LanguageCode as specified in ISO 639-1 part 1 or part 2 | Warning | - |
 | MA-0030 | Checks whether EmailAddress.value is a valid email address as specified in IETF RFC 5321 | Error | - |
 | MA-0040 | Checks whether TelephoneNumber.value is a valid telephone number as specified in IETF RFC 3966 | Error | - |
-| MA-0100 | Checks whether the specified LanguageCode exists in the SiteDirectory | Warning | - |
-| MA-0110 | Checks whether the Owner DomainOfExpertise is one of the activeDomains of the EngineeringModelSetup that is referenced by the container EngineeringModel | Warning | - |
+| **MA-0100** | Checks whether the specified LanguageCode exists in the SiteDirectory | Warning | - |
+| **MA-0110** | Checks whether the Owner DomainOfExpertise is one of the activeDomains of the EngineeringModelSetup that is referenced by the container EngineeringModel | Warning | - |
 | MA-0200 | Checks whether a referenced Category is the in chain of Reference Data Libraries | Error | - |
 | MA-0210 | Checks whether a referenced FileType is the in chain of Reference Data Libraries | Error | - |
 | MA-0220 | Checks whether a referenced ParameterType is the in chain of Reference Data Libraries | Error | - |
@@ -22,7 +22,7 @@ The following table provides an overview of the Rules:
 | MA-0310 | Checks whether a CategorizableThing is not a member of an abstract Category | Error | - |
 | MA-0400 | Checks whether a DefinedThing has at most one Definition per natural language | Error | - |
 | MA-0500 | Checks whether a Thing does not reference a DeprecatableThing where DeprecatableThing.isDeprecated = true | Warning | DeprecatableThing where DeprecatableThing.isDeprecated = true are ignored |
-| MA-0510 | Checks whether the source and target property of a BinaryRelationship are contained by the same Iteration that contains the BinaryRelationship | Warning | - |
+| **MA-0510** | Checks whether the source and target property of a BinaryRelationship are contained by the same Iteration that contains the BinaryRelationship | Warning | - |
 | MA-0520 | Checks whether a Parameter does not reference a CompoundParameterType where CompoundParameterType.isFinalized = false | Warning | - |
 | MA-0610 | Checks whether an ElementDefinition contains parameters that have unique names | Error | - |
 | MA-0620 | Checks whether an ElementDefinition contains parameters that have unique shortnames | Error | - |
@@ -34,3 +34,5 @@ The following table provides an overview of the Rules:
 | MA-0750 | Checks whether the QuantityKind.defaultScale is in the collection of all PossibleScales | Error | - |
 | MA-0800 | Checks whether the Requirement.shortname is unique within its containing RequirementsSpecification | Warning | - |
 | MA-0810 | Checks whether the ShortnamedThing.shortname is unique within its Container | Warning | - |
+
+> NOTE: rules in bold have been implemented
