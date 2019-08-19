@@ -20,7 +20,7 @@ The following table provides an overview of the Rules:
 | MA-0270 | Checks whether a referenced UnitPrefix is the in chain of Reference Data Libraries | Error | - |
 | MA-0300 | Checks whether a CategorizableThing is not a member of the same Category more than once, including via category sub-classing | Warning | - |
 | MA-0310 | Checks whether a CategorizableThing is not a member of an abstract Category | Error | - |
-| MA-0400 | Checks whether a DefinedThing has at most one Definition per natural language | Error | - |
+| **MA-0400** | Checks whether a DefinedThing has at most one Definition per natural language | Error | - |
 | MA-0500 | Checks whether a Thing does not reference a DeprecatableThing where DeprecatableThing.isDeprecated = true | Warning | DeprecatableThing where DeprecatableThing.isDeprecated = true are ignored |
 | **MA-0510** | Checks whether the source and target property of a BinaryRelationship are contained by the same Iteration that contains the BinaryRelationship | Warning | - |
 | MA-0520 | Checks whether a Parameter does not reference a CompoundParameterType where CompoundParameterType.isFinalized = false | Warning | - |
