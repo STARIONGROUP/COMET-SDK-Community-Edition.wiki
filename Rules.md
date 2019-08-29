@@ -10,7 +10,7 @@ The following table provides an overview of the Rules:
 | MA-0040 | Checks whether TelephoneNumber.value is a valid telephone number as specified in IETF RFC 3966 | Error | - |
 | **MA-0100** | Checks whether the specified LanguageCode exists in the SiteDirectory | Warning | - |
 | **MA-0110** | Checks whether the Owner DomainOfExpertise is one of the activeDomains of the EngineeringModelSetup that is referenced by the container EngineeringModel | Warning | - |
-| MA-0200 | Checks whether a referenced Category is the in chain of Reference Data Libraries | Error | - |
+| **MA-0200** | Checks whether a referenced Category is the in chain of Reference Data Libraries | Error | - |
 | MA-0210 | Checks whether a referenced FileType is the in chain of Reference Data Libraries | Error | - |
 | MA-0220 | Checks whether a referenced ParameterType is the in chain of Reference Data Libraries | Error | - |
 | MA-0230 | Checks whether a referenced MeasurementScale is the in chain of Reference Data Libraries | Error | - |
