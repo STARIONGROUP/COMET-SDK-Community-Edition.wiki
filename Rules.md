@@ -16,7 +16,7 @@ The following table provides an overview of the Rules:
 | **MA-0230** | Checks whether a referenced MeasurementScale is the in chain of Reference Data Libraries | Error | - |
 | **MA-0240** | Checks whether a referenced MeasurementUnit  is the in chain of Reference Data Libraries | Error | - |
 | **MA-0250** | Checks whether a referenced Rule is the in chain of Reference Data Libraries | Error | - |
-| MA-0260 | Checks whether a referenced ReferenceSource is the in chain of Reference Data Libraries | Error | instances of DomainOfExpertise, DomainOfExpertiseGroup, EngineeringModelSetup, ParticipantRole, PersonRole, ReferenceDataLibrary are excluded from this check |
+| **MA-0260** | Checks whether a referenced ReferenceSource is the in chain of Reference Data Libraries | Error | instances of DomainOfExpertise, DomainOfExpertiseGroup, EngineeringModelSetup, ParticipantRole, PersonRole, ReferenceDataLibrary are excluded from this check |
 | MA-0270 | Checks whether a referenced UnitPrefix is the in chain of Reference Data Libraries | Error | - |
 | MA-0300 | Checks whether a CategorizableThing is not a member of the same Category more than once, including via category sub-classing | Warning | - |
 | **MA-0310** | Checks whether a CategorizableThing is not a member of an abstract Category | Error | - |
