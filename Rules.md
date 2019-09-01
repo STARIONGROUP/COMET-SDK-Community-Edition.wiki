@@ -24,8 +24,8 @@ The following table provides an overview of the Rules:
 | **MA-0500** | Checks whether a Thing does not reference a DeprecatableThing where DeprecatableThing.isDeprecated = true | Warning | DeprecatableThing where DeprecatableThing.isDeprecated = true are ignored |
 | **MA-0510** | Checks whether the source and target property of a BinaryRelationship are contained by the same Iteration that contains the BinaryRelationship | Warning | - |
 | **MA-0520** | Checks whether a ParameterBase does not reference a CompoundParameterType where CompoundParameterType.isFinalized = false | Warning | - |
-| MA-0610 | Checks whether an ElementDefinition contains parameters that have unique names | Error | - |
-| MA-0620 | Checks whether an ElementDefinition contains parameters that have unique shortnames | Error | - |
+| **MA-0610** | Checks whether an ElementDefinition contains parameters that have unique names | Error | - |
+| **MA-0620** | Checks whether an ElementDefinition contains parameters that have unique shortnames | Error | - |
 | MA-0700 | Checks whether a ParameterType.shortname is case-sensitive unique within its containing ReferenceDataLibrary | Error | - |
 | MA-0710 | Checks whether a ParameterType.symbol is case-sensitive unique within its containing ReferenceDataLibrary | Error | - |
 | MA-0720 | Checks whether a Category.shortname is unique within its containing ReferenceDataLibrary | Error | - |
