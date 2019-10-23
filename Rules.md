@@ -34,5 +34,6 @@ The following table provides an overview of the Rules:
 | **MA-0750** | Checks whether the QuantityKind.defaultScale is in the collection of all PossibleScales | Error | - |
 | MA-0800 | Checks whether the Requirement.shortname is unique within its containing RequirementsSpecification | Warning | - |
 | MA-0810 | Checks whether the ShortnamedThing.shortname is unique within its Container | Warning | - |
+| MA-0900 | Checks whether the amount of Options in an Iteration of an EngineeringModel that is a Catalgue is not more than 1 | Warning | - |
 
 > NOTE: rules in bold have been implemented
