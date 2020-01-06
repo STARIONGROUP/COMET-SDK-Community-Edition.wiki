@@ -6,7 +6,8 @@ GitHub is used as source repository, for ticketing to report [issues](https://gi
 
 ## IDE
 
-The core develeopment team of the CDP4-SDK makes use of **Visual Studio 2017**, the community edition can be downloaded [here](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=15). We make use of [Jetbrains Resharper Ultimate](https://www.jetbrains.com/dotnet/) to make our developer lives easier.
+The core development team of the CDP4-SDK makes use of **Visual Studio 2017**, the community edition can be downloaded [here](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=15). We make use of [Jetbrains Resharper Ultimate](https://www.jetbrains.com/dotnet/) to make our developer lives easier.
+The solution contains a .DotSettings file that contains the core developer team's preferred Resharper code styles and formats.
 
 In order to get started with CDP4-SDK development, [download VS2017](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=15) and open the .sln file to load all the projects.
 
