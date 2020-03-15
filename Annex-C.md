@@ -9,7 +9,7 @@
 
 The CDP4&reg; provides extensions to both Annex A and Annex C.
   - The [[Annex-A Extensions|CDP4-Data-Model#ECSS-E-TM-10-25A-Annex-A Extensions]] include extra classess to enricht the data-model.
-  - The [[Annex C|Annex-C-Extensions]] extensions specify additions to the protocol.
+  - The [[Annex C Extensions|Annex-C-Extensions]] specify additions to the protocol.
 
 ## JSON REST API - C2
 
@@ -61,7 +61,7 @@ http://hostname:port/EngineeringModel/{iid}
 
 Even though an `EngineeringModel` contains items other than Iterations, to create, update or delete these kinds of Thingss a, POST message must be sent to an Iteration that is contained by the same `EngineeringModel`.
 
-A POST message is a JSON object that contains three properties also called parts; a part that contains those objects that need to be created, a part that contains the objects that need to be updated and those objects that need to be deleted. The CDP4 WebServices will execute the POST message as a transaction and if an operation on one of the instances fails, the whole operation or POST fails. As such the CDP4 WebServices guarantee so-called transaction safety.
+A POST message is a JSON object that contains three properties also called parts; a part that contains those objects that need to be created, a part that contains the objects that need to be updated and those objects that need to be deleted. The CDP4&reg; Web Services will execute the POST message as a transaction and if an operation on one of the instances fails, the whole operation or POST fails. As such the CDP4&reg; Web Services guarantee so-called transaction safety.
 
 The post message has the following format:
 

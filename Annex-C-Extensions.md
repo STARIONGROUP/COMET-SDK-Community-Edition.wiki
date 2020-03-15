@@ -1,6 +1,6 @@
 # Introduction
 
-The CDP4&reg; is compliant to ECSS-E-TM-10-25 [[Annex A|ECSS-E-TM-10-25A-Annex-A]], [[Annex C|Annex-B]] and [[Annex C|Annex-C]]. The CDP4&reg; provides more capabilities than a pure ECSS-E-TM-10-25 through extensions of Annex A and Annex C. The Annex C extensions are explained here. The following Annex C extensions can be identified:
+The CDP4&reg; is compliant to ECSS-E-TM-10-25 [[Annex A|ECSS-E-TM-10-25A-Annex-A]], [[Annex B|Annex-B]] and [[Annex C|Annex-C]]. The CDP4&reg; provides more capabilities than a pure ECSS-E-TM-10-25 through extensions of Annex A and Annex C. The Annex C extensions are explained here. The following Annex C extensions can be identified:
 
   - JSON REST API - C2
     - HTTP Headers
@@ -47,8 +47,69 @@ The **revisionFrom** and **revisionTo** query parametsers are used to request se
 
 ### Copy
 
+Annex C.2 prescribes the POST HTTP verb to create, update and delete items. The POST request has the following format, specified in [[Annex C - POST request|Annex-C#POST-requests]]. A POST message is a JSON object that contains three properties also called parts; a part that contains those objects that need to be created, a part that contains the objects that need to be updated and those objects that need to be deleted.
 
+```
+{
+  "_create": [],
+  "_update": [],
+  "_delete": []
+}
+```
 
+A **copy** part is added to the protocol to request the data-source, such as the CDP4&reg; Web Services, to copy `Thing`s between a source and a target Engineering Model. This increases performance and allows copy operations which would not be possible when constructed solely on the basis of **add** and subsequent **update** operations. Furthermore, it makes sure that a copy is complete and is not incomplete because a client may lag __behind__ with respect to data present on the server.
+
+Here after is defined in more details the copy operation.
+
+```
+{
+  "_delete", [],
+  "_update": [],
+  "_create": [],
+  "_copy": [
+    {
+      "source": {
+        "thing": {
+          "iid": "fe9295c5-af99-494e-86ff-e715837806ae",
+          "classKind": "ElementDefinition" 
+        },
+        "topContainer": {
+          "iid": "9ec982e4-ef72-4953-aa85-b158a95d8d56",
+          "classKind": "EngineeringModel"
+        },
+        "iterationId": "e163c5ad-f32b-4387-b805-f4b34600bc2c"
+      },
+      "target": {
+        "container": {
+	  "iid": "e163c5ad-f32b-4387-b805-f4b34600bc2c",
+	  "classKind": "Iteration"
+	},
+	"topContainer": {
+	  "iid": "9ec982e4-ef72-4953-aa85-b158a95d8d56",
+	  "classKind": "EngineeringModel"
+	},
+	"iterationId": "e163c5ad-f32b-4387-b805-f4b34600bc2c"	
+      },
+      "options": {
+	"copyKind": "Deep",
+	"keepValues": true,
+	"keepOwner": true
+      },
+      "activeOwner" : "0e92edde-fdff-41db-9b1d-f2e484f12535"
+    }    
+  ]
+}
+```
+
+ - **Source**: The source specifies the `Thing` that is to be copied. The source `Thing` is defined by the `Thing`'s `ClassKind` and unique identifier, along with its top-container information and optionnally the `Iteration` identifier if the data is contained by an `Iteration`.
+  - **Target**: The target specifies the target container in which the `Thing` will be copied. The target is defined by the target container `ClassKind` and unique identifier along with its top-container information and optionnally the `Iteration` identifier if the data is contained by an `Iteration`. The target may be the same as the source, which effectively means that a `Thing` is copied inside the Model it already resides.
+  - **Options**
+    - copyKind: (Deep|Shallow) specifies whether the whole containment hierarchy shall be copied in the target (Deep), or just the object without its containment (Shallow) tree
+    - keepValues?: (true, false) specifies whether the values shall be kept if **Parameter**, **ParameterOverride** or **ParameterSubscription** are copied 
+    - keepOwner?: (true|false) specifies whether the owner are kept when applicable.
+   **Active owner**: This option specifies the identifier of the domain responsible for the operation and is used if ownership of copied object are changed when applicable
+
+> NOTE: Option and State-dependency of parameters are only kept when copying an `Thing` in the same `Iteration`. They are otherwise dropped. Categories shall be discarded during the copy operation if the category are not available in the target Engineering Model.
 
 ### Restore and Reseed
 
