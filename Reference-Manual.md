@@ -30,3 +30,5 @@ For each `Class` the documentation contains the following:
   - Description: a human readable definition of the property/
   - Inheritance: the class in the inheritance tree on which the property is defined.
 
+---
+<p align="center">[[« CDP4&reg; Data Model|Reference-Manual]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Common-CE DTO »|DTO]]</p>
