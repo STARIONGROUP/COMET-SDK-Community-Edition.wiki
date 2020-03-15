@@ -11,15 +11,7 @@ The **CDP4ServicesDal** library is a very light weight library, it exposes only 
 
 ### HTTP Headers
 
-The [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) are able to include or exclude the [[CDP4 Data Model]] classes in the response of a GET or POST request. HTTTP headers are used to communicate to the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) that the client supports CDP4&reg; concepts and what [[version|Meta-Data#cdp-version]] is supported. The `Accept-CDP` HTTP header is used to let the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) know that CDP4&reg; extensions are accepted by the client that is making the GET or POST requests.
-
-A response from the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) will always contain the following HTTP Headers:
-
-  - CDP4-Server: The header that is used to communicate the version of the server that is being used
-  - CDP4-Common: The header that specifies the version of the CDP4Common library that is being used
-  - Content-Type: The header that specifies the ECCS-E-TM-10-25 protocol and it's version
-
-> The CDP4&reg; HTTP headers must be present in the response, if they are not present this means the **CDP4ServicesDal** is used to communicate with a server that is not an instance of the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). If that is the case, the **CDP4ServicesDal** should not be used. Use the [[CDP4WspDal|CDP4WspDal Overview]] instead. A [HeaderException](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4ServicesDal/Headers.cs) will be thrown if the expected HTTP Headers are missing from the response.
+The **CDP4ServicesDal** should only be used to communicate with an instance of the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). The CDP4&reg; Web Services always include CDP4&reg; specific [[HTTP headers|Annex-C-Extensions#HTTP-Headers]]. If these headers are missing, then the DAL is used to communicate with a plain E-TM-10-25 data source. If that is the case, the **CDP4ServicesDal** should not be used. Use the [[CDP4WspDal|CDP4WspDal Overview]] instead. A [HeaderException](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4ServicesDal/Headers.cs) will be thrown if the expected HTTP Headers are missing from the response.
 
 ### DalExport
 

@@ -56,6 +56,7 @@
 
 1. [[Overview|CDP4ServicesDal Overview]]
 1. [[Examples|CDP4ServicesDal Examples]]
+1. [[Copy Operation Protocol]]
 
 ## CDP4JsonFileDal-CE
 
@@ -72,3 +73,7 @@
 1. [[Annex A|ECSS-E-TM-10-25A-Annex-A]]
 1. [[Annex B]]
 1. [[Annex C]]
+   - [[Introduction|Annex C#Introduction]]
+   - [[JSON REST API|Annex C#JSON REST API - C2]]
+   - [[JSON Exchange File Format|Annex C#JSON Exchange File Format - C3]]
+1. [[Annex C Extensions]]

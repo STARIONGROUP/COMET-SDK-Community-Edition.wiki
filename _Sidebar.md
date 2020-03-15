@@ -76,3 +76,4 @@
    - [[Introduction|Annex C#Introduction]]
    - [[JSON REST API|Annex C#JSON REST API - C2]]
    - [[JSON Exchange File Format|Annex C#JSON Exchange File Format - C3]]
+1. [[Annex C Extensions]]
