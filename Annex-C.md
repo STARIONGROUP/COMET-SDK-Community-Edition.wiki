@@ -7,7 +7,7 @@
 
 > The CDP4 is fully compliant with the standard. The CDP4-SDK can be used to create applications client and server side that implement the [[JSON REST API|Annex-C#json-rest-api]]. It also provides an implementation of to read from and write a file that conforms to the [[JSON Exchange File Format|Annex-C#file-based-exchange]]. The CDP4 Desktop application can communicate with a [[JSON REST API|Annex-C#json-rest-api]], of which the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) are an implementation. The [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) can export data to a [[JSON Exchange File Format|Annex-C#file-based-exchange]] and can be seeded from a [[JSON Exchange File Format|Annex-C#file-based-exchange]].
 
-## JSON REST API
+## JSON REST API - C2
 
 The JSON REST API is a particular flavor of REST. Two HTTP verbs are supported: **GET** and **POST**, _DELETE_, _PUT_ and _PATCH_ are not supported. GET requests are used to retrieve data. POST requests are used to create, update and delete data; multiple operations are supported in one POST request, allowing an API user to add, update and delete different objects with one request.
 
@@ -256,7 +256,7 @@ It is forbidden to include an `ActualState` in the _create or _delete part of a 
   - An `ActualState` is deleted when a `PossibleFinitestate` is deleted from a `PossibleFinitestateList` that is being referenced by an `ActualStateList`.
   - An `ActualState` is deleted when a `PossibleFinitestateList` is deleted from the `PossibleFinitestateList` instances that are being referenced by an `ActualStateList`.
 
-## JSON Exchange File Format
+## JSON Exchange File Format - C3
 
 The JSON Exchange File Format is used to exhange a Site Directory, Reference Data Libraries and Engineering Models between 2 parties. The CDP4 Web Services can be initialized, or seeded, from such a file. The archive is an implementation neutral means to exchange ECSS-E-TM-10-25 data. 
 
@@ -372,3 +372,4 @@ The following snippet provides an example of the content of the **header** file
   - The archive may contain a folder named "Extensions".
   - The Extensions Folder may contain any file or folder content that is used by an implementation in addition to the standardised content as specified in the rest of this file format.
   - It is recommended that the content of Extensions Folder conforms to similar JSON formats as the rest of this file format.
+
