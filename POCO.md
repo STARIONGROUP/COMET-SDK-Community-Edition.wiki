@@ -79,7 +79,7 @@ The POCO's expose helper properties and helper methods to assist in using the PO
 
 ### Containment and Routes
 
-The following properties and methods expose functionality to work with the [[Containment]] features of the [[CDP4 Data Model]].
+The following properties and methods expose functionality to work with the [[[CDP4&reg; Data Model|CDP4-Data-Model#Containment]] features of the [[CDP4&reg; Data Model|CDP4 Data Model]].
 
 1. Route: Gets the `containement` route of the current `Thing`.
 1. Container: Gets or sets the Container of the current `Thing`.

@@ -29,7 +29,14 @@ The following table specifies the released versions of [[ECSS-E-TM-10-25A-Annex-
 
 ### Person and Domain-Of-Expertise permission handling
 
-> description coming soon
+The CDP4&reg; Data Model contains a mechanism to express the authorization or [[Permissions]] a `Person` or model `Participant` has by means of the `PersonRole` and the `ParticipantRole` classes. In essence, a role can be defined which has read or read-write access to a data model type or `ClassKind`.
+
+> Example:If a Participant has read access to `ElementDefinition`s, that Participant has read access to all `ElementDefinition`s in an Engineering Model.
+
+While this is suffucient for most use cases, sometimes it is not, and certains Persons or Domains of Expertise should be excluded from being able to read/write a specific instance. This is achieved by means of the following attributes on the `Thing` class.
+
+  - excludedDomain: A list of DomainOfExpertise that is not authorized to read or write the Thing. A DomainOfExpertise cannot be excluded from it's own DomainOfExpertise
+  - excludedPerson: A list of Person that is not authorized to read or write the Thing. A Person cannot be excluded from it's own Person.
 
 ### Ad-Hoc reporting
 

@@ -28,7 +28,7 @@ A response from the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-W
 
 The [[revision query-parameter|Annex-C#GET-requests]] is used to request the objects that have a revision equal to or higher than a certain revision number. This query-parameter is used to requests only those objects that have been added or updated after a specific revision; this provides support in a polling strategy to only retrieve the _new_ and _updated_ objects.
 
-The **timeTravel** query parameter is used to request a specific revision of an object, including its contained object graph.
+The **timeTravel** query parameter on the other hand is used to request a specific revision of an object, including its contained object graph.
 
 | parameter | value | description | Combination |
 | --------- | ----- | ----------- | ----------- |

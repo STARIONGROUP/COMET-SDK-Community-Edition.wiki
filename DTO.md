@@ -4,9 +4,9 @@ A **Data Transfer Object** or DTO is an object that carries data between process
 
 ## Thing
 
-In the [[CDP4 Data Model]] there is one abstract super class from which all classes in the domain model derive. This is the [Thing](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Dto/Thing.cs) class. A `Thing` DTO has a property called `ClassKind`, which is an assertion of the `ClassKind` of this Thing, denoting its actual class. The [ClassKind](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ClassKind.cs) enumeration is part of the [[CDP4 Data Model]] and is used include type information for serialization as well as for the specification of Permissions.
+In the [[CDP4&reg; Data Model|CDP4 Data Model]] there is one abstract super class from which all classes in the domain model derive. This is the [Thing](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Dto/Thing.cs) class. A `Thing` DTO has a property called `ClassKind`, which is an assertion of the `ClassKind` of this Thing, denoting its actual class. The [ClassKind](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ClassKind.cs) enumeration is part of the [[CDP4&reg; Data Model|CDP4 Data Model]] and is used include type information for serialization as well as for the specification of Permissions.
 
-The [[CDP4 Data Model]] contains more concepts to facilitate Concurrent Design than are prescribed by [[ECSS E TM 10 25A Annex A]]. These extensions also derive from the `Thing` class and are processed by the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). The CDP4&reg; extensions to [[ECSS E TM 10 25A Annex A]] are decorated with the [[CDPVersion|Meta-Data#cdp-version]] C# Attribute.
+The [[CDP4&reg; Data Model|CDP4 Data Model]] contains more concepts to facilitate Concurrent Design than are prescribed by [[ECSS E TM 10 25A Annex A]]. These extensions also derive from the `Thing` class and are processed by the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). The CDP4&reg; extensions to [[ECSS E TM 10 25A Annex A]] are decorated with the [[CDPVersion|Meta-Data#cdp-version]] C# Attribute.
 
 ## Containment
 
@@ -14,10 +14,10 @@ The [[CDP4 Data Model]] contains more concepts to facilitate Concurrent Design t
 
 > Representation of a top container. A concrete subclass of [TopContainer](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenDto/TopContainer.cs) must be instantiated as a singleton in a dataset. This singleton instance is the top containing object of all objects in the composite tree of objects in the dataset, and therefore also the natural first entry point for navigating to all data contained in the dataset through composite structure.
 
-The containment tree is expressed in the [[CDP4 Data Model]] by means of [composite aggregation](https://en.wikipedia.org/wiki/Class_diagram#Aggregation). Classes that are contained by another class in the [[CDP4 Data Model]] are decorated by the [[Container|meta-data#ContainerAttribute]] C# attribute. The [[Container|meta-data#ContainerAttribute]] attribute has 2 properties:
+The containment tree is expressed in the [[CDP4&reg; Data Model|CDP4 Data Model]] by means of [composite aggregation](https://en.wikipedia.org/wiki/Class_diagram#Aggregation). Classes that are contained by another class in the [[CDP4&reg; Data Model|CDP4 Data Model]] are decorated by the [[Container|meta-data#ContainerAttribute]] C# attribute. The [[Container|meta-data#ContainerAttribute]] attribute has 2 properties:
   - the `ClassType` that specifies the `Type` of the container,
   - the `PropertyName` that specifies the name of the property that contains the decorated class.
-A class in the [[CDP4 Data Model]] will always only be contained by 1 other class in the [[CDP4 Data Model]].
+A class in the [[CDP4&reg; Data Model|CDP4 Data Model]] will always only be contained by 1 other class in the [[CDP4&reg; Data Model|CDP4 Data Model]].
 
 Read more about containment [[here|CDP4-Data-Model#containment]].
 
@@ -29,7 +29,7 @@ Each CDP4&reg; DTO contains 2 constructors:
 
 ## Data Model Properties
 
-Properties defined by the [[CDP4 Data Model]] are all decorated in the DTO's with the [[UmlInformation|Meta-Data#umlinformationattribute]] C# annotation providing meta-data regarding that property as well as the [DataMember](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=netframework-4.7.1) attribute. Derived properties are provided in the DTO's for completeness only, the getters and setters should not be called, an `InvalidOperationException` exception will be thrown. Derived properties are also decorated with the `XmlIgonore` C# attribute so that XML serialization frameworks of .NET ignore these properties.
+Properties defined by the [[CDP4&reg; Data Model|CDP4 Data Model]] are all decorated in the DTO's with the [[UmlInformation|Meta-Data#umlinformationattribute]] C# annotation providing meta-data regarding that property as well as the [DataMember](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=netframework-4.7.1) attribute. Derived properties are provided in the DTO's for completeness only, the getters and setters should not be called, an `InvalidOperationException` exception will be thrown. Derived properties are also decorated with the `XmlIgonore` C# attribute so that XML serialization frameworks of .NET ignore these properties.
 
 ## Helper methods and Properties
 
@@ -53,7 +53,7 @@ The DTO's expose helper properties and helper methods to assist in using the DTO
 
 ### DeepClone
 
-The `DeeplCone<T>` method creates and returns a clone of a [[DTO]] where all properties that are defined as part of the [[CDP4&reg; Data Model]] are copied. 
+The `DeeplCone<T>` method creates and returns a clone of a [[DTO]] where all properties that are defined as part of the [[CDP4&reg; Data Model|CDP4 Data Model]] are copied. 
 
 ### ResolveCopy and ResolveCopyReference
 

@@ -42,4 +42,4 @@ The Assembler class manages one [[Cache]], the [[Cache]] that corresponds to the
 
 ## PocoThingFactory
 
-The [PocoThingFactory](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Helpers/PocoThingFactory.cs) class is used by the Assembler to resolve the references of [[POCO] ojects to other [[POCO]] objects.
+The [PocoThingFactory](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Helpers/PocoThingFactory.cs) class is used by the Assembler to resolve the references of [[POCO]] ojects to other [[POCO]] objects.

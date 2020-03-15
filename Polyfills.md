@@ -9,6 +9,7 @@ The CDP4-SDK provides support for the following target frameworks:
 * net462
 * net47
 * netstandard1.6
+* netstandard2.0
 
 ## Query* methods
 

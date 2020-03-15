@@ -2,14 +2,14 @@ We welcome contributions to the CDP4-SDK Codebase, Please read the [Contribution
 
 ## Tickets, Documentation and Code Review
 
-GitHub is used as source repository, for ticketing to report [issues](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/issues) as well as for [[documentation|Documentation]]. The [RHEA](https://www.rheagroup.com/) core team members make use of a RHEA internal [Phabricator](https://phacility.com/) instance. We use Phabricator pre-commit code review called [differential](https://phacility.com/phabricator/differential), but we are happy to use GitHub PR's and associated Code Reviews to collaborate with the wider community.
+GitHub is used as source repository, for ticketing to report [issues](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/issues) as well as for [[documentation|Documentation]]. The [RHEA](https://www.rheagroup.com/) core team members also make use of a RHEA internal [Phabricator](https://phacility.com/) instance. We use Phabricator pre-commit code review called [differential](https://phacility.com/phabricator/differential), but we are happy to use GitHub PR's and associated Code Reviews to collaborate with the wider community.
 
 ## IDE
 
-The core development team of the CDP4-SDK makes use of **Visual Studio 2017**, the community edition can be downloaded [here](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=15). We make use of [Jetbrains Resharper Ultimate](https://www.jetbrains.com/dotnet/) to make our developer lives easier.
+The core development team of the CDP4-SDK makes use of **Visual Studio 2019**, the community edition can be downloaded [here](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16). We make use of [Jetbrains Resharper Ultimate](https://www.jetbrains.com/dotnet/) to make our developer lives easier.
 The solution contains a .DotSettings file that contains the core developer team's preferred Resharper code styles and formats.
 
-In order to get started with CDP4-SDK development, [download VS2017](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=15) and open the .sln file to load all the projects.
+In order to get started with CDP4-SDK development, [download VS2019](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16) and open the .sln file to load all the projects.
 
 ## Continous Integration
 

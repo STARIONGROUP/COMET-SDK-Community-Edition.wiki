@@ -6,6 +6,7 @@ The **CDP4WspDal** library is a C# library that provides an implementation of [[
 
 The **CDP4WspDal** library is a very light weight library, it exposes only one class:
   - [CDP4WspDal](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4WspDal/WSPDal.cs): The class used to perform GET and POST requests on the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). It implements the IDal interface and extends the abstract [[Dal]] super class.
+  - **CDP4WspDal** library does **NOT** support the [[CDP4-Data-Model#ECSS-E-TM-10-25A-Annex-A-Extensions|E-TM-10-25 Annex A Extensions] and [[E-TM-10-25 Annex C Extensions|Annex-C-Extensions]].
 
 ## DalExport
 

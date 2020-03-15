@@ -1,6 +1,6 @@
 ## Introduction
 
-The CDP4-SDK provides different means to use and inspect the structure of the [[CDP4 Data Model]]. This can be useful for serialization and deserialization purposes, but also for the construction of the full object graph based on the [[POCO]] classes. Two mechanisms are provided for this purpuse. The `UmlInformationAttribute` C# attribute and the `MetaInfo` classes.
+The CDP4-SDK provides different means to use and inspect the structure of the [[CDP4&reg; Data Model|CDP4 Data Model]]. This can be useful for serialization and deserialization purposes, but also for the construction of the full object graph based on the [[POCO]] classes. Two mechanisms are provided for this purpuse. The `UmlInformationAttribute` C# attribute and the `MetaInfo` classes.
 
 ### ContainerAttribute
 
@@ -23,7 +23,7 @@ The ContainerAttribute can be used in combination with reflection to determine w
 
 ### UmlInformationAttribute
 
-The [UmlInformationAttribute](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Attributes/UmlInformationAttribute.cs) is used to decorate properties of [[CDP4 Data Model]] classes with information derived from the UML model. The `UmlInformationAttribute` has the following properties:
+The [UmlInformationAttribute](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Attributes/UmlInformationAttribute.cs) is used to decorate properties of [[CDP4&reg; Data Model|CDP4 Data Model]] classes with information derived from the UML model. The `UmlInformationAttribute` has the following properties:
 
   - **Aggregation**: Specification of the `AggregationKind` which has as possible values `None`, `Shared`, and `Composite`
   - **IsOrdered**: A value that indicates whether the property is `ordered`. Ordered properties are encapsulated by the [OrderedItem](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/3a39211b174fb266d63adfe2d793352b7f372a8e/CDP4Common/Types/OrderedItem.cs) class that makes use of a key/value pair to maintain the order.
@@ -35,17 +35,17 @@ The `UmlInformationAttribute` can be used with reflection to extract all attribu
 
 ### CDP Version
 
-The [[CDP4 Data Model]] is in essence an extension of [[ECSS-E-TM-10-25A]]. It includes extra classes and properties on existing classes that extend the data model based on experience gained in the last 10+ years with CDP3. The properties and classes in the data model that are extensions of [[ECSS-E-TM-10-25A]] are decorated with the [CDPVersionAttribute](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Attributes/CDPVersionAttribute.cs).
+The [[CDP4&reg; Data Model|CDP4 Data Model]] is in essence an extension of [[ECSS-E-TM-10-25A]]. It includes extra classes and properties on existing classes that extend the data model based on experience gained in the last 10+ years with CDP3. The properties and classes in the data model that are extensions of [[ECSS-E-TM-10-25A]] are decorated with the [CDPVersionAttribute](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Attributes/CDPVersionAttribute.cs).
 
 The `CDPVersion` attribute has one property called `Version`, this denotes the version of the data-model that the extension (a class or a property) is a member of. 
 
-The [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) make use of this attribute to return valid data to a client that makes use of the REST API. In case a client does not specify what version of the CDP4&reg; Data Model it supports, the response will be pure [[ECSS-E-TM-10-25A Annex C.2|Annex C]]. In case the `CDPVersion` is specified, including the actual version number, those classes and properties that are a member of that version will be returned. This mechanimsm ensures that multiple implementations of the [[CDP4 Data Model]] can be used in combination in one Concurrent Design environment.
+The [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) make use of this attribute to return valid data to a client that makes use of the REST API. In case a client does not specify what version of the CDP4&reg; Data Model it supports, the response will be pure [[ECSS-E-TM-10-25A Annex C.2|Annex C]]. In case the `CDPVersion` is specified, including the actual version number, those classes and properties that are a member of that version will be returned. This mechanimsm ensures that multiple implementations of the [[CDP4&reg; Data Model|CDP4 Data Model]] can be used in combination in one Concurrent Design environment.
 
 ### MetaInfo Classes
 
-All the classes that are part of the [[CDP4 Data Model]] are implemented as a [[DTO]]s and a [[POCO]]s. Next to the [[DTO]]s and the [[POCO]]s, the CDP4-SDK also provides for each of these classes a `MetaInfo` Class. The `MetaInfo` classes provide helper methods that would otherwise require a lot of reflection which would make any implementation slow. These helper methods are used by the [[CDP4JsonSerializer]] for optimised (de)serialization and by the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) to determine how the database needs to be queried in an optimal way without relying on (slow-er) reflection.
+All the classes that are part of the [[CDP4&reg; Data Model|CDP4 Data Model]] are implemented as a [[DTO]]s and a [[POCO]]s. Next to the [[DTO]]s and the [[POCO]]s, the CDP4-SDK also provides for each of these classes a `MetaInfo` Class. The `MetaInfo` classes provide helper methods that would otherwise require a lot of reflection which would make any implementation slow. These helper methods are used by the [[CDP4JsonSerializer]] for optimised (de)serialization and by the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) to determine how the database needs to be queried in an optimal way without relying on (slow-er) reflection.
 
-Each [[CDP4 Data Model]] class is represented by an Interface that adheres to the following naming convention:
+Each [[CDP4&reg; Data Model|CDP4 Data Model]] class is represented by an Interface that adheres to the following naming convention:
 
 ```
 <Class-Name>MetaInfo

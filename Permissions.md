@@ -116,7 +116,7 @@ participantPermission.AccessRight = ParticipantAccessRightKind.READ;
 
 ### Instance level Permissions
 
-[[ECSS-E-TM-10-25A-Annex-A]] supports datatype based roles and permissions, but has no support for instance level persmissions. The [[CDP4 Data Model]] extends the [[ECSS-E-TM-10-25A-Annex-A]] authorization system with instance level permissions. The abstract super class Thing, from which all classes derive has 2 extra properties:
+[[ECSS-E-TM-10-25A-Annex-A]] supports datatype based roles and permissions, but has no support for instance level persmissions. The [[CDP4&reg; Data Model|CDP4 Data Model]] extends the [[ECSS-E-TM-10-25A-Annex-A]] authorization system with instance level permissions. The abstract super class Thing, from which all classes derive has 2 extra properties:
 
 1. ExcludedDomain: the list of DomainOfExpertise that should not be allowed to READ or MODIFY the Thing
 1. ExcludedPerson: the list of Person that should not be allowed to READ or MODIFY the Thing

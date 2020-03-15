@@ -6,6 +6,7 @@ The [[CDP4 Data Model]] includes more classes than the [[ECSS-E-TM-10-25A|ECSS-E
 
 The **CDP4ServicesDal** library is a very light weight library, it exposes only one class:
   - [CdpServicesDal](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4ServicesDal/CdpServicesDal.cs): The class used to perform GET and POST requests on the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). It implements the IDal interface and extends the abstract [[Dal]] super class.
+  - **CDP4ServicesDal** library supports the [[CDP4-Data-Model#ECSS-E-TM-10-25A-Annex-A-Extensions|E-TM-10-25 Annex A Extensions] and [[E-TM-10-25 Annex C Extensions|Annex-C-Extensions]]
 
 ## CDP Version and HTTP Headers
 
