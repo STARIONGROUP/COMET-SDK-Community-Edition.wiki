@@ -8,7 +8,7 @@ In the CDP4-SDK [[DTO]] instances are converted to [[POCO]] instances where prop
 
 In the [[CDP4 Data Model]] there is one abstract super class from which all classes in the domain model derive. This is the [Thing](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Poco/Thing.cs) class. A `Thing` POCO has a property called `ClassKind`, which is an assertion of the `ClassKind` of this Thing, denoting its actual class. The [ClassKind](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ClassKind.cs) enumeration is part of the [[CDP4 Data Model]] and is used include type information for serialization as well as for the specification of Permissions.
 
-The [[CDP4 Data Model]] contains more concepts to facilitate Concurrent Design than are prescribed by [[ECSS E TM 10 25A Annex A]]. These extensions also derive from the `Thing` class and are processed by the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). The CDP4 extensions to [[ECSS E TM 10 25A Annex A]] are decorated with the [[CDPVersion|Meta-Data#cdp-version]] C# Attribute.
+The [[CDP4 Data Model]] contains more concepts to facilitate Concurrent Design than are prescribed by [[ECSS E TM 10 25A Annex A]]. These extensions also derive from the `Thing` class and are processed by the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). The CDP4&reg; extensions to [[ECSS E TM 10 25A Annex A]] are decorated with the [[CDPVersion|Meta-Data#cdp-version]] C# Attribute.
 
 Each `Thing` has a reference to the [[Cache]] that contains that `Thing` and to the `URI` of the data-source that it originated from.
 
@@ -28,7 +28,7 @@ Read more about containment [[here|CDP4-Data-Model#containment]].
 
 ## Constructor
 
-Each CDP4 POCO contains 2 constructors:
+Each CDP4&reg; POCO contains 2 constructors:
 1. A Parameter-less constructor that includes initialization logic for properties that are of type `ContainerList<T>` and `OrderedItemList<T>`.
 
 1. A constructor that takes as arguments the `unique identifier`, the [[Cache]] and the `URI` of that data-source that the POCO originated from. This constructor also initializes the `ContainerList<T>` and `OrderedItemList<T>` properties.

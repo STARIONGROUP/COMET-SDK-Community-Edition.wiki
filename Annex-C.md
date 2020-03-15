@@ -304,7 +304,7 @@ The exchange file is a ZIP archive that contains multiple folders and files. The
   - Optional properties shall be assigned the value null when not used.
   - For human readability the JSON object should be formatted as indented pretty print
 
-The following snippet provides an example of the content of the **header** fiel
+The following snippet provides an example of the content of the **header** file
 
 ```
 {

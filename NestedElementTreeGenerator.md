@@ -1,6 +1,6 @@
 ## Introduction
 
-With the CDP4 users can model an architecture of a complex system. This is done by means of ElementDefinitions and ElementUsages. With these two concepts an implicit architecture can be modelled. Each ElementDefinition can contain multiple ElementUsages that reference other ElementDefinitions than the one they are contained by.
+With the CDP4&reg; users can model an architecture of a complex system. This is done by means of ElementDefinitions and ElementUsages. With these two concepts an implicit architecture can be modelled. Each ElementDefinition can contain multiple ElementUsages that reference other ElementDefinitions than the one they are contained by.
 
 Below you see an example of a car that contains a chassis which in turn contains 4 wheels:
 

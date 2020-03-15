@@ -44,7 +44,7 @@ siteDirectory.person.Add(person);
 var json = serializer.SerializeToStream(siteDirectory, true);
 ```
 
-## CDP4 Optimized Serialization 
+## CDP4&reg; Optimized Serialization 
 
 The [Json.NET](https://www.newtonsoft.com/json) library provides means to customize and control how objects are serialized. The [JsonSerializer](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonSerializer.htm) is used for serialization, using the [JsonConverter](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonConverter.htm) for optimized [[DTO]] and [[Classless-DTO]] serialization.
 

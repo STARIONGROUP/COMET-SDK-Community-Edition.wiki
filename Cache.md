@@ -4,9 +4,9 @@ Caching enables storage data in memory for rapid access. When the data is access
 
 > The `cache` should be used for the development of end-user applications such as the [CDP4-IME](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition), it is not designed for server applications.
 
-## CDP4 Caching
+## CDP4&reg; Caching
 
-The CDP4 cache is implemented using the [ConcurrentDictionary](https://docs.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2?view=netframework-4.7). The `ConcurrentDictionary` represents a thread-safe collection of key/value pairs that can be accessed by multiple threads concurrently.
+The CDP4&reg; cache is implemented using the [ConcurrentDictionary](https://docs.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2?view=netframework-4.7). The `ConcurrentDictionary` represents a thread-safe collection of key/value pairs that can be accessed by multiple threads concurrently.
 
 ```C#
 ConcurrentDictionary<CacheKey, Lazy<Thing>> cache

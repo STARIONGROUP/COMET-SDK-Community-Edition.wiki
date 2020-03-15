@@ -1,12 +1,12 @@
 ## Introduction
 
-A **Data Transfer Object** or DTO is an object that carries data between processes. DTO's are used to transfer data between the end-user applications such as the [CDP4-IME](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition) and the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). Each class defined in the CDP4 Data-Model is implemented, by means of code-generation and hand-coding, as a DTO and a [[POCO]]. The CDP4 Data-Model only defines properties and no methods. All DTO's are code-generated as `partial` classes in the `AutoGenDto` solution folder. Hand-coded logic is coded in class files with the same namespace and name in the `Dto` solution folder.
+A **Data Transfer Object** or DTO is an object that carries data between processes. DTO's are used to transfer data between the end-user applications such as the [CDP4-IME](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition) and the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). Each class defined in the CDP4&reg; Data-Model is implemented, by means of code-generation and hand-coding, as a DTO and a [[POCO]]. The CDP4&reg; Data-Model only defines properties and no methods. All DTO's are code-generated as `partial` classes in the `AutoGenDto` solution folder. Hand-coded logic is coded in class files with the same namespace and name in the `Dto` solution folder.
 
 ## Thing
 
 In the [[CDP4 Data Model]] there is one abstract super class from which all classes in the domain model derive. This is the [Thing](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Dto/Thing.cs) class. A `Thing` DTO has a property called `ClassKind`, which is an assertion of the `ClassKind` of this Thing, denoting its actual class. The [ClassKind](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ClassKind.cs) enumeration is part of the [[CDP4 Data Model]] and is used include type information for serialization as well as for the specification of Permissions.
 
-The [[CDP4 Data Model]] contains more concepts to facilitate Concurrent Design than are prescribed by [[ECSS E TM 10 25A Annex A]]. These extensions also derive from the `Thing` class and are processed by the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). The CDP4 extensions to [[ECSS E TM 10 25A Annex A]] are decorated with the [[CDPVersion|Meta-Data#cdp-version]] C# Attribute.
+The [[CDP4 Data Model]] contains more concepts to facilitate Concurrent Design than are prescribed by [[ECSS E TM 10 25A Annex A]]. These extensions also derive from the `Thing` class and are processed by the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). The CDP4&reg; extensions to [[ECSS E TM 10 25A Annex A]] are decorated with the [[CDPVersion|Meta-Data#cdp-version]] C# Attribute.
 
 ## Containment
 
@@ -23,7 +23,7 @@ Read more about containment [[here|CDP4-Data-Model#containment]].
 
 ## Constructor
 
-Each CDP4 DTO contains 2 constructors:
+Each CDP4&reg; DTO contains 2 constructors:
 1. A Parameter-less constructor that includes initialization logic for `IEnumerable<T>` properties.
 1. A constructor that takes as arguments the `unique identifier` and the `revision` number of the class. This constructor also initializes the `IEnumerable<T>` properties.
 
@@ -53,8 +53,8 @@ The DTO's expose helper properties and helper methods to assist in using the DTO
 
 ### DeepClone
 
-The `DeeplCone<T>` method creates and returns a clone of a [[DTO]] where all properties that are defined as part of the [[CDP4 Data Model]] are copied. 
+The `DeeplCone<T>` method creates and returns a clone of a [[DTO]] where all properties that are defined as part of the [[CDP4&reg; Data Model]] are copied. 
 
 ### ResolveCopy and ResolveCopyReference
 
-The `ResolveCopy` and `ResolveCopyReference` helper methods are convenience methods used by the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). These should not be used by API developers. These methods are planned to be removed from the CDP4-SDK and moved to the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) project.
+The `ResolveCopy` and `ResolveCopyReference` helper methods are convenience methods used by the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). These should not be used by API developers. These methods are planned to be removed from the CDP4-SDK and moved to the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) project.

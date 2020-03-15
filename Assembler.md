@@ -32,7 +32,7 @@ The **SiteDirectory** object is a singleton in a specific data-source. The **Ret
 
 ### Cache
 
-The CDP4 cache is implemented using the [ConcurrentDictionary](https://docs.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2?view=netframework-4.7). The `ConcurrentDictionary` represents a thread-safe collection of key/value pairs that can be accessed by multiple threads concurrently.
+The CDP4&reg; cache is implemented using the [ConcurrentDictionary](https://docs.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2?view=netframework-4.7). The `ConcurrentDictionary` represents a thread-safe collection of key/value pairs that can be accessed by multiple threads concurrently.
 
 ```C#
 ConcurrentDictionary<CacheKey, Lazy<Thing>> cache

@@ -9,7 +9,7 @@ var serializer = new Cdp4JsonSerializer(this.metadataprovider, new Version(1, 1,
 var dtos = serializer.Deserialize(stream);
 ```
 
-## CDP4 Optimized Deserialization 
+## CDP4&reg; Optimized Deserialization 
 
 The [Json.NET](https://www.newtonsoft.com/json) library provides means to customize and control how objects are deserialized. The [JsonSerializer](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonSerializer.htm) is used for deserialization, using the [JsonConverter](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonConverter.htm) for optimized [[DTO]] and [[Classless-DTO]] deserialization.
 
