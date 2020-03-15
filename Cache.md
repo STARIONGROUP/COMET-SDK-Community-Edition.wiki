@@ -35,5 +35,5 @@ These functionality provided by these methods can be implemented using alternati
 * Instead of `dictionary.Count()` use `dictionary.Skip(0).Count()`
 * Instead of `Keys` and `Values` properties use a LINQ select like this: `dictionary.Select(item => item.Key)`
 
----
+***
 <p align="center">[[« CDP4Common-CE POCO|POCO]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Common-CE Types »|Types]]</p>
