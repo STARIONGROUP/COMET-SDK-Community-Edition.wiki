@@ -10,7 +10,7 @@ The CDP4&reg; is compliant to ECSS-E-TM-10-25 [[Annex A|ECSS-E-TM-10-25A-Annex-A
     - Restore and Reseed
   - JSON Exchange File Format - C3
 
-These extensions have been implemented on the [[CDP4&reg; Web Services|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition]] and the [[CDP4ServicesDal-CE]].
+These extensions have been implemented on the [[CDP4&reg; Web Services|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition]] and the [[CDP4ServicesDal-Overview]].
 
 ## JSON REST API
 

@@ -4,7 +4,7 @@ The CDP4&reg; Data Model is a UML model that contains the concepts and their rel
 
 ## Containment
 
-Containment, or composite aggregation, is an important aspect of the [[CDP4&reg; Data Model]]. All concrete classes, and most abstract classes, are accessible via the so-called containment hierarchy. This mechanism is supported in the CDP4-SDK, but also provides the mechanism to access data via the REST API that is described in [[Annex C]]. The [[CDP4&reg; Data Model]] is partitioned along 2 containment hierarchies starting at [SiteDirectory](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/SiteDirectory.cs) and [EngineeringModel](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/EngineeringModel.cs). Both the `SiteDirectory` class and the `EngineeringModel` class derive from the abstract super class [[TopContainer|https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/TopContainer.cs]].
+Containment, or composite aggregation, is an important aspect of the [[CDP4&reg; Data Model|CDP4 Data Model]]. All concrete classes, and most abstract classes, are accessible via the so-called containment hierarchy. This mechanism is supported in the CDP4-SDK, but also provides the mechanism to access data via the REST API that is described in [[Annex C]]. The [[CDP4&reg; Data Model|CDP4 Data Model]] is partitioned along 2 containment hierarchies starting at [SiteDirectory](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/SiteDirectory.cs) and [EngineeringModel](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/EngineeringModel.cs). Both the `SiteDirectory` class and the `EngineeringModel` class derive from the abstract super class [[TopContainer|https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/TopContainer.cs]].
 
 > `SiteDirectory`: The Site-Directory is a singleton that represents an instance of one Concurrent Design repository, e.g. the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). It contains all the information regarding the different Engineering Models, Reference Data and users that exist in that repository.
 
@@ -49,3 +49,6 @@ While this is suffucient for most use cases, sometimes it is not, and certains P
 ### Stakeholder Value Mapping
 
 > description coming soon
+
+---
+<p align="center">[[« Home|Home]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Code Generation »|Code-Generation]]</p>
