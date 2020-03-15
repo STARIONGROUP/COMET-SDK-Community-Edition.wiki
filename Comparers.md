@@ -23,3 +23,6 @@ The CDP4-SDK provides a set of Equialitu comparers to ascert equality between to
 
 | Name | Thing | Comparison |
 | DtoThingIidComparer | [Thing](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Dto/Thing.cs) | Asserts equality between [[DTO]] `Thing`s based on their unique identifiers. |
+
+---
+<p align="center">[[« CDP4Common-CE Sentinel Things|Sentinel-Things]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Common-CE Polyfills »|Polyfills]]</p>

@@ -24,3 +24,6 @@ The [IncompleteModelException](https://github.com/RHEAGROUP/CDP4-SDK-Community-E
 ### NestedElementTreeException
 
 The [NestedElementTreeException](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Exceptions/NestedElementTreeException.cs) is thrown by the [[NestedElementTreeGenerator]] when there is a problem with the conditions to generate the Nested Element Tree are not met or when there is a problem with the [[POCO]] objects from which the tree is derived.
+
+---
+<p align="center">[[« CDP4Common-CE Classless DTO|Classless-DTO]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Common-CE NestedElementTreeGenerator »|NestedElementTreeGenerator]]</p>

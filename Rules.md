@@ -37,3 +37,6 @@ The following table provides an overview of the Rules:
 | **MA-0900** | Checks whether the amount of Options in an Iteration of an EngineeringModel that is a Catalgue is not more than 1 | Warning | - |
 
 > NOTE: rules in bold have been implemented
+
+---
+<p align="center">[[« CDP4Rules-CE Overview|Exceptions]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Rules-CE Overview »|Overview]]</p>

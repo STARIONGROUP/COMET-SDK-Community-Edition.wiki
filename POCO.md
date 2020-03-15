@@ -106,3 +106,6 @@ The following properties and methods expose functionality to work with the [[[CD
 ### Cloning
 
 1. Clone: Creates and returns a copy of this `Thing`. `Thing`s that are in the [[Cache]] should not be updated by an API developer. The [[Assembler]] has the responsibility to update Things based on [[DTO]] instances that are returned by a data-source. When a `Thing` should be updated, a clone of the `Thing` shall be created, this **Clone** is updated. The [[Session]] class is used to _Write_ the Clone to the data-source which is responsible for executing the requested change. The result of this _write_ method is a [[DTO]] that carries the result of the write method. This [[DTO]] is used to update the original `Thing`in the [[Cache]].
+
+---
+<p align="center">[[« CDP4Common-CE DTO|DTO]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Common-CE Cache »|Cache]]</p>

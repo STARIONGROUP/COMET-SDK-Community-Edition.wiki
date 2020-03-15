@@ -59,4 +59,5 @@ The `DeeplCone<T>` method creates and returns a clone of a [[DTO]] where all pro
 
 The `ResolveCopy` and `ResolveCopyReference` helper methods are convenience methods used by the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). These should not be used by API developers. These methods are planned to be removed from the CDP4-SDK and moved to the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) project.
 
-<p align="center">[[« CDP4Common-CE DTO|DTO]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Common-CE POCO »|POCO]]</p>
+---
+<p align="center">[[« CDP4&reg; Reference-Manual|Reference-Manual]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Common-CE POCO »|POCO]]</p>

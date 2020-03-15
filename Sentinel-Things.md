@@ -9,3 +9,6 @@ A sentinel `Thing` is an object that is used to make sure that in the [[POCO]] i
 The CDP4-SDK can be used to connect to any ECSS-E-TM-10-25A [[Annex C]] compliant data-source. To make sure that the CDP4-SDK does not cause any problems due to incorrent and incomplete results being returned by an ECSS-E-TM-10-25A [[Annex C]] compliant data-source, sentinel `Thing`s are set by the [[Assembler]].
 
 A sentinel Thing is characterized by the fact that it has as unique identifier the _empty GUID__: `00000000-0000-0000-0000-000000000000`. A sentinel Thing is not stored in the [[Cache]] and it's _Cache_ and _IDalUri_ property are `null`.
+
+---
+<p align="center">[[« CDP4Common-CE Permissions|Permissions]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Common-CE Comparers »|Comparers]]</p>

@@ -31,4 +31,4 @@ For each `Class` the documentation contains the following:
   - Inheritance: the class in the inheritance tree on which the property is defined.
 
 ---
-<p align="center">[[« CDP4&reg; Reference-Manual|Reference-Manual]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Common-CE DTO »|DTO]]</p>
+<p align="center">[[« Code Generation|Code-Generation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Common-CE DTO »|DTO]]</p>

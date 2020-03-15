@@ -34,3 +34,6 @@ public static bool QueryIsValueType(this Type type)
 ```
 
 > kudos to Michael Whelan for an excellent [article](http://www.michael-whelan.net/porting-dotnet-framework-library-to-dotnet-core/) on porting code to .NET Core.
+
+---
+<p align="center">[[« CDP4Common-CE Comparers|Comparers]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Common-CE Validation »|Validation]]</p>

@@ -122,3 +122,6 @@ participantPermission.AccessRight = ParticipantAccessRightKind.READ;
 1. ExcludedPerson: the list of Person that should not be allowed to READ or MODIFY the Thing
 
 The instance level permissions are based on an opt-out mechanism. Those DomainsOfExpertise and or Persons that should be restricted from are recorded and added to the _Exclude_ property. When a DomainOfExpertise or Person is excluded from a Thing this also implies the [[containment|CDP4-Data-Model#Containment]] tree.
+
+---
+<p align="center">[[« CDP4Common-CE Meta Data|Meta-Data]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Common-CE Sentinel Things »|Sentinel-Things]]</p>

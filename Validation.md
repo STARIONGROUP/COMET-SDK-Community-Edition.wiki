@@ -34,3 +34,6 @@ The [ValueValidator](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blo
 For each [ParameterType](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ParameterType.cs) there is a dedicated implementation of the `Validate` method. The **ValueValidator** is used by the GUI of the [CDP4-IME](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition) to display validate user input for **Parameters**.
 
 > Valid values for the [BooleanParameterType](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/BooleanParameterType.cs) are "-", "true", "false", "True", "False", "1" and "0".
+
+---
+<p align="center">[[« CDP4Common-CE Polyfills|Polyfills]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Common-CE Classless DTO »|Classless-DTO]]</p>
