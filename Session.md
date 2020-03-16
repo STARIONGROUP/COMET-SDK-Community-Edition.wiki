@@ -57,11 +57,13 @@ The `Open` method should be used in combination with `await` operator, `await` c
 
 ### Read
 
-Three distinct `Read` methods are provided by the `ISession` interface:
+Five distinct `Read` methods are provided by the `ISession` interface:
 
 1. `public async Task Read(Iteration iteration, DomainOfExpertise domain)`: reads data from the data-source related to a specific `Iteration`, including all the objects that are contained by the specified `Iteration`.
-1. `public async Task Read(ReferenceDataLibrary rdl)`: reads data from the data-source related to a specific `ReferenceDataLibrary`, including all the objects that are contained by the specified `Iteration`.
-1. `public async Task Read(Thing thing)`: reads any `Thing` from the data-source.
+2. `public async Task Read(ReferenceDataLibrary rdl)`: reads data from the data-source related to a specific `ReferenceDataLibrary`, including all the objects that are contained by the specified `Iteration`.
+3. `public async Task Read(Thing thing)`: reads any `Thing` from the data-source.
+4. `public async Task Read(Thing thing, IQueryAttributes queryAttributes)`: reads any `Thing` from the data-source and takes an extra parameter `IQueryAttributes` to construct extra read constraints. For example a HTML query string.
+5. `public async Task Read(IEnumerable<Thing> things, IQueryAttributes queryAttributes)`: reads an enumerable list of any `Thing` from the data-source and takes an extra parameter `IQueryAttributes` to construct extra read constraints. For example a HTML query string.
 
 Most concepts contained by an `Iteration` are owned by a `DomainOfExpertise`. The `Session` class maintains a list of opened `Iterations` and the `DomainOfExpertise` used to open that `Iteration` in the `OpenIterations` property.
 
@@ -70,7 +72,7 @@ In order to read an `Iteration` from a data-source a temporary container `Engine
 ```C#
 try
 {
-    // assume that you know the unqiue identifier of the EngineeringModel, the Iteration, and DomainOfExpertise object that you want to open.
+    // assume that you know the unique identifier of the EngineeringModel, the Iteration, and DomainOfExpertise object that you want to open.
     // These can be retrieved from the cache based on the EngineeringModelSetup and IterationSetup objects that were returned with the Open method
 
     var engineeringModel = new EngineeringModel(Guid.Parse("694508eb-2730-488c-9405-6ca561df68dd"), session.Assembler.Cache, session.Credentials.Uri);
@@ -95,6 +97,10 @@ catch(Exception ex)
 ```
 
 Messages are produced for the objects that are added and/or updated to the [[Cache]] by means of the [[CDP Message Bus|CDPMessageBus]].
+
+Since march 2020 the CDP4 SDK is capable of receiving extra constraints for Read actions in the form of the `IQueryAttributes` class.
+This class is used to construct `ECSS TM 10 25 Annex C` request query attributes.
+
 
 ### Update
 
