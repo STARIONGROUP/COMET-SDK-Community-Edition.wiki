@@ -62,8 +62,22 @@ Five distinct `Read` methods are provided by the `ISession` interface:
 1. `public async Task Read(Iteration iteration, DomainOfExpertise domain)`: reads data from the data-source related to a specific `Iteration`, including all the objects that are contained by the specified `Iteration`.
 2. `public async Task Read(ReferenceDataLibrary rdl)`: reads data from the data-source related to a specific `ReferenceDataLibrary`, including all the objects that are contained by the specified `Iteration`.
 3. `public async Task Read(Thing thing)`: reads any `Thing` from the data-source.
-4. `public async Task Read(Thing thing, IQueryAttributes queryAttributes)`: reads any `Thing` from the data-source and takes an extra parameter `IQueryAttributes` to construct extra read constraints. For example a HTML query string.
-5. `public async Task Read(IEnumerable<Thing> things, IQueryAttributes queryAttributes)`: reads an enumerable list of any `Thing` from the data-source and takes an extra parameter `IQueryAttributes` to construct extra read constraints. For example a HTML query string.
+4. `public async Task Read(Thing thing, IQueryAttributes queryAttributes)`: reads any `Thing` from the data-source and takes an extra parameter `IQueryAttributes` to construct extra read constraints.
+5. `public async Task Read(IEnumerable<Thing> things, IQueryAttributes queryAttributes)`: reads an enumerable list of any `Thing` from the data-source and takes an extra parameter `IQueryAttributes` to construct extra read constraints.
+
+The `IQueryAttributes` interface is used to specify constraints on the `Read` method. It is typically used to readd all revisions of a specifc `Thing`.
+
+```
+RevisionNumber: Returns the set of all objects contained by the Thing that have a revisionNumber that is greater than the given value. This enables getting the net change of objects since a previous revision
+
+FromRevisionNumber: Specifies, using an integer, that all revisions of an object are requested starting at the specified lower revision. If no revisionTo is specified the range that is requested includes all revisions until the most recent revision.
+
+ToRevisionNumber: Specifies, using an integer, that all revisions of an object are requested until the specified upper revision. If no revisionFrom is specified the range that is requested starts a revision 0.
+
+FromRevisionTimestamp: Specifies, using a TimeStamp, that all revisions of an object are requested starting at the specified lower revision. If no revisionTo is specified the range that is requested includes all revisions until the most recent revision.
+
+ToRevisionTimestamp: Specifies, using an TimeStamp, that all revisions of an object are requested until the specified upper revision. If no revisionFrom is specified the range that is requested starts a revision 0.
+```
 
 Most concepts contained by an `Iteration` are owned by a `DomainOfExpertise`. The `Session` class maintains a list of opened `Iterations` and the `DomainOfExpertise` used to open that `Iteration` in the `OpenIterations` property.
 
