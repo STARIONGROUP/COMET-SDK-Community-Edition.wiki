@@ -71,6 +71,9 @@
 1. [[Overview|CDP4WspDal Overview]]
 1. [[Examples|CDP4WspDal Examples]]
 
+## Build and Release
+1. [[Build and Release|Build-And-Release]]
+
 ## ECSS-E-TM-10-25A
 1. [[Overview|ECSS-E-TM-10-25A]]
 1. [[Annex A|ECSS-E-TM-10-25A-Annex-A]]
