@@ -36,6 +36,10 @@
 1. [[Overview|CDP4Rules-Overview]]
 1. [[Rules]]
 
+## CDP4RequirementsVerification-CE
+
+1. [[Overview|CDP4RequirementsVerification-Overview]]
+
 ## CDP4JsonSerializer-CE
 
 1. [[Overview|CDP4JsonSerializer Overview]]
