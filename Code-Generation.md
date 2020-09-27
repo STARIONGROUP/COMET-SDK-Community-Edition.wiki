@@ -21,9 +21,7 @@ The [[CDP4&reg; Data Model|CDP4 Data Model]] XMI is used as source to generate p
   - CDP4JsonSerializer [[DTO-Serialization]]
   - CDP4JsonSerializer [[DTO-Deserialization]]
 
-The RHEA Group maintains an internal C# XMI/UML model parser that is used to create an in memory representation of a UML model that can be queried an iterated. Technologies such as [DotLiquid](http://dotliquidmarkup.org/) and [T4](https://en.wikipedia.org/wiki/Text_Template_Transformation_Toolkit) using the [tangible T4 Editor](http://t4-editor.tangible-engineering.com/T4-Editor-Visual-T4-Editing.html) are used to generate C# class files, SQL schema, etc.
-
-> Note: The use of T4 is being phased out in favor of using DotLiquid templates
+The RHEA Group maintains an internal C# XMI/UML model parser that is used to create an in memory representation of a UML model that can be queried an iterated. [DotLiquid](http://dotliquidmarkup.org/) is used to generate C# class files, SQL schema, etc.
 
 ---
 <p align="center">[[« CDP4&reg; Data Model|CDP4 Data Model]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4&reg; Reference Manual »|Reference-Manual]]</p>
