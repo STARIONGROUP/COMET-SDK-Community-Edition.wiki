@@ -52,8 +52,8 @@ cdp4@developer:~$ dotnet push CDP4Common-CE.MAJOR.MINOR.PATCH-rcxy.nupkg -Source
 First `clean` the solution and then `pack`. The pack command will build and create the nugets. The `--include-source` parameter is used to add the symbols and the source code to a specific **symbols** nuget. The **symbols** nuget will automatically be pushed to https://nuget.smbsrc.net.
 
 ```
-cdp4@developer:~$ dotnet clean -c Release
-cdp4@developer:~$ dotnet pack -c Release
+cdp4@developer:~$ dotnet clean -c Release CDP4-SDK.sln
+cdp4@developer:~$ dotnet pack -c Release CDP4-SDK.sln
 ```
 
 In case you want to push the new nugets to https://nuget.org use the following command. You will require an API Key. This needs to be repeated for each nuget that needs to be published.
