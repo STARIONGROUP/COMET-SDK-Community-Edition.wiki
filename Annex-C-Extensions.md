@@ -1,6 +1,8 @@
+> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
+
 # Introduction
 
-The CDP4&reg; is compliant to ECSS-E-TM-10-25 [[Annex A|ECSS-E-TM-10-25A-Annex-A]], [[Annex B|Annex-B]] and [[Annex C|Annex-C]]. The CDP4&reg; provides more capabilities than a pure ECSS-E-TM-10-25 through extensions of Annex A and Annex C. The Annex C extensions are explained here. The following Annex C extensions can be identified:
+COMET&reg; is compliant to ECSS-E-TM-10-25 [[Annex A|ECSS-E-TM-10-25A-Annex-A]], [[Annex B|Annex-B]] and [[Annex C|Annex-C]]. The CDP4&reg; provides more capabilities than a pure ECSS-E-TM-10-25 through extensions of Annex A and Annex C. The Annex C extensions are explained here. The following Annex C extensions can be identified:
 
   - JSON REST API - C2
     - HTTP Headers

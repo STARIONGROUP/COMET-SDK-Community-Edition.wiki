@@ -1,3 +1,5 @@
+> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
+
 ## Introduction
 
 The CDP4&reg; Data Model is a UML model that contains the concepts and their relationships that are used to perform Concurrent Design. The CDP4&reg; Data Model is derived from [[ECSS-E-TM-10-25A-Annex-A]]. Due to the fact that the CDP4&reg; Data Model is a pure extension of [[ECSS-E-TM-10-25A-Annex-A]] the implementations of it are 100% interoperable with other [[ECSS-E-TM-10-25A-Annex-A]] implementations. The [CDP4-SDK](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition), the [CDP4&reg; Desktop Application](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition) and the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) are all implementations of the CDP4&reg; Data Model.

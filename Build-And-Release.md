@@ -1,6 +1,8 @@
+> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
+
 ## Development Environment
 
-The CDP4&reg; SDK libraries are developed using Visual Studio 2019. The CDP4&reg; 
+The COMET&reg; SDK libraries are developed using Visual Studio 2019.
 
 The following tools are used by the RHEA development team:
 
@@ -10,7 +12,7 @@ The following tools are used by the RHEA development team:
 
 ## Build
 
-The CDP4&reg; SDK solution contains two *build* configurations:
+The COMET&reg; SDK solution contains two *build* configurations:
 
   - debug: used while developing new features
   - release: used to create a build for release
@@ -37,14 +39,14 @@ A manual build can be created as well, follow the steps to create pre-release nu
 First `clean` the solution and then `pack`. The pack command will build and create the nugets. The `--version-suffic` parameter is used to add a suffix such as `rc01`. 
 
 ```
-cdp4@developer:~$ dotnet clean -c Debug
-cdp4@developer:~$ dotnet pack --version-suffix "rcxy" -c Debug
+comet@developer:~$ dotnet clean -c Debug
+comet@developer:~$ dotnet pack --version-suffix "rcxy" -c Debug
 ```
 
 In case you want to push the new nugets to https://nuget.org use the following command. You will require an API Key. This needs to be repeated for each nuget that needs to be published.
 
 ```
-cdp4@developer:~$ dotnet push CDP4Common-CE.MAJOR.MINOR.PATCH-rcxy.nupkg -Source https://api.nuget.org/v3/index.json -ApiKey "your-api-key"
+comet@developer:~$ dotnet push CDP4Common-CE.MAJOR.MINOR.PATCH-rcxy.nupkg -Source https://api.nuget.org/v3/index.json -ApiKey "your-api-key"
 ```
 
 ### release
@@ -52,12 +54,12 @@ cdp4@developer:~$ dotnet push CDP4Common-CE.MAJOR.MINOR.PATCH-rcxy.nupkg -Source
 First `clean` the solution and then `pack`. The pack command will build and create the nugets. The `--include-source` parameter is used to add the symbols and the source code to a specific **symbols** nuget. The **symbols** nuget will automatically be pushed to https://nuget.smbsrc.net.
 
 ```
-cdp4@developer:~$ dotnet clean -c Release CDP4-SDK.sln
-cdp4@developer:~$ dotnet pack -c Release CDP4-SDK.sln
+comet@developer:~$ dotnet clean -c Release CDP4-SDK.sln
+comet@developer:~$ dotnet pack -c Release CDP4-SDK.sln
 ```
 
 In case you want to push the new nugets to https://nuget.org use the following command. You will require an API Key. This needs to be repeated for each nuget that needs to be published.
 
 ```
-cdp4@developer:~$ nuget push CDP4Common-CE.MAJOR.MINOR.PATCH.nupkg -Source https://api.nuget.org/v3/index.json -ApiKey "your-api-key"
+comet@developer:~$ nuget push CDP4Common-CE.MAJOR.MINOR.PATCH.nupkg -Source https://api.nuget.org/v3/index.json -ApiKey "your-api-key"
 ```

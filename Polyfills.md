@@ -1,6 +1,8 @@
+> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
+
 ## Target Frameworks
 
-The CDP4-SDK provides support for the following target frameworks:
+The COMET-SDK provides support for the following target frameworks:
 * net45
 * net451
 * net452
@@ -13,9 +15,9 @@ The CDP4-SDK provides support for the following target frameworks:
 
 ## Query* methods
 
-The `Type` class does not expose the same API in the different target frameworks. A [polyfill class](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Polyfills/TypePolyfills.cs) is made available to provide exentions methods on the `Type` class to harmonize the implementation for all the target frameworks of the CDP4-SDK.
+The `Type` class does not expose the same API in the different target frameworks. A [polyfill class](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Polyfills/TypePolyfills.cs) is made available to provide exentions methods on the `Type` class to harmonize the implementation for all the target frameworks of the COMET-SDK.
 
-Methods and properties that are not available using the same .NET libraries or namespaces for all the target frameworks are prefixed with the word `Query`. These methods are implemented in the same [file](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Polyfills/TypePolyfills.cs). Compiler directives are used to differentiate between the implementations that are valid for the different target frameworks specified above.
+Methods and properties that are not available using the same .NET libraries or namespaces for all the target frameworks are prefixed with the word `Query`. These methods are implemented in the same [file](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Polyfills/TypePolyfills.cs). Compiler directives are used to differentiate between the implementations that are valid for the different target frameworks specified above.
 
 An example:
 

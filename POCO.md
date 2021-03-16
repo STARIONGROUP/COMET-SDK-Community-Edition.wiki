@@ -1,34 +1,36 @@
+> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
+
 ## Introduction
 
-A **Plain Old CLR Object** or POCO is an object that is a constituent of a de-referenced object graph. POCO's are used in  end-user applications such as the [CDP4-IME](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition) where the full object graph is used to represent information to the end-user and to implement business logic of end-user applications. Each class defined in the [[CDP4 Data Model]] is implemented, by means of code-generation and hand-coding, as a POCO and a [[DTO]]. All POCO's are code-generated as `partial` classes in the `AutoGenPoco` solution folder. Hand-coded logic is coded in class files with the same namespace and name in the `Poco` solution folder.
+A **Plain Old CLR Object** or POCO is an object that is a constituent of a de-referenced object graph. POCO's are used in  end-user applications such as the [COMET-IME](https://github.com/RHEAGROUP/COMET-IME-Community-Edition) where the full object graph is used to represent information to the end-user and to implement business logic of end-user applications. Each class defined in the [[COMET Data Model]] is implemented, by means of code-generation and hand-coding, as a POCO and a [[DTO]]. All POCO's are code-generated as `partial` classes in the `AutoGenPoco` solution folder. Hand-coded logic is coded in class files with the same namespace and name in the `Poco` solution folder.
 
-In the CDP4-SDK [[DTO]] instances are converted to [[POCO]] instances where properties of the [[DTO]]s that represent relationships, implemented as unique identifiers, are transformed into actual pointers to other [[POCO]] instances that match those unique identifiers. [[POCO]] instances are stored in the [[Cache]] for _easy access_, and to compute updates to these objects by means of comparing the cached object and a temporary [[POCO]] that is updated by means of GUI interaction. 
+In the COMET-SDK [[DTO]] instances are converted to [[POCO]] instances where properties of the [[DTO]]s that represent relationships, implemented as unique identifiers, are transformed into actual pointers to other [[POCO]] instances that match those unique identifiers. [[POCO]] instances are stored in the [[Cache]] for _easy access_, and to compute updates to these objects by means of comparing the cached object and a temporary [[POCO]] that is updated by means of GUI interaction. 
 
 ## Thing
 
-In the [[CDP4 Data Model]] there is one abstract super class from which all classes in the domain model derive. This is the [Thing](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Poco/Thing.cs) class. A `Thing` POCO has a property called `ClassKind`, which is an assertion of the `ClassKind` of this Thing, denoting its actual class. The [ClassKind](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ClassKind.cs) enumeration is part of the [[CDP4 Data Model]] and is used include type information for serialization as well as for the specification of Permissions.
+In the [[COMET Data Model]] there is one abstract super class from which all classes in the domain model derive. This is the [Thing](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/Thing.cs) class. A `Thing` POCO has a property called `ClassKind`, which is an assertion of the `ClassKind` of this Thing, denoting its actual class. The [ClassKind](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ClassKind.cs) enumeration is part of the [[COMET Data Model]] and is used include type information for serialization as well as for the specification of Permissions.
 
-The [[CDP4 Data Model]] contains more concepts to facilitate Concurrent Design than are prescribed by [[ECSS E TM 10 25A Annex A]]. These extensions also derive from the `Thing` class and are processed by the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition). The CDP4&reg; extensions to [[ECSS E TM 10 25A Annex A]] are decorated with the [[CDPVersion|Meta-Data#cdp-version]] C# Attribute.
+The [[COMET Data Model]] contains more concepts to facilitate Concurrent Design than are prescribed by [[ECSS E TM 10 25A Annex A]]. These extensions also derive from the `Thing` class and are processed by the [COMET&reg; Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition). The COMET&reg; extensions to [[ECSS E TM 10 25A Annex A]] are decorated with the [[CDPVersion|Meta-Data#cdp-version]] C# Attribute.
 
 Each `Thing` has a reference to the [[Cache]] that contains that `Thing` and to the `URI` of the data-source that it originated from.
 
 ## Containment
 
-[[ECSS-E-TM-10-25A-Annex-A]] specifies an abstract super class called [TopContainer](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/TopContainer.cs). The following definition applies to the `TopContainer` class:
+[[ECSS-E-TM-10-25A-Annex-A]] specifies an abstract super class called [TopContainer](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/TopContainer.cs). The following definition applies to the `TopContainer` class:
 
-> Representation of a top container. A concrete subclass of [TopContainer](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenDto/TopContainer.cs) must be instantiated as a singleton in a dataset. This singleton instance is the top containing object of all objects in the composite tree of objects in the dataset, and therefore also the natural first entry point for navigating to all data contained in the dataset through composite structure.
+> Representation of a top container. A concrete subclass of [TopContainer](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenDto/TopContainer.cs) must be instantiated as a singleton in a dataset. This singleton instance is the top containing object of all objects in the composite tree of objects in the dataset, and therefore also the natural first entry point for navigating to all data contained in the dataset through composite structure.
 
-The containment tree is expressed in the [[CDP4 Data Model]] by means of [composite aggregation](https://en.wikipedia.org/wiki/Class_diagram#Aggregation). Classes that are contained by another class in the [[CDP4 Data Model]] are decorated by the [[Container|meta-data#ContainerAttribute]] C# attribute. The [[Container|meta-data#ContainerAttribute]] attribute has 2 properties:
+The containment tree is expressed in the [[COMET Data Model]] by means of [composite aggregation](https://en.wikipedia.org/wiki/Class_diagram#Aggregation). Classes that are contained by another class in the [[COMET Data Model]] are decorated by the [[Container|meta-data#ContainerAttribute]] C# attribute. The [[Container|meta-data#ContainerAttribute]] attribute has 2 properties:
   - the `ClassType` that specifies the `Type` of the container,
   - the `PropertyName` that specifies the name of the property that contains the decorated class.
 
 [Composite aggregation](https://en.wikipedia.org/wiki/Class_diagram#Aggregation) is implemented by means of the [[ContainerList<T>|Types#ContainerList<T>]] and [[OrderedItemList<T>|Types#OrderedItemList<T>]] datatypes. 
 
-Read more about containment [[here|CDP4-Data-Model#containment]].
+Read more about containment [[here|COMET-Data-Model#containment]].
 
 ## Constructor
 
-Each CDP4&reg; POCO contains 2 constructors:
+Each COMET&reg; POCO contains 2 constructors:
 1. A Parameter-less constructor that includes initialization logic for properties that are of type `ContainerList<T>` and `OrderedItemList<T>`.
 
 1. A constructor that takes as arguments the `unique identifier`, the [[Cache]] and the `URI` of that data-source that the POCO originated from. This constructor also initializes the `ContainerList<T>` and `OrderedItemList<T>` properties.
@@ -37,7 +39,7 @@ Each CDP4&reg; POCO contains 2 constructors:
 
 ## Person and Participant Acces Right Kind
 
-Each POCO exposes two `constants` related to the [[CDP4 Data Model]] [[permission handling|Permissions]]. ECSS-E-TM-10-25A Annex A has a highly configurable permission scheme. For each type in the data model it is possible to set whether a particular Role has either Read, Read-Write, or no permissions for that type. The two constants state what the `Default` Person and `Default` Participant access rights are.
+Each POCO exposes two `constants` related to the [[COMET Data Model]] [[permission handling|Permissions]]. ECSS-E-TM-10-25A Annex A has a highly configurable permission scheme. For each type in the data model it is possible to set whether a particular Role has either Read, Read-Write, or no permissions for that type. The two constants state what the `Default` Person and `Default` Participant access rights are.
 
 ```C#
 public const PersonAccessRightKind DefaultPersonAccess = PersonAccessRightKind.NOT_APPLICABLE;
@@ -47,7 +49,7 @@ public const ParticipantAccessRightKind DefaultParticipantAccess = ParticipantAc
 
 ## Data Model Properties
 
-Properties defined by the [[CDP4 Data Model]] are all decorated in the POCO's with the [[UmlInformation|https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/wiki/Meta-Data#umlinformationattribute]] C# annotation providing meta-data regarding that property. 
+Properties defined by the [[COMET Data Model]] are all decorated in the POCO's with the [[UmlInformation|https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/wiki/Meta-Data#umlinformationattribute]] C# annotation providing meta-data regarding that property. 
 
 ### Derived properties
 
@@ -75,11 +77,11 @@ protected string GetDerivedConversionFactor()
 
 ## Helper methods and Properties
 
-The POCO's expose helper properties and helper methods to assist in using the POCO's in the CDP4-SDK framework. These methods and properties are described below.
+The POCO's expose helper properties and helper methods to assist in using the POCO's in the COMET-SDK framework. These methods and properties are described below.
 
 ### Containment and Routes
 
-The following properties and methods expose functionality to work with the [[[CDP4&reg; Data Model|CDP4-Data-Model#Containment]] features of the [[CDP4&reg; Data Model|CDP4 Data Model]].
+The following properties and methods expose functionality to work with the [[[COMET&reg; Data Model|COMET-Data-Model#Containment]] features of the [[COMET&reg; Data Model|COMET Data Model]].
 
 1. Route: Gets the `containement` route of the current `Thing`.
 1. Container: Gets or sets the Container of the current `Thing`.
@@ -100,7 +102,7 @@ The following properties and methods expose functionality to work with the [[[CD
 
 1. Cache: Gets the [[Cache]] that contains the current `Thing`.
 1. CacheId: Gets the key with which the current `Thing` is stored in the [[Cache]]. The key is a combination of the unique identifier of the current `Thing` and the `Iteration` that it may be contained by.
-1. HasSentinelInstances: Gets a value indicating whether any of the properties of the current `Thing` are set to [[Sentinel Things]]. In order to make sure that properties do not return `null` when they should not according to the [[CDP4 Data Model]], all properties are set to placeholder or `Sentinel Thing`s by the [[Assembler]]. During the assembling process these properties are updated with the proper references to existing `Thing`s.
+1. HasSentinelInstances: Gets a value indicating whether any of the properties of the current `Thing` are set to [[Sentinel Things]]. In order to make sure that properties do not return `null` when they should not according to the [[COMET Data Model]], all properties are set to placeholder or `Sentinel Thing`s by the [[Assembler]]. During the assembling process these properties are updated with the proper references to existing `Thing`s.
 1. IsCached: Asserts whether the `Thing` is stored in the [[Cache]].
 
 ### Cloning

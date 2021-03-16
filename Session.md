@@ -1,16 +1,18 @@
+> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
+
 ## Introduction
 
-The [Session](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Dal/Session.cs) class is the core class of the CDP4-SDK for API developers that wish to develop C# applications that need to interface with ECSS-E-TM-10-25A [[Annex C]]. It provides a layer of abstraction for the `IDal` interface that exposes the methods that can be used to **Create**, **Read**, **Update** and **Delete** objects from an [[Annex C]] data-source. 
+The [Session](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/Session.cs) class is the core class of the COMET-SDK for API developers that wish to develop C# applications that need to interface with ECSS-E-TM-10-25A [[Annex C]]. It provides a layer of abstraction for the `IDal` interface that exposes the methods that can be used to **Create**, **Read**, **Update** and **Delete** objects from an [[Annex C]] data-source. 
 
 > The `ISession` interface works with [[POCO]] instances, the `IDal` interface works with [[DTO]] instances.
 
 ## Credentials
 
-The [Credentials](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Dal/DAL/Credentials.cs) class is used to capture information required to connect to a data-source. It carries the username, password and URI of the data-source. The `Credentials` are used to instantiate a `Sesssion` object and cannot be changed while the `Session` is active.
+The [Credentials](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/DAL/Credentials.cs) class is used to capture information required to connect to a data-source. It carries the username, password and URI of the data-source. The `Credentials` are used to instantiate a `Sesssion` object and cannot be changed while the `Session` is active.
 
 ## ISession interface
 
-The `Session` class implements the [ISession](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Dal/ISession.cs) interface that exposes the following core methods:
+The `Session` class implements the [ISession](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/ISession.cs) interface that exposes the following core methods:
 
 | method  | description | async |
 | ------- | ----------- | ----- |
@@ -112,7 +114,7 @@ catch(Exception ex)
 
 Messages are produced for the objects that are added and/or updated to the [[Cache]] by means of the [[CDP Message Bus|CDPMessageBus]].
 
-Since march 2020 the CDP4 SDK is capable of receiving extra constraints for Read actions in the form of the `IQueryAttributes` class.
+Since march 2020 the COMET SDK is capable of receiving extra constraints for Read actions in the form of the `IQueryAttributes` class.
 This class is used to construct `ECSS TM 10 25 Annex C` request query attributes.
 
 
@@ -136,7 +138,7 @@ Messages are produced for the objects that are added and/or updated to the [[Cac
 
 ### Write
 
-The `Write` method is used to write updates to `Things`. Multiple `Things` can be updated in one transaction. [[Annex C]] specifies that 2 routes can be used to update any data in a data-source. The `SiteDirectory` and `Iteration` routes support updates, any other routes do not support updates. Any data that is contained in the `SiteDirectory` [[containment|CDP4-Data-Model#Containment]] that needs to be _added_, _updated_ or _deleted_ is sent to the `SiteDirectory` route; Any data that is contained in the `EngineeringModel\{iid}\Iteration{iid}` [[containment|CDP4-Data-Model#Containment]] that needs to be _added_, _updated_ or _deleted_ is sent to the `EngineeringModel\{iid}\Iteration{iid}` route. In CDP4-SDK terms this is handled by the `ThingTransaction`, `OperationContainer` and `Operation` classes. [[Annex C]] does not allow `Things` contained by the `SiteDirectory` and an `Iteration` to be updated in the same transaction.
+The `Write` method is used to write updates to `Things`. Multiple `Things` can be updated in one transaction. [[Annex C]] specifies that 2 routes can be used to update any data in a data-source. The `SiteDirectory` and `Iteration` routes support updates, any other routes do not support updates. Any data that is contained in the `SiteDirectory` [[containment|COMET-Data-Model#Containment]] that needs to be _added_, _updated_ or _deleted_ is sent to the `SiteDirectory` route; Any data that is contained in the `EngineeringModel\{iid}\Iteration{iid}` [[containment|COMET-Data-Model#Containment]] that needs to be _added_, _updated_ or _deleted_ is sent to the `EngineeringModel\{iid}\Iteration{iid}` route. In COMET-SDK terms this is handled by the `ThingTransaction`, `OperationContainer` and `Operation` classes. [[Annex C]] does not allow `Things` contained by the `SiteDirectory` and an `Iteration` to be updated in the same transaction.
 
 > Note: concepts that are contained by an `EngineeringModel`, but are not in the containment tree of an `Iteration` are also sent to an `Iteration` route, e.g. `ModelLogEntry`.
 

@@ -1,24 +1,26 @@
+> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
+
 ## Introduction
 
-[[Annex C]] specifies the protocol that is to be used to read and write from an ECSS-E-TM-10-25 compliant data-source. The part of the protocol that deals with **write** operations is designed so that only properties of objects that have been updated need to be sent to the data-source. This is applicable to both value properties, and reference properties, including reference properties that represent [[CDP4-Data-Model Containment|CDP4-Data-Model#containment]] relationships.
+[[Annex C]] specifies the protocol that is to be used to read and write from an ECSS-E-TM-10-25 compliant data-source. The part of the protocol that deals with **write** operations is designed so that only properties of objects that have been updated need to be sent to the data-source. This is applicable to both value properties, and reference properties, including reference properties that represent [[COMET-Data-Model Containment|COMET-Data-Model#containment]] relationships.
 
-The CDP4-SDK provides an API that makes it straightforward to perform writes to an [[Annex C]] data-source using the [ThingTransaction](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Operations/ThingTransaction.cs), the [OperationContainer](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Operations/OperationContainer.cs) and [Operation](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Operations/Operation.cs) classes. The `ThingTransaction` works with [[POCO]] classes and the [[Cache]]; the `OperationContainer` and `Operation` classes work on the basis of [[DTO]] classes.
+The COMET-SDK provides an API that makes it straightforward to perform writes to an [[Annex C]] data-source using the [ThingTransaction](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Operations/ThingTransaction.cs), the [OperationContainer](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Operations/OperationContainer.cs) and [Operation](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Operations/Operation.cs) classes. The `ThingTransaction` works with [[POCO]] classes and the [[Cache]]; the `OperationContainer` and `Operation` classes work on the basis of [[DTO]] classes.
 
 ## ThingTransaction
 
-The `ThingTransaction` is used to make a record of all the updates that need to be made to existing `Things`, for the creation of new `Things` or the deletion of existing `Things`. The `ThingTransaction`, in combination with the `OperationContaier` and `Operation`, is the CDP4-SDK implementation of the [Unit of Work](https://martinfowler.com/eaaCatalog/unitOfWork.html) design pattern that is geared towards compliance with [[Annex C]].
+The `ThingTransaction` is used to make a record of all the updates that need to be made to existing `Things`, for the creation of new `Things` or the deletion of existing `Things`. The `ThingTransaction`, in combination with the `OperationContaier` and `Operation`, is the COMET-SDK implementation of the [Unit of Work](https://martinfowler.com/eaaCatalog/unitOfWork.html) design pattern that is geared towards compliance with [[Annex C]].
 
 Multiple `Things` can be added, updated and deleted using a single `ThingTransaction`, but it is also possible to stack multiple `ThingTransactions` on top of eachother.
 
-> Stacked `ThingTransactions` are used in the CDP4-IME to allow a user to open multiple dialogs to create, edit and delete objects. When a user presses the `Ok` button on a dialog, the `ThingTransaction` associated to that dialog is kept, when the user presses the `Cancel` button the `ThingTransaction` associated to that dialog is discarded.
+> Stacked `ThingTransactions` are used in the COMET-IME to allow a user to open multiple dialogs to create, edit and delete objects. When a user presses the `Ok` button on a dialog, the `ThingTransaction` associated to that dialog is kept, when the user presses the `Cancel` button the `ThingTransaction` associated to that dialog is discarded.
 
 ## TransactionContext and TransactionContextResolver
 
-[[Annex C]] specifies that write operations, in case of the JSON REST API by means of an HTTP POST request, are only allowed on 2 different routes: The `SiteDirectory` route and the `Iteration` route. This means that all data that is somehow a part of the `SiteDirectory` [[CDP4&reg; Data Model Containment|CDP4-Data-Model#containment]] hierarchy is written to the `SiteDirectory` route. Data that is in the containment hierarchy of an `EngineeringModel` (the other `TopContainer`) is written to one of the `Iteration` routes contained by the `EngineeringModel`.
+[[Annex C]] specifies that write operations, in case of the JSON REST API by means of an HTTP POST request, are only allowed on 2 different routes: The `SiteDirectory` route and the `Iteration` route. This means that all data that is somehow a part of the `SiteDirectory` [[COMET&reg; Data Model Containment|COMET-Data-Model#containment]] hierarchy is written to the `SiteDirectory` route. Data that is in the containment hierarchy of an `EngineeringModel` (the other `TopContainer`) is written to one of the `Iteration` routes contained by the `EngineeringModel`.
 
-Even though the `ThingTransaction` is used to perform create, update and deletes on multiple `Things`, these things may not be from a combination of SiteDirectory and an Iteration [[CDP4&reg; Data Model Containment|CDP4-Data-Model#containment]] tree. In CDP4-SDK terms this is called the [TransactionContext](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Operations/TransactionContext.cs).
+Even though the `ThingTransaction` is used to perform create, update and deletes on multiple `Things`, these things may not be from a combination of SiteDirectory and an Iteration [[COMET&reg; Data Model Containment|COMET-Data-Model#containment]] tree. In COMET-SDK terms this is called the [TransactionContext](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Operations/TransactionContext.cs).
 
-The [TransactionContextResolver](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Operations/TransactionContextResolver.cs) class is used resolve the `TransactionContext` of a specific `Thing`, the context is used to initialize a `ThingTransaction`.
+The [TransactionContextResolver](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Operations/TransactionContextResolver.cs) class is used resolve the `TransactionContext` of a specific `Thing`, the context is used to initialize a `ThingTransaction`.
 
 > The sample code on this page is constructed around updating an existing Person object.
 
@@ -30,7 +32,7 @@ The [TransactionContextResolver](https://github.com/RHEAGROUP/CDP4-SDK-Community
 
 ## Add, Upadate and Delete Things
 
-The `ThingTransaction` class is used to register `Things` that need to be added, updated or deleted. The [[CDP4&reg; Data Model Containment|CDP4-Data-Model#containment]] hierarchy plays an important role when adding or deleting `Things`. All objects, with the exception of the `SiteDirectory` and `EngineeringModel` are contained by another object. The consequence of this is that when an object is added or deleted, this also means that the _container_ object is updated. The `ThingTransaction` class takes care of these aspects ad exposes methods that allow an API developer to easily add, update and delete objects.
+The `ThingTransaction` class is used to register `Things` that need to be added, updated or deleted. The [[COMET&reg; Data Model Containment|COMET-Data-Model#containment]] hierarchy plays an important role when adding or deleting `Things`. All objects, with the exception of the `SiteDirectory` and `EngineeringModel` are contained by another object. The consequence of this is that when an object is added or deleted, this also means that the _container_ object is updated. The `ThingTransaction` class takes care of these aspects ad exposes methods that allow an API developer to easily add, update and delete objects.
 
 > An **Add** and **Delete** operation of a `Thing` mean an **Update** of its container.
 

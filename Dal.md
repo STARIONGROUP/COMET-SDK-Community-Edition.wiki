@@ -1,8 +1,10 @@
+> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
+
 ## Overview
 
-The [IDal](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Dal/DAL/IDal.cs) interface and [Dal](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Dal/DAL/Dal.cs) class define the abstract **Data Access Layer** that is used to connect to a an [[Annex-C]] data-source. An IDal is used to perform CRUD (Create, Read, Update and Delete) operations on a data-source.
+The [IDal](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/DAL/IDal.cs) interface and [Dal](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/DAL/Dal.cs) class define the abstract **Data Access Layer** that is used to connect to a an [[Annex-C]] data-source. An IDal is used to perform CRUD (Create, Read, Update and Delete) operations on a data-source.
 
-> CDP4-SDK users should not need to interact with the [Dal] implementations directly. the [[Session]] class provides a layer of abstraction for the `IDal` interface that exposes the methods that can be used to **Create**, **Read**, **Update** and **Delete** objects from an [[Annex C]] data-source.
+> COMET-SDK users should not need to interact with the [Dal] implementations directly. the [[Session]] class provides a layer of abstraction for the `IDal` interface that exposes the methods that can be used to **Create**, **Read**, **Update** and **Delete** objects from an [[Annex C]] data-source.
 
 The `IDal` interface defines the following methods:
 
@@ -12,11 +14,11 @@ The `IDal` interface defines the following methods:
 Task<IEnumerable<Thing>> Open(Credentials credentials, CancellationToken cancellationToken);
 ```
 
-Before any of the methods to write/read data to and from a Dal can be used, a connection to the underlying data-source must be opened. The Open method returns a `Task<IEnumerable<Thing>>`, which means this method can be used in asynchronous manner using `await`. Implementations of the IDal interface should query the data-source for sufficient data to be able to select an [EngineeringModel](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/EngineeringModel.cs) and [Iteration](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/Iteration.cs), or a [SiteReferenceDataLibrary](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/SiteReferenceDataLibrary.cs) to read. This is achieved by querying the [SiteDirectory](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/SiteDirectory.cs) including its complete containment tree, using the `extent=deep` query parameter.
+Before any of the methods to write/read data to and from a Dal can be used, a connection to the underlying data-source must be opened. The Open method returns a `Task<IEnumerable<Thing>>`, which means this method can be used in asynchronous manner using `await`. Implementations of the IDal interface should query the data-source for sufficient data to be able to select an [EngineeringModel](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/EngineeringModel.cs) and [Iteration](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/Iteration.cs), or a [SiteReferenceDataLibrary](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/SiteReferenceDataLibrary.cs) to read. This is achieved by querying the [SiteDirectory](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/SiteDirectory.cs) including its complete containment tree, using the `extent=deep` query parameter.
 
 > The [[Credentials|Session#credentials]] class captures the username, password and Uri of the data-source that is being opened. Currently there are 2 kinds of data-sources available: [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) based abd File based.
 
-The following code-snippet demonstrates how to open a Dal. The [CdpServicesDal](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4ServicesDal/CdpServicesDal.cs) is used as concrete class in the example.
+The following code-snippet demonstrates how to open a Dal. The [CdpServicesDal](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4ServicesDal/CdpServicesDal.cs) is used as concrete class in the example.
 
 ```C#
 var cancelationTokenSource = new CancellationTokenSource();
@@ -48,7 +50,7 @@ Task<IEnumerable<Thing>> Read<T>(T thing, CancellationToken cancellationToken, I
 Task<IEnumerable<Thing>> Read(Iteration iteration, CancellationToken cancellationToken, IQueryAttributes attributes = null);
 ```
 
-The generic `Read<T>` method is used read any [[DTO]] from the data-source. An [[Annex-C]] data-source can only be queried along the [[CDP4 Data Model]] [[containment|CDP4-Data-Model#Containment]] tree. In order to query a [[DTO]] it is required to know its complete containment hierarchy.
+The generic `Read<T>` method is used read any [[DTO]] from the data-source. An [[Annex-C]] data-source can only be queried along the [[COMET Data Model]] [[containment|COMET-Data-Model#Containment]] tree. In order to query a [[DTO]] it is required to know its complete containment hierarchy.
 
 The following code-snippet demonstrates how to read a specific email from a data-source. The unique identifiers of the email address and its container objects must be known.
 

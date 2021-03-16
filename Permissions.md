@@ -1,16 +1,18 @@
+> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
+
 ## Introduction
 
-The CDP4&reg; makes use of a Role Based Access Control that is based on the [[ECSS-E-TM-10-25A-Annex-A]]. [[ECSS-E-TM-10-25A-Annex-A]] contains concepts such as roles and permissions. The permissions scheme of [[ECSS-E-TM-10-25A-Annex-A]] is very flexible and fine-grained providing the advantage of being very configurable; the disadvantage is that an expert on the Data Model is required to make sure no mistakes are made due to which access is restricted to certain data that is required to succesfuly perform Concurrent Design.
+COMET&reg; makes use of a Role Based Access Control that is based on the [[ECSS-E-TM-10-25A-Annex-A]]. [[ECSS-E-TM-10-25A-Annex-A]] contains concepts such as roles and permissions. The permissions scheme of [[ECSS-E-TM-10-25A-Annex-A]] is very flexible and fine-grained providing the advantage of being very configurable; the disadvantage is that an expert on the Data Model is required to make sure no mistakes are made due to which access is restricted to certain data that is required to succesfuly perform Concurrent Design.
 
-Two kinds of roles can be defined: a [PersonRole](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Poco/PersonRole.cs) and [ParticipantRole](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Poco/ParticipantRole.cs). Both kinds of roles contain so-called permissions that determine what that role is allowed to do. These two roles are in line with the data partitioning that exists in the [[CDP4-Data-Model]] and the [[containment|CDP4-Data-Model#Containment]] structures along the [SiteDirectory](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Poco/SiteDirectory.cs) and [EngineeringModel](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Poco/EngineeringModel.cs).
+Two kinds of roles can be defined: a [PersonRole](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/PersonRole.cs) and [ParticipantRole](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/ParticipantRole.cs). Both kinds of roles contain so-called permissions that determine what that role is allowed to do. These two roles are in line with the data partitioning that exists in the [[COMET-Data-Model]] and the [[containment|COMET-Data-Model#Containment]] structures along the [SiteDirectory](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/SiteDirectory.cs) and [EngineeringModel](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/EngineeringModel.cs).
 
 ### PersonRole
 
-A **PersonRole** can be assigned to a [Person](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Poco/Person.cs) and is used to determine what a Person is allowed to do in the context of the **SiteDirectory**
+A **PersonRole** can be assigned to a [Person](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/Person.cs) and is used to determine what a Person is allowed to do in the context of the **SiteDirectory**
 
-> The **Person** class represents a user in the CDP4.
+> The **Person** class represents a user in COMET.
 
-The [PersonPermission](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Poco/PersonPermission.cs) class is used to capture the access that a **PersonRole** will give a **Person**. The **PersonPermission** combines a [PersonAccessRightKind](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/PersonAccessRightKind.cs) and [ClassKind](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ClassKind.cs). The **Classkind** is an enumeration datatype that denotes all the possible classes in the [[CDP4-Data-Model]]. The **PersonAccessRightKind** is an enumeration datatype that defines the possible access rights that are applicable for a class. By making a combination of these two enumerations it is possible to state what kind of permission a user has for that datatype.
+The [PersonPermission](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/PersonPermission.cs) class is used to capture the access that a **PersonRole** will give a **Person**. The **PersonPermission** combines a [PersonAccessRightKind](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/PersonAccessRightKind.cs) and [ClassKind](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ClassKind.cs). The **Classkind** is an enumeration datatype that denotes all the possible classes in the [[COMET-Data-Model]]. The **PersonAccessRightKind** is an enumeration datatype that defines the possible access rights that are applicable for a class. By making a combination of these two enumerations it is possible to state what kind of permission a user has for that datatype.
 
 
 The following PersonAccessRightKind enumeration literals exist:
@@ -27,7 +29,7 @@ The following PersonAccessRightKind enumeration literals exist:
 | MODIFY IF PARTICIPANT | modify access to information contained in EngineeringModelSetups where the authenticated Person is a Participant |
 |  MODIFY OWN PERSON | modify access to the Person data of the actual authenticated person (i.e. user) |
 
-Each class in the [[CDP4-Data-Model]] has so called _default access rights_ defined for the PersonPermission. In the CDP4-SDK this translates to a constant that is defined for that class.
+Each class in the [[COMET-Data-Model]] has so called _default access rights_ defined for the PersonPermission. In the COMET-SDK this translates to a constant that is defined for that class.
 
 ```C#
 public sealed partial class DerivedUnit : MeasurementUnit
@@ -51,7 +53,7 @@ var personPermission = new PersonPermission();
 personPermission.ObjectClass = ClassKind.SiteDirectory;
 personPermission.AccessRight = PersonAccessRightKind.READ;
 
-// A user is allowed to change the details of the Person object that represents him as a user in the CDP4. Even though this user has read-only access to the SiteDirectory
+// A user is allowed to change the details of the Person object that represents him as a user in COMET. Even though this user has read-only access to the SiteDirectory
 var personPermission = new PersonPermission();
 personPermission.ObjectClass = ClassKind.Person;
 personPermission.AccessRight = PersonAccessRightKind. MODIFY_OWN_PERSON;
@@ -62,15 +64,15 @@ personPermission.ObjectClass = ClassKind.DomainOfExpertise;
 personPermission.AccessRight = PersonAccessRightKind.SAME_AS_CONTAINER;
 ```
 
-These examples illustrate that it is possible to setup find-grained permissions using this setup. But, it is also possible to create a Role that is useless in practice. The **DomainOfExpertise** class is a fundamental concept in the Concurrent Design methodology. It is used to express ownership of for instance design elements (Element Definitions and Element Usages) and parameters. If a user does not have at least the permission to read the domains of expertise, it would be impossible for this user to use the CDP4&reg; at all.
+These examples illustrate that it is possible to setup find-grained permissions using this setup. But, it is also possible to create a Role that is useless in practice. The **DomainOfExpertise** class is a fundamental concept in the Concurrent Design methodology. It is used to express ownership of for instance design elements (Element Definitions and Element Usages) and parameters. If a user does not have at least the permission to read the domains of expertise, it would be impossible for this user to use COMET&reg; at all.
 
 > When a permission for a datatype is set, this means that this permission is valid for all the instances of that datatype. By providing READ access to the Alias class, all Alias instances can be read by this role, unless the permissons of container objects overrule this.
 
 ### ParticipantRole
 
-A **ParticipantRole** can be assigned to a [Participant](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Poco/Participant.cs) and is used to determine what a Participant is allowed to do in the context of an **EngineeringModel**.
+A **ParticipantRole** can be assigned to a [Participant](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/Participant.cs) and is used to determine what a Participant is allowed to do in the context of an **EngineeringModel**.
 
-The [ParticipantPermission](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Poco/ParticipantPermission.cs) class is used to capture the access that a **ParticipantRole** will give a **Participant** of an EngineeringModel. The **ParticipantPermission** combines a [ParticipantAccessRightKind](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ParticipantAccessRightKind.cs) and [ClassKind](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ClassKind.cs). The **Classkind** is an enumeration datatype that denotes all the possible classes in the [[CDP4-Data-Model]]. The **ParticipantAccessRightKind** is an enumeration datatype that defines the possible access rights that are applicable for a class. By making a combination of these two enumerations it is possible to state what kind of permission a participant has for that datatype.
+The [ParticipantPermission](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/ParticipantPermission.cs) class is used to capture the access that a **ParticipantRole** will give a **Participant** of an EngineeringModel. The **ParticipantPermission** combines a [ParticipantAccessRightKind](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ParticipantAccessRightKind.cs) and [ClassKind](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ClassKind.cs). The **Classkind** is an enumeration datatype that denotes all the possible classes in the [[COMET-Data-Model]]. The **ParticipantAccessRightKind** is an enumeration datatype that defines the possible access rights that are applicable for a class. By making a combination of these two enumerations it is possible to state what kind of permission a participant has for that datatype.
 
 The following ParticipantAccessRightKind enumeration literals exist:
 
@@ -86,7 +88,7 @@ The following ParticipantAccessRightKind enumeration literals exist:
 
 > ParticipantAccessRightKind.MODIFY implies read, create and update actions, and if delete is allowed, deleted actions as well. ParticipantAccessRightKind.MODIFY access to an object also implies the right to modify the container collection that contains the object, even if the access right to the container collection object is limited to ParticipantAccessRightKind.READ.
 
-Each class in the [[CDP4-Data-Model]] has so called _default access rights_ defined for the ParticipantPermission. In the CDP4-SDK this translates to a constant that is defined for that class.
+Each class in the [[COMET-Data-Model]] has so called _default access rights_ defined for the ParticipantPermission. In the COMET-SDK this translates to a constant that is defined for that class.
 
 ```C#
 public sealed partial class DerivedUnit : MeasurementUnit
@@ -116,12 +118,12 @@ participantPermission.AccessRight = ParticipantAccessRightKind.READ;
 
 ### Instance level Permissions
 
-[[ECSS-E-TM-10-25A-Annex-A]] supports datatype based roles and permissions, but has no support for instance level persmissions. The [[CDP4&reg; Data Model|CDP4 Data Model]] extends the [[ECSS-E-TM-10-25A-Annex-A]] authorization system with instance level permissions. The abstract super class Thing, from which all classes derive has 2 extra properties:
+[[ECSS-E-TM-10-25A-Annex-A]] supports datatype based roles and permissions, but has no support for instance level persmissions. The [[COMET&reg; Data Model|COMET Data Model]] extends the [[ECSS-E-TM-10-25A-Annex-A]] authorization system with instance level permissions. The abstract super class Thing, from which all classes derive has 2 extra properties:
 
 1. ExcludedDomain: the list of DomainOfExpertise that should not be allowed to READ or MODIFY the Thing
 1. ExcludedPerson: the list of Person that should not be allowed to READ or MODIFY the Thing
 
-The instance level permissions are based on an opt-out mechanism. Those DomainsOfExpertise and or Persons that should be restricted from are recorded and added to the _Exclude_ property. When a DomainOfExpertise or Person is excluded from a Thing this also implies the [[containment|CDP4-Data-Model#Containment]] tree.
+The instance level permissions are based on an opt-out mechanism. Those DomainsOfExpertise and or Persons that should be restricted from are recorded and added to the _Exclude_ property. When a DomainOfExpertise or Person is excluded from a Thing this also implies the [[containment|COMET-Data-Model#Containment]] tree.
 
 ---
 <p align="center">[[« CDP4Common-CE Meta Data|Meta-Data]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Common-CE Sentinel Things »|Sentinel-Things]]</p>

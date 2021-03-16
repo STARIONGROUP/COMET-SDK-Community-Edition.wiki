@@ -1,16 +1,18 @@
+> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
+
 ## Introduction
 
-Several properties of classes of the [[CDP4 Data Model]] have properties that do not explicitly exist as a `Type` in C#. These specific Types have been added to the CDP4-SDK for convenience.
+Several properties of classes of the [[COMET Data Model]] have properties that do not explicitly exist as a `Type` in C#. These specific Types have been added to the COMET-SDK for convenience.
 
 ## ContainerList<T>
 
-Containment, or composite aggregation, is an important aspect of the [[CDP4 Data Model|CDP4 Data Model#Containment]]. These containment structures are implemented in C# by subclassing the `List<T>` class. The plain `List<T>` is used for properties that have a multiplicity larger than 1 and that are not a composite aggregation.
+Containment, or composite aggregation, is an important aspect of the [[COMET Data Model|COMET Data Model#Containment]]. These containment structures are implemented in C# by subclassing the `List<T>` class. The plain `List<T>` is used for properties that have a multiplicity larger than 1 and that are not a composite aggregation.
 
 The `ContainerList<T>` is subclasses the `List<T>` class where `T` is constrained to `Thing`. The `ContainerList<T>` is initialized using the container `Thing`. Each time contained `Things` are added to this list, the container property of the `Things` is set to the `Container` property of the `ContainerList<T>`.
 
 ## OrderedItemList<T>
 
-Several properties of the [[CDP4 Data Model]] represent and ordered list. These properties are implemented using the `OrderedItemList<T>` class. The `OrderedItemList<T>` class can be used for both composite aggregations or plain references. The `OrderedItemList<T>` maintains the keys that are used to maintain the order of the items in the list. [[Annex C]] specifies the protocol used to update these ordered lists. This protocol supports multiple add, delete and move operations from concurrent sessions.
+Several properties of the [[COMET Data Model]] represent and ordered list. These properties are implemented using the `OrderedItemList<T>` class. The `OrderedItemList<T>` class can be used for both composite aggregations or plain references. The `OrderedItemList<T>` maintains the keys that are used to maintain the order of the items in the list. [[Annex C]] specifies the protocol used to update these ordered lists. This protocol supports multiple add, delete and move operations from concurrent sessions.
 
 The `OrderedItemList<T>` makes use of the `OrderedItem` class to maintain order. The `OrderedItem` class has the following properties:
 

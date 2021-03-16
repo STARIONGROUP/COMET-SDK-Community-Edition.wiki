@@ -1,1 +1,0 @@
-CDP4 SDK Enterprise Edition
