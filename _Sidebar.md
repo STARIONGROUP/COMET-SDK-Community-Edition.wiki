@@ -1,4 +1,4 @@
-## CDP4-SDK
+## COMET-SDK
 1. [[Home]]
 1. [[Documentation]] Overview
 1. [[Development Environment|Development Environment]]
@@ -6,11 +6,11 @@
 1. [[Quick Start]]
 1. [[Roadmap]]
 
-## CDP4 Data Model
-1. [[The Data Model|CDP4-Data-Model]]
-   - [[Introduction|CDP4-Data-Model#Introduction]]
-   - [[Containment|CDP4-Data-Model#Containment]]
-   - [[Annex-A Extensions|CDP4-Data-Model#ECSS-E-TM-10-25A-Annex-A Extensions]]
+## COMET Data Model
+1. [[The Data Model|COMET-Data-Model]]
+   - [[Introduction|COMET-Data-Model#Introduction]]
+   - [[Containment|COMET-Data-Model#Containment]]
+   - [[Annex-A Extensions|COMET-Data-Model#ECSS-E-TM-10-25A-Annex-A Extensions]]
 1. [[Code Generation]]
 1. [[Reference Manual]]
 
