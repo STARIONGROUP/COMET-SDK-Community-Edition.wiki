@@ -46,8 +46,15 @@ comet@developer:~$ dotnet pack --version-suffix "rcxy" -c Debug
 In case you want to push the new nugets to https://nuget.org use the following command. You will require an API Key. This needs to be repeated for each nuget that needs to be published.
 
 ```
-comet@developer:~$ dotnet push CDP4Common-CE.MAJOR.MINOR.PATCH-rcxy.nupkg -Source https://api.nuget.org/v3/index.json -ApiKey "your-api-key"
+comet@developer:~$ dotnet nuget push CDP4Common-CE.MAJOR.MINOR.PATCH-rcxy.nupkg -s https://api.nuget.org/v3/index.json --api-key "your-api-key"
 ```
+
+Alternative way is to copy all necessary .nupkg files to a temp folder and run the following command in that folder:
+
+```
+comet@developer:~$ dotnet nuget push *.MAJOR.MINOR.PATCH-rcxy.nupkg -s https://api.nuget.org/v3/index.json --api-key "your-api-key"
+```
+
 
 ### release
 
@@ -61,5 +68,11 @@ comet@developer:~$ dotnet pack -c Release CDP4-SDK.sln
 In case you want to push the new nugets to https://nuget.org use the following command. You will require an API Key. This needs to be repeated for each nuget that needs to be published.
 
 ```
-comet@developer:~$ nuget push CDP4Common-CE.MAJOR.MINOR.PATCH.nupkg -Source https://api.nuget.org/v3/index.json -ApiKey "your-api-key"
+comet@developer:~$ dotnet nuget push CDP4Common-CE.MAJOR.MINOR.PATCH.nupkg -s https://api.nuget.org/v3/index.json --api-key "your-api-key"
+```
+
+Alternative way is to copy all the necessary .nupkg files to a temp folder and run the following command in that folder:
+
+```
+comet@developer:~$ dotnet nuget push *.MAJOR.MINOR.PATCH.nupkg -s https://api.nuget.org/v3/index.json --api-key "your-api-key"
 ```
