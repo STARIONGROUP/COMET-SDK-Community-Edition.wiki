@@ -32,7 +32,7 @@ The [TransactionContextResolver](https://github.com/RHEAGROUP/COMET-SDK-Communit
 
 ## Add, Upadate and Delete Things
 
-The `ThingTransaction` class is used to register `Things` that need to be added, updated or deleted. The [[COMET&reg; Data Model Containment|COMET-Data-Model#containment]] hierarchy plays an important role when adding or deleting `Things`. All objects, with the exception of the `SiteDirectory` and `EngineeringModel` are contained by another object. The consequence of this is that when an object is added or deleted, this also means that the _container_ object is updated. The `ThingTransaction` class takes care of these aspects ad exposes methods that allow an API developer to easily add, update and delete objects.
+The `ThingTransaction` class is used to register `Things` that need to be added, updated or deleted. The [[COMET&reg; Data Model Containment|COMET-Data-Model#containment]] hierarchy plays an important role when adding or deleting `Things`. All objects, with the exception of the `SiteDirectory` and `EngineeringModel` are contained by another object. The consequence of this is that when an object is added or deleted, this also means that the _container_ object is updated. The `ThingTransaction` class takes care of these aspects and exposes methods that allow an API developer to easily add, update and delete objects.
 
 > An **Add** and **Delete** operation of a `Thing` mean an **Update** of its container.
 
