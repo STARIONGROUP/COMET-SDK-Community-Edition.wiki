@@ -26,7 +26,47 @@ The `MoveItem` method should be moved to re-order items in the `OrderedItemList<
 
 ## ValueArray
 
-> More information coming soon
+A `ValueArray<T>` is a special object designed to hold all values of a `ParameterValueSetBase` in the `Computed`, `Formula`, `Manual`, `Published` and `Reference` properties of that class. In fact, in all cases only `ValueArray<string>` is used, which means that all values of parameters are stored as strings in this object independent of their type. This is done to keep homogeneity where types can be mixed in cases like `CompoundParameterType`.
+
+When a parameter is of a `ScalarParameterType` the size of the array is always 1. I.e., the parameter manual value `mass=5kg` is an array represented by `{"5"}` as an array of a single string. For a `CompoundParameterType` the size is the number of components that makes up that `CompoundParameterType`. Keep in mind that this summation might be recursive if the components themselves are compound! Matrix-like `CompoundParameterType` are flattened to a single array and need to be recomposed for display based on their dimensions.
+
+Some examples:
+
+`vector1=[x , 2, -, true, 25/04/2023 02:59:59]` => `{"x", "2", "-", "true", "25/04/2023 02:59:59"}`
+
+`matrix1(2x3)=[x, 2, -; true, 25/04/2023 02:59:59, 4.5]` => `{"x", "2", "-", "true", "25/04/2023 02:59:59", "4.5"}`
+
+### Database
+
+In the database the entire array is stored as one large escaped string that starts with `{` and ends with `}` and all the `"` characters of the underlying string values of the array are escaped. The separator is `;`.
+
+Some examples:
+
+`"Published"=>"{\"6.54\"}"`
+
+`"Published"=>"{\"6.54\"}"`
+
+### JSON Serialization
+
+Over the wire, the array is transported as a `string` that looks like an escaped array (note the square brackets in this case instead of curly and the separator is `,`):
+
+`"manual":"[\"4\"]"` this same value is stored in the database as `"Manual"=>"{\"4\"}"`
+
+`"manual":"[\"4\",\"5.4\",\"3\"]"` this same value is stored in the database as `"Manual"=>"{\"4\";\"5.4\";\"3\"}"`
+
+In another example let's take a compound value with several types (Enums and QuantityKinds):
+
+`"manual":"[\"Active\",\"Internal\",\"5\",\"2\"]"` and in database `"Manual"=>"{\"Active\";\"Internal\";\"5\";\"2\"}"`
+
+Lastly, an example of a complex multidimensional (2x3) `ArrayParameterType`:
+
+`"manual":"[\"1\",\"sometext\",\"true\",\"2\",\"25/04/2023 02:59:59\",\"4\"]"` in database: `"Manual"=>"{\"1\";\"sometext\";\"true\";\"2\";\"25/04/2023 02:59:59\";\"4\"}"`
+
+The first three values are from row 1 and last 3 are from row 2 of the matrix.
+
+Keep in mind that some values might contain `"` characters inside of them, so they need to be double escaped not to confuse the parsers. Thus if we take the example above and insert some `"` into the text component of the `ArrayParameterType` you will get the following:
+
+`"manual":"[\"1\",\"sometext that contains \\\"quoted\\\" stuff\",\"true\",\"2\",\"25/04/2023 02:59:59\",\"4\"]"` and in database: `"Manual"=>"{\"1\";\"sometext that contains \\\"quoted\\\" stuff\";\"true\";\"2\";\"25/04/2023 02:59:59\";\"4\"}"`
 
 ---
 <p align="center">[[« CDP4Common-CE Cache|Cache]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4Common-CE Meta Data »|Meta-Data]]</p>
