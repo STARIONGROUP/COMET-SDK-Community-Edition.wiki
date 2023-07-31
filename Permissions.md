@@ -1,8 +1,6 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Introduction
 
-COMET&reg; makes use of a Role Based Access Control that is based on the [[ECSS-E-TM-10-25A-Annex-A]]. [[ECSS-E-TM-10-25A-Annex-A]] contains concepts such as roles and permissions. The permissions scheme of [[ECSS-E-TM-10-25A-Annex-A]] is very flexible and fine-grained providing the advantage of being very configurable; the disadvantage is that an expert on the Data Model is required to make sure no mistakes are made due to which access is restricted to certain data that is required to succesfuly perform Concurrent Design.
+CDP4-COMET makes use of a Role Based Access Control that is based on the [[ECSS-E-TM-10-25A-Annex-A]]. [[ECSS-E-TM-10-25A-Annex-A]] contains concepts such as roles and permissions. The permissions scheme of [[ECSS-E-TM-10-25A-Annex-A]] is very flexible and fine-grained providing the advantage of being very configurable; the disadvantage is that an expert on the Data Model is required to make sure no mistakes are made due to which access is restricted to certain data that is required to succesfuly perform Concurrent Design.
 
 Two kinds of roles can be defined: a [PersonRole](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/PersonRole.cs) and [ParticipantRole](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/ParticipantRole.cs). Both kinds of roles contain so-called permissions that determine what that role is allowed to do. These two roles are in line with the data partitioning that exists in the [[COMET-Data-Model]] and the [[containment|COMET-Data-Model#Containment]] structures along the [SiteDirectory](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/SiteDirectory.cs) and [EngineeringModel](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/EngineeringModel.cs).
 
@@ -64,7 +62,7 @@ personPermission.ObjectClass = ClassKind.DomainOfExpertise;
 personPermission.AccessRight = PersonAccessRightKind.SAME_AS_CONTAINER;
 ```
 
-These examples illustrate that it is possible to setup find-grained permissions using this setup. But, it is also possible to create a Role that is useless in practice. The **DomainOfExpertise** class is a fundamental concept in the Concurrent Design methodology. It is used to express ownership of for instance design elements (Element Definitions and Element Usages) and parameters. If a user does not have at least the permission to read the domains of expertise, it would be impossible for this user to use COMET&reg; at all.
+These examples illustrate that it is possible to setup find-grained permissions using this setup. But, it is also possible to create a Role that is useless in practice. The **DomainOfExpertise** class is a fundamental concept in the Concurrent Design methodology. It is used to express ownership of for instance design elements (Element Definitions and Element Usages) and parameters. If a user does not have at least the permission to read the domains of expertise, it would be impossible for this user to use CDP4-COMET at all.
 
 > When a permission for a datatype is set, this means that this permission is valid for all the instances of that datatype. By providing READ access to the Alias class, all Alias instances can be read by this role, unless the permissons of container objects overrule this.
 
@@ -118,7 +116,7 @@ participantPermission.AccessRight = ParticipantAccessRightKind.READ;
 
 ### Instance level Permissions
 
-[[ECSS-E-TM-10-25A-Annex-A]] supports datatype based roles and permissions, but has no support for instance level persmissions. The [[COMET&reg; Data Model|COMET Data Model]] extends the [[ECSS-E-TM-10-25A-Annex-A]] authorization system with instance level permissions. The abstract super class Thing, from which all classes derive has 2 extra properties:
+[[ECSS-E-TM-10-25A-Annex-A]] supports datatype based roles and permissions, but has no support for instance level persmissions. The [[CDP4-COMET Data Model|COMET Data Model]] extends the [[ECSS-E-TM-10-25A-Annex-A]] authorization system with instance level permissions. The abstract super class Thing, from which all classes derive has 2 extra properties:
 
 1. ExcludedDomain: the list of DomainOfExpertise that should not be allowed to READ or MODIFY the Thing
 1. ExcludedPerson: the list of Person that should not be allowed to READ or MODIFY the Thing

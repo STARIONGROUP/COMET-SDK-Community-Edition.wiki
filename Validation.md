@@ -1,19 +1,17 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Introduction
 
 The correctness of [[POCO]] and [[DTO]] objects is validated/verified at different levels in the COMET-SDK. The following aspects are checked:
 
-1. [[COMET&reg; Data Model|COMET Data Model]] property multiplicity
-1. [[COMET&reg; Data Model|COMET Data Model]] Rule verification
+1. [[CDP4-COMET Data Model|COMET Data Model]] property multiplicity
+1. [[CDP4-COMET Data Model|COMET Data Model]] Rule verification
 1. Value validation
 
 ## property multiplicity
 
-Each property of a class in the [[COMET&reg; Data Model|COMET Data Model]] has its multiplicity specified.
+Each property of a class in the [[CDP4-COMET Data Model|COMET Data Model]] has its multiplicity specified.
 
   - [[POCO]] properties are validated using the `ValidatePoco` method. Any validation errors that are encountered during the validation are availble via the `ValidationErrors` getter. The [[Assembler]] uses the `ValidatePoco` method during the synchronization process when [[DTO]] objects are transformed into [[POCO]] objects. A side-effect of the `ValidatePoco` method is that the properties of [[POCO]] classes that have a multiplicity of [1..1] and are not [[Containment|COMET-Data-Model#Containment]] are set to a sentinel Thing by the [SentinelThingProvider](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenSentinel/SentinelThingProvider.cs). This is used to make sure that the [[Cache]] is populated with Thing objects that have no unresolved references. The `ValidationErrors` property is used by the GUI of the [COMET-IME](https://github.com/RHEAGROUP/COMET-IME-Community-Edition) to display errors to the end user.
-  - [[DTO]] properties are validated by means of the [[MetaInfo Classes|Meta-Data#metainfo-classes]] `Validate` method. A [[Cdp4ModelValidationException|Exceptions#cdp4modelvalidationexception]] is thrown when a validation error is incurred. The [COMET&reg; Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) make use of this mechanism to validate [[DTO]] objects that are sent to it.
+  - [[DTO]] properties are validated by means of the [[MetaInfo Classes|Meta-Data#metainfo-classes]] `Validate` method. A [[Cdp4ModelValidationException|Exceptions#cdp4modelvalidationexception]] is thrown when a validation error is incurred. The [CDP4-COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) make use of this mechanism to validate [[DTO]] objects that are sent to it.
 
 ## User Defined Rules
 

@@ -1,6 +1,4 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
-We welcome contributions to the COMET-SDK Codebase, Please read the [Contribution](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/development/.github/CONTRIBUTING.md) Guidelines. These explain how to make a Pull Request and the style Guidelines.
+We welcome contributions to the CDP4-COMET-SDK Codebase, Please read the [Contribution](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/development/.github/CONTRIBUTING.md) Guidelines. These explain how to make a Pull Request and the style Guidelines.
 
 ## Tickets, Documentation and Code Review
 
@@ -8,14 +6,14 @@ GitHub is used as source repository, for ticketing to report [issues](https://gi
 
 ## IDE
 
-The core development team of the COMET-SDK makes use of **Visual Studio 2019**, the community edition can be downloaded [here](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16). We make use of [Jetbrains Resharper Ultimate](https://www.jetbrains.com/dotnet/) to make our developer lives easier.
+The core development team of the CDP4-COMET-SDK makes use of **Visual Studio 2022**, the community edition can be downloaded [here](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16). We make use of [Jetbrains Resharper Ultimate](https://www.jetbrains.com/dotnet/) to make our developer lives easier.
 The solution contains a .DotSettings file that contains the core developer team's preferred Resharper code styles and formats.
 
-In order to get started with COMET-SDK development, [download VS2019](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16) and open the .sln file to load all the projects.
+In order to get started with CDP4-COMET-SDK development, [download VS2019](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16) and open the .sln file to load all the projects.
 
 ## Continous Integration
 
-AppVeyor is used to build and test the C# COMET-SDK
+AppVeyor is used to build and test the C# CDP4-COMET-SDK
 
 Branch | Build Status
 ------- | :------------

@@ -1,5 +1,3 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Overview
 
 The CDP4JsonSerializer supports the serialization of a C# object and is performance optimized for [[DTO]] objects and the [[Classless-DTO]]. The CDP4JsonSerializer supports both serialization to a `stream` and a to `string`.
@@ -46,7 +44,7 @@ siteDirectory.person.Add(person);
 var json = serializer.SerializeToStream(siteDirectory, true);
 ```
 
-## COMET&reg; Optimized Serialization 
+## CDP4-COMET Optimized Serialization 
 
 The [Json.NET](https://www.newtonsoft.com/json) library provides means to customize and control how objects are serialized. The [JsonSerializer](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonSerializer.htm) is used for serialization, using the [JsonConverter](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonConverter.htm) for optimized [[DTO]] and [[Classless-DTO]] serialization.
 

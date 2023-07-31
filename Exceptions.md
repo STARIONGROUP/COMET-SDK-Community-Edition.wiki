@@ -1,15 +1,13 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Overview
 
-The following COMET-SDK exceptions are part of the CDP4Common library:
+The following CDP4-COMET-SDK exceptions are part of the CDP4Common library:
 
 1. [[Cdp4ModelValidationException|Exceptions#cdp4modelvalidationexception]]
 1. [[ContainmentException|Exceptions#containmentexception]]
 1. [[IncompleteModelException|Exceptions#incompletemodelexception]]
 1. [[NestedElementTreeException|Exceptions#nestedrlementtreeexception]]
 
-> COMET-SDK exceptions must derive from `System.Exception`
+> CDP4-COMET-SDK exceptions must derive from `System.Exception`
 
 ### Cdp4ModelValidationException
 

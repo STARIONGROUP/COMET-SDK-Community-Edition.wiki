@@ -1,8 +1,6 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Introduction
 
-The [Assembler](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/Assembler.cs) class is responsible for translating the [[DTO]] instances that are queried from the [COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) into [[POCO]] instances and to update the [[Cache]].
+The [Assembler](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/Assembler.cs) class is responsible for translating the [[DTO]] instances that are queried from the [CDP4-COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) into [[POCO]] instances and to update the [[Cache]].
 
 The **Assembler** works in close collaboration with the [[Session]] class. An API developer should only access the Assembler in order to retrieve a Thing from the [[Cache]]. The **ISession** interface and [[Session]] class provide a layer of abstraction that should shield away the **Assembler** from an API consumer.
 
@@ -34,7 +32,7 @@ The **SiteDirectory** object is a singleton in a specific data-source. The **Ret
 
 ### Cache
 
-The COMET&reg; cache is implemented using the [ConcurrentDictionary](https://docs.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2?view=netframework-4.7). The `ConcurrentDictionary` represents a thread-safe collection of key/value pairs that can be accessed by multiple threads concurrently.
+The CDP4-COMET cache is implemented using the [ConcurrentDictionary](https://docs.microsoft.com/en-us/dotnet/api/system.collections.concurrent.concurrentdictionary-2?view=netframework-4.7). The `ConcurrentDictionary` represents a thread-safe collection of key/value pairs that can be accessed by multiple threads concurrently.
 
 ```C#
 ConcurrentDictionary<CacheKey, Lazy<Thing>> cache

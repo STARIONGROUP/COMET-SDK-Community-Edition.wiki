@@ -1,0 +1,5 @@
+## Introduction
+
+The CDP4MessagePackSerializer library is used to serialize and deserialize the classess that are defined in the [[CDP4-COMET Data Model]]. It makes use of the high-performance MessagePack library for .NET [MessagePack-CSharpT](https://github.com/MessagePack-CSharp/MessagePack-CSharp) to process MessagePack data. The CDP4MessagePackSerializer library exposes `IMessagePackSerializer` interface and `MessagePackSerializer` class that can be used to serialize or deserialize any [[DTO]]. The `IMessagePackSerializer` only supports serialization and deserialization of [[DTO]] objects and makes use of optimized serialization and deserialization code that does not rely on reflection but on [[hard coded|Code Generation]] mappings between the properties of the classes and properties and the MessagePack related objects.
+
+The CDP4MessagePackSerializer is used by the [CDP4-COMET-IME](https://github.com/RHEAGROUP/COMET-IME-Community-Edition), the [CDP4-COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) and the [CDP4-COMET Web Application](https://github.com/RHEAGROUP/COMET-WEB-Community-Edition).

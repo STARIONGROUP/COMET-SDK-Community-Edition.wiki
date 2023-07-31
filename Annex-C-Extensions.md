@@ -1,8 +1,6 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 # Introduction
 
-COMET&reg; is compliant to ECSS-E-TM-10-25 [[Annex A|ECSS-E-TM-10-25A-Annex-A]], [[Annex B|Annex-B]] and [[Annex C|Annex-C]]. The CDP4&reg; provides more capabilities than a pure ECSS-E-TM-10-25 through extensions of Annex A and Annex C. The Annex C extensions are explained here. The following Annex C extensions can be identified:
+CDP4-COMET is compliant to ECSS-E-TM-10-25 [[Annex A|ECSS-E-TM-10-25A-Annex-A]], [[Annex B|Annex-B]] and [[Annex C|Annex-C]]. The CDP4-COMET provides more capabilities than a pure ECSS-E-TM-10-25 through extensions of Annex A and Annex C. The Annex C extensions are explained here. The following Annex C extensions can be identified:
 
   - JSON REST API - C2
     - HTTP Headers
@@ -10,21 +8,26 @@ COMET&reg; is compliant to ECSS-E-TM-10-25 [[Annex A|ECSS-E-TM-10-25A-Annex-A]],
     - Revisions
     - Copy Operation
     - Restore and Reseed
+  - MessagePack Respnse - C2
   - JSON Exchange File Format - C3
 
-These extensions have been implemented on the [[CDP4&reg; Web Services|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition]] and the [[CDP4ServicesDal-Overview]].
+These extensions have been implemented on the [[CDP4-COMET Web Services|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition]] and the [[CDP4ServicesDal-Overview]].
 
 ## JSON REST API
 
 ### HTTP Headers
 
-The [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) are able to include or exclude the [[CDP4 Data Model]] classes in the response of a GET or POST request. HTTTP headers are used to communicate to the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) that the client supports CDP4&reg; concepts and what [[version|Meta-Data#cdp-version]] is supported. The `Accept-CDP` HTTP header is used to let the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) know that CDP4&reg; extensions are accepted by the client that is making the GET or POST requests.
+The [CDP4-COMET Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) are able to include or exclude the [[CDP4 Data Model]] classes in the response of a GET or POST request. HTTTP headers are used to communicate to the [CDP4-COMET Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) that the client supports CDP4-COMET concepts and what [[version|Meta-Data#cdp-version]] is supported. The `Accept-CDP` HTTP header is used to let the [CDP4-COMET Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) know that CDP4-COMET extensions are accepted by the client that is making the GET or POST requests.
 
-A response from the [CDP4&reg; Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) will always contain the following HTTP Headers:
+A response from the [CDP4-COMET Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) will always contain the following HTTP Headers:
 
   - CDP4-Server: The header that is used to communicate the version of the server that is being used
   - CDP4-Common: The header that specifies the version of the CDP4Common library that is being used
-  - Content-Type: The header that specifies the ECCS-E-TM-10-25 protocol and it's version. The CDP4&reg; Web Services return `application/json; ecss-e-tm-10-25; version=1.0.0` while a pure E-TM-10-25 implementation returns `application/json`.
+  - Content-Type: The header that specifies the ECCS-E-TM-10-25 protocol and it's version. The CDP4-COMET Web Services return `application/json; ecss-e-tm-10-25; version=1.0.0` while a pure E-TM-10-25 implementation returns `application/json`.
+
+The CDP4-COMET WebServices (as of Version 8.0.0) and the CDP4-COMET-SDK (as of version 24.0.0) support MessagePack serialization. The WebServices supports the following `Accept` headers:
+  - `application/json`: The response is a ECSS-E-TM-10-25 JSON response that is implemeted in the [[Json Serializer|CDP4JsonSerializer-Overview]] library
+  - `application/msgpack`: The response is a CDP4-COMET MessagePack response that is implemeted in the [[MessagePack Serializer|CDP4MessagePackSerializer-Overview]] library. Even though the content is encoded in MessagePack, it is 100% as the JSON content, albeit that the structure is different. In case both are provided, the response will be returned as MessagePack.
 
 ### Time Travel
 
@@ -59,7 +62,7 @@ Annex C.2 prescribes the POST HTTP verb to create, update and delete items. The 
 }
 ```
 
-A **copy** part is added to the protocol to request the data-source, such as the CDP4&reg; Web Services, to copy `Thing`s between a source and a target Engineering Model. This increases performance and allows copy operations which would not be possible when constructed solely on the basis of **add** and subsequent **update** operations. Furthermore, it makes sure that a copy is complete and is not incomplete because a client may lag __behind__ with respect to data present on the server.
+A **copy** part is added to the protocol to request the data-source, such as the CDP4-COMET Web Services, to copy `Thing`s between a source and a target Engineering Model. This increases performance and allows copy operations which would not be possible when constructed solely on the basis of **add** and subsequent **update** operations. Furthermore, it makes sure that a copy is complete and is not incomplete because a client may lag __behind__ with respect to data present on the server.
 
 Here after is defined in more details the copy operation.
 
@@ -122,9 +125,9 @@ In order to support integration tests defined in the [[ECSS-E-TM-10-25 Annex C -
 
 | Method | Request | Notes |
 | ------ | ------- | ---- |
-| POST --form |  http[s]://cdp4services-public.cdp4.org/Data/Exchange | Upload an ECSS-E-TM-10-25A Annex C.3 exchange archive that will seed the datastore. This feature Can be disabled in CDP4 Server [[configuration file|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/wiki/Configuration]]. |
-| POST   | http[s]://cdp4services-public.cdp4.org/Data/Restore | restore/reseed of the datastore (e.g. for rollback or testing) to the previously provided ECSS-E-TM-10-25A Annex C.3 exchange archive. This feature Can be disabled in CDP4 Server [[configuration file|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/wiki/Configuration]]. |
+| POST --form |  http[s]://cdp4services-public.cdp4.org/Data/Exchange | Upload an ECSS-E-TM-10-25A Annex C.3 exchange archive that will seed the datastore. This feature Can be disabled in CDP4-COMET Server [[configuration file|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/wiki/Configuration]]. |
+| POST   | http[s]://cdp4services-public.cdp4.org/Data/Restore | restore/reseed of the datastore (e.g. for rollback or testing) to the previously provided ECSS-E-TM-10-25A Annex C.3 exchange archive. This feature Can be disabled in CDP4-COMET Server [[configuration file|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/wiki/Configuration]]. |
 
 ## JSON Exchange File Format
 
-> The CDP4&reg; does not provide any JSON Exchange File Format extensions at this time.
+> The CDP4-COMET does not provide any JSON Exchange File Format extensions at this time.

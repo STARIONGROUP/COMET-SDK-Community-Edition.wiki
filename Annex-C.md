@@ -1,5 +1,3 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Introduction
 
 **ECSS-E-TM-10-25A Annex C** specifies the implementation technology and protocols that are required to exchange data that complies with the data model specified in [[ECSS-E-TM-10-25A Annex A|ECSS-E-TM-10-25A-Annex-A]]. Annex C prescribes 2 protocols that need to be supported by an implementation for it to be fully compliant with [ECSS-E-TM-10-25A](http://ecss.nl/hbstms/ecss-e-tm-10-25a-engineering-design-model-data-exchange-cdf-20-october-2010/):
@@ -7,9 +5,9 @@
 * [[JSON REST API|Annex-C#json-rest-api---C2]]
 * [[JSON Exchange File Format|Annex-C#file-based-exchange---C3]]
 
-> COMET is fully compliant with the standard. The COMET-SDK can be used to create applications client and server side that implement the [[JSON REST API|Annex-C#json-rest-api---C2]]. It also provides an implementation of to read from and write a file that conforms to the [[JSON Exchange File Format|Annex-C#file-based-exchange]]. The COMET Desktop application can communicate with a [[JSON REST API|Annex-C#json-rest-api---C3]], of which the [COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) are an implementation. The [COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) can export data to a [[JSON Exchange File Format|Annex-C#file-based-exchange---C3]] and can be seeded from a [[JSON Exchange File Format|Annex-C#file-based-exchange---C3]].
+> CDP4-COMET is fully compliant with the standard. The CDP4-COMET-SDK can be used to create applications client and server side that implement the [[JSON REST API|Annex-C#json-rest-api---C2]]. It also provides an implementation of to read from and write a file that conforms to the [[JSON Exchange File Format|Annex-C#file-based-exchange]]. The CDP4-COMET Desktop application can communicate with a [[JSON REST API|Annex-C#json-rest-api---C3]], of which the [CDP4-COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) are an implementation. The [CDP4-COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) can export data to a [[JSON Exchange File Format|Annex-C#file-based-exchange---C3]] and can be seeded from a [[JSON Exchange File Format|Annex-C#file-based-exchange---C3]].
 
-COMET&reg; provides extensions to both Annex A and Annex C.
+CDP4-COMET provides extensions to both Annex A and Annex C.
   - The [[Annex-A Extensions|COMET-Data-Model#ECSS-E-TM-10-25A-Annex-A Extensions]] include extra classess to enricht the data-model.
   - The [[Annex C Extensions|Annex-C-Extensions]] specify additions to the protocol.
 
@@ -46,9 +44,9 @@ Annex C also supports query parameters. These query parameters are used to eithe
 
 ### POST requests
 
-The COMET Web API makes use of the POST verb to create, update and delete items. As such it is not a pure REST API since the PUT, PATCH and DELETE verbs are not supported. A POST request must be accompanied with a POST message that contains information on what items are created, updated and deleted.
+The CDP4-COMET Web API makes use of the POST verb to create, update and delete items. As such it is not a pure REST API since the PUT, PATCH and DELETE verbs are not supported. A POST request must be accompanied with a POST message that contains information on what items are created, updated and deleted.
 
-The COMET Web API accepts a POST message to the following routes:
+The CDP4-COMET Web API accepts a POST message to the following routes:
 
 ```
 http://hostname:port/SiteDirectory/{iid}
@@ -77,11 +75,11 @@ The post message has the following format:
 
 #### Create and Update
 
-The _create and _update properties of the transaction object (the POST message) are used to create new items and update existing items. Except for the TopContainers `SiteDirectory` and `EngineeringModel`, all the classes in the COMET data-model are contained by another class. For instance a `EmailAddress` is contained by a `Person`. Every container has knowledge of those objects that it contains through the containment properties (composite aggregation), the contained items does not have knowledge of it's container. The result of this is that the creation of a new object also means an update on it's container. The POST message will contain the new object in the _create part, and an update to the containment property of it's container in either the _update part or the _create part. The object that is to be created must be complete, all the properties that are mandatory need to be included in the object.
+The _create and _update properties of the transaction object (the POST message) are used to create new items and update existing items. Except for the TopContainers `SiteDirectory` and `EngineeringModel`, all the classes in the CDP4-COMET data-model are contained by another class. For instance a `EmailAddress` is contained by a `Person`. Every container has knowledge of those objects that it contains through the containment properties (composite aggregation), the contained items does not have knowledge of it's container. The result of this is that the creation of a new object also means an update on it's container. The POST message will contain the new object in the _create part, and an update to the containment property of it's container in either the _update part or the _create part. The object that is to be created must be complete, all the properties that are mandatory need to be included in the object.
 
-Objects that are to be updated may be incomplete, only the properties of the object that are updated must be included in the _update part as well as the unique id and the `classKind` properties. The properties may be scalar or compound, where compound properties may be ordered or unordered. When a scalar property is updated the value of that property is replaced. When an unordered compound property is specified, the items in the collection are added to the object in the COMET WebServices, provided that objects with those unique id's are also present in the _create part. If there are no contained objects in the _create part, the intention is to move the objects with those unique id's to the specified object, provided they exist.
+Objects that are to be updated may be incomplete, only the properties of the object that are updated must be included in the _update part as well as the unique id and the `classKind` properties. The properties may be scalar or compound, where compound properties may be ordered or unordered. When a scalar property is updated the value of that property is replaced. When an unordered compound property is specified, the items in the collection are added to the object in the CDP4-COMET WebServices, provided that objects with those unique id's are also present in the _create part. If there are no contained objects in the _create part, the intention is to move the objects with those unique id's to the specified object, provided they exist.
 
-The order of items in an ordered compound property is specified as a JSON object that has two properties: a key and a value. The key property is denoted with a k and the value property is denoted with a v. When the k and v properties are present in an object contained in the _update part, the key and value are added to the object in the COMET WebServices.
+The order of items in an ordered compound property is specified as a JSON object that has two properties: a key and a value. The key property is denoted with a k and the value property is denoted with a v. When the k and v properties are present in an object contained in the _update part, the key and value are added to the object in the CDP4-COMET WebServices.
 
 ```
 {
@@ -90,7 +88,7 @@ The order of items in an ordered compound property is specified as a JSON object
 }
 ```
 
-The order of the items in an ordered compound property may be changed. This is achieved by adding an m property to the ordered item. The value of the k property is updated with the value of the m property in the COMET WebServices. The v property must specified as well to assert that the item already exists in the ordered collection.
+The order of the items in an ordered compound property may be changed. This is achieved by adding an m property to the ordered item. The value of the k property is updated with the value of the m property in the CDP4-COMET WebServices. The v property must specified as well to assert that the item already exists in the ordered collection.
 
 ```
 {
@@ -102,7 +100,7 @@ The order of the items in an ordered compound property may be changed. This is a
 
 #### Delete
 
-The _delete property of the transaction object in the POST message is used to delete Things from the COMET WebServices. Both complete objects can be deleted or items can be removed from a compound property.
+The _delete property of the transaction object in the POST message is used to delete Things from the CDP4-COMET WebServices. Both complete objects can be deleted or items can be removed from a compound property.
 
 A complete object can be deleted by specifying only it's unique id iid and classKind property. The following example deletes the complete `Person` object.
 
@@ -119,7 +117,7 @@ A complete object can be deleted by specifying only it's unique id iid and class
 }
 ```
 
-When an object with an unordered compound property is specified in the _delete part, the items in the specified property are deleted from that property in the COMET WebServices. The following example deletes the `UserPrefence` object with unique id equal to 2999e725-9b19-46ec-85bf-e8d22914bad4 from the specified `Person` object.
+When an object with an unordered compound property is specified in the _delete part, the items in the specified property are deleted from that property in the CDP4-COMET WebServices. The following example deletes the `UserPrefence` object with unique id equal to 2999e725-9b19-46ec-85bf-e8d22914bad4 from the specified `Person` object.
 
 ```
 {
@@ -157,11 +155,11 @@ When an object with an ordered compound property is specified in the _delete par
 ```
 
 #### Copy
-The copy operation is available on COMET Web-Services. The protocol is described [here](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/wiki/Copy-Operation-Protocol)
+The copy operation is available on CDP4-COMET Web-Services. The protocol is described [here](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/wiki/Copy-Operation-Protocol)
 
 ### Side Effects
 
-Instances of particular classes can only be created and deleted by the COMET WebServices and not by an application that is using the COMET Web API. The creation these classes occurs as a side-effect of a create, update and/or delete of other classes. The following sections specify these side-effects.
+Instances of particular classes can only be created and deleted by the CDP4-COMET WebServices and not by an application that is using the CDP4-COMET Web API. The creation these classes occurs as a side-effect of a create, update and/or delete of other classes. The following sections specify these side-effects.
 
 #### EngineeringModelSetup
 
@@ -216,7 +214,7 @@ CreateTemplate = create template from referenced engineering model setup (study)
 
 #### IterationSetup
 
-It is forbidden to include an `Iteration` in the _create or _delete part of a POST message. An `Iteration` is created as a side-effect of a creation of an `IterationSetup`. When an `IterationSetup` is created the COMET WebServices will create an Iteration that is contained by the created `EngineeringModel` that is referenced by the `EngineeringModelSetup` that is the container of the `IterationSetup`.
+It is forbidden to include an `Iteration` in the _create or _delete part of a POST message. An `Iteration` is created as a side-effect of a creation of an `IterationSetup`. When an `IterationSetup` is created the CDP4-COMET WebServices will create an Iteration that is contained by the created `EngineeringModel` that is referenced by the `EngineeringModelSetup` that is the container of the `IterationSetup`.
 
 #### Glossary and Terms
 
@@ -264,9 +262,9 @@ It is forbidden to include an `ActualState` in the _create or _delete part of a 
 
 ## JSON Exchange File Format - C3
 
-The JSON Exchange File Format is used to exhange a Site Directory, Reference Data Libraries and Engineering Models between 2 parties. The COMET Web Services can be initialized, or seeded, from such a file. The archive is an implementation neutral means to exchange ECSS-E-TM-10-25 data. 
+The JSON Exchange File Format is used to exhange a Site Directory, Reference Data Libraries and Engineering Models between 2 parties. The CDP4-COMET Web Services can be initialized, or seeded, from such a file. The archive is an implementation neutral means to exchange ECSS-E-TM-10-25 data. 
 
-> ECSS-E-TM-10-25 does not specify how Annex C.2 implentations should store the data, this is an implementation detail. The COMET Web Services make use of a relational database called PostgreSQL. Other impementations may use a different kind of database, or different SQL schema.
+> ECSS-E-TM-10-25 does not specify how Annex C.2 implentations should store the data, this is an implementation detail. The CDP4-COMET Web Services make use of a relational database called PostgreSQL. Other impementations may use a different kind of database, or different SQL schema.
 
 The exchange file is a ZIP archive that contains multiple folders and files. These files contain ECSS-E-TM-10-25 objects that are serialized as a JSON array of JSON objects; the serialization is similar to serialization used in the response of a GET request as specified in Annex C.2. The following folders and files are contained in the ZIP archive:
 
@@ -335,7 +333,7 @@ The following snippet provides an example of the content of the **header** file
         "utc": "2015-08-27T10:10:00Z"
     },
     "lastModifiedOn": null,
-    "remark": "This is an example ECSS-E-TM-10-25 exchange file created by the COMET",
+    "remark": "This is an example ECSS-E-TM-10-25 exchange file created by the CDP4-COMET",
     "extensions": null
 }
 ```

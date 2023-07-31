@@ -1,5 +1,3 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Introduction
 
 The **CDP4ServicesDal** library is a C# library that provides an implementation of [[ECSS-E-TM-10-25A Annex C.2|Annex-C#json-rest-api]], the JSON REST API. The purpose of the **CDP4ServicesDal** is to communicate with the [COMET&reg; Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition). The JSON REST API is based on HTTP and makes use of GET and POST requests. 

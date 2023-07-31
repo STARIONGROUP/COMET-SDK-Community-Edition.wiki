@@ -1,5 +1,3 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Overview
 
 ECSS-E-TM-10-25A, under the ECSS-E-10 System Engineering in the engineering branch of ECSS series of documents, defines the recommendations for model based data exchange for the early phases of engineering design.

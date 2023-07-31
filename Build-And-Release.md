@@ -1,18 +1,16 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Development Environment
 
-The COMET&reg; SDK libraries are developed using Visual Studio 2019.
+The CDP4-COMET SDK libraries are developed using Visual Studio 2022.
 
 The following tools are used by the RHEA development team:
 
-  - Visual Studio 2019 Professional (Community Edtion will work as well)
-  - Resharper Ultimate 2019.3 or later
+  - Visual Studio 2022 Professional (Community Edtion will work as well)
+  - Resharper Ultimate 2023.1 or later
   - Git Extensions
 
 ## Build
 
-The COMET&reg; SDK solution contains two *build* configurations:
+The CDP4-COMET SDK solution contains two *build* configurations:
 
   - debug: used while developing new features
   - release: used to create a build for release

@@ -1,8 +1,6 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## IComparer
 
-The COMET-SDK provides a set of Comparers that can be used to compare [[POCO]] objects. The Comparers implement the [IComparer](https://msdn.microsoft.com/en-us/library/8ehhxeaf(v=vs.110).aspx) interface. These comparers are primarily used to determine the sort order in GUI applications such as the [COMET-IME](https://github.com/RHEAGROUP/COMET-IME-Community-Edition). The following comparers are available:
+The CDP4-COMET-SDK provides a set of Comparers that can be used to compare [[POCO]] objects. The Comparers implement the [IComparer](https://msdn.microsoft.com/en-us/library/8ehhxeaf(v=vs.110).aspx) interface. These comparers are primarily used to determine the sort order in GUI applications such as the [CDP4-COMET-IME](https://github.com/RHEAGROUP/COMET-IME-Community-Edition). The following comparers are available:
 
 | Name | Thing | Comparison |
 | ---- | ----- | ---------- |
@@ -21,7 +19,7 @@ The COMET-SDK provides a set of Comparers that can be used to compare [[POCO]] o
 
 ## IEqualityComparer
 
-The COMET-SDK provides a set of Equialitu comparers to ascert equality between to objects. The Comparers implement the [IEqualityComparer](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.iequalitycomparer-1) interface. The following comparers are available:
+The CDP4-COMET-SDK provides a set of Equialitu comparers to ascert equality between to objects. The Comparers implement the [IEqualityComparer](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.iequalitycomparer-1) interface. The following comparers are available:
 
 | Name | Thing | Comparison |
 | DtoThingIidComparer | [Thing](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Dto/Thing.cs) | Asserts equality between [[DTO]] `Thing`s based on their unique identifiers. |

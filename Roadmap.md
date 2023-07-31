@@ -1,2 +1,2 @@
 
-> Currently no major items have been identified for the COMET-SDK roadmap. A number of [[issues|https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16]] are on the backlog that will be implemented as part of the normal development cycle.
+> Currently no major items have been identified for the CDP4-COMET-SDK roadmap. A number of [[issues|https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16]] are on the backlog that will be implemented as part of the normal development cycle.

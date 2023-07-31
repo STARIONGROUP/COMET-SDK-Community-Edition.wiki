@@ -1,4 +1,4 @@
-## COMET-SDK
+## CDP4-COMET-SDK
 1. [[Home]]
 1. [[Documentation]] Overview
 1. [[Development Environment|Development Environment]]
@@ -6,7 +6,7 @@
 1. [[Quick Start]]
 1. [[Roadmap]]
 
-## COMET Data Model
+## CDP4-COMET Data Model
 1. [[The Data Model|COMET-Data-Model]]
    - [[Introduction|COMET-Data-Model#Introduction]]
    - [[Containment|COMET-Data-Model#Containment]]
@@ -46,6 +46,10 @@
 1. [[Overview|CDP4JsonSerializer Overview]]
 1. [[DTO Serialization]]
 2. [[DTO Deserialization]]
+
+## CDP4MessagePackSerializer
+
+1. [[Overview|CDP4MessagePackSerializer-Overview]]
 
 ## CDP4Dal-CE
 

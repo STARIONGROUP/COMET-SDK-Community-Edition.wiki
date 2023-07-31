@@ -1,5 +1,3 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Overview
 
 The CDP4JsonSerializer supports the deserialization of a C# object and is performance optimized for [[DTO]] objects and the [[Classless-DTO]]. The following snippet demonstrates how to deserialize a JSON `Stream` to an `IEnumerable<Thing>`.
@@ -11,7 +9,7 @@ var serializer = new Cdp4JsonSerializer(this.metadataprovider, new Version(1, 1,
 var dtos = serializer.Deserialize(stream);
 ```
 
-## COMET&reg; Optimized Deserialization 
+## CDP4-COMET Optimized Deserialization 
 
 The [Json.NET](https://www.newtonsoft.com/json) library provides means to customize and control how objects are deserialized. The [JsonSerializer](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonSerializer.htm) is used for deserialization, using the [JsonConverter](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonConverter.htm) for optimized [[DTO]] and [[Classless-DTO]] deserialization.
 

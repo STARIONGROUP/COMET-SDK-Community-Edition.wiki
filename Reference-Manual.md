@@ -1,5 +1,3 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Overview
 
 The reference manual of the [[COMET Data Model]] is published online at [sdk-reference](https://sdk-reference.cdp4.org/). It contains a definitions for the following items:

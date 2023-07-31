@@ -1,10 +1,8 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Overview
 
 The [IDal](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/DAL/IDal.cs) interface and [Dal](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/DAL/Dal.cs) class define the abstract **Data Access Layer** that is used to connect to a an [[Annex-C]] data-source. An IDal is used to perform CRUD (Create, Read, Update and Delete) operations on a data-source.
 
-> COMET-SDK users should not need to interact with the [Dal] implementations directly. the [[Session]] class provides a layer of abstraction for the `IDal` interface that exposes the methods that can be used to **Create**, **Read**, **Update** and **Delete** objects from an [[Annex C]] data-source.
+> CDP4-COMET-SDK users should not need to interact with the [Dal] implementations directly. the [[Session]] class provides a layer of abstraction for the `IDal` interface that exposes the methods that can be used to **Create**, **Read**, **Update** and **Delete** objects from an [[Annex C]] data-source.
 
 The `IDal` interface defines the following methods:
 

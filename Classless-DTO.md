@@ -1,5 +1,3 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Introduction
 
 The [Classless DTO](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/ClasslessDto/ClasslessDTO.cs) is used to represent partial [[COMET Data Model]] [[DTO]] objects. It is a `Dictionary<string, object>`, where the key represents the name of a property of a [[DTO]] and the value is the value of that named property.

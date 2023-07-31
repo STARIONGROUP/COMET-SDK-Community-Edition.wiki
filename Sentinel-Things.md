@@ -1,5 +1,3 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## SentinelThingProvider
 
 The [[Assembler]] is responsible for converting [[DTO]] instances that are returned by an [[Annex C]] data-ource into [[POCO]] instances. These [[POCO]] isntances are added to the [[Cache]], all the value properties are set and the reference properties are resolved. The reference properties are pointers to other [[POCO]] instances that should also reside in the [[Cache]]. The [[Assembler]] invokes the `ValidatePoco` on each [[POCO]] once it has been resolved. Unresolved reference properties will return `null` when the getter is called, in this case the [SentinelThingProvider](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenSentinel/SentinelThingProvider.cs) is used to provide sentinel instances of `Thing`s.

@@ -1,12 +1,10 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
+## Visual Studio 2022
 
-## Visual Studio 2019
-
-The COMET-SDK is developed using Visual Studio 2019.
+The CDP4-COMET-SDK is developed using Visual Studio 2022.
 
 ## Nuget
 
-Nuget is used to manage the COMET-SDK dependencies. These dependencies are available on [[nuget.org|https://www.nuget.org]].
+Nuget is used to manage the CDP4-COMET-SDK dependencies. These dependencies are available on [[nuget.org|https://www.nuget.org]].
 
 ## .NET Framework
 

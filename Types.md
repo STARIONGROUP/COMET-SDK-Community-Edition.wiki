@@ -1,5 +1,3 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Introduction
 
 Several properties of classes of the [[COMET Data Model]] have properties that do not explicitly exist as a `Type` in C#. These specific Types have been added to the COMET-SDK for convenience.

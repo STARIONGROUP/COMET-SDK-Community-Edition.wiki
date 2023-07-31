@@ -1,8 +1,6 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Introduction
 
-The **CDP Message Bus** is an implementation of the [Event Aggregator](https://martinfowler.com/eaaDev/EventAggregator.html) pattern. The COMET-SDK is used to develop GUI applications that should be loosely coupled. Multiple event sources and sinks need to be able to send and receive events, without being aware of eachother.
+The **CDP Message Bus** is an implementation of the [Event Aggregator](https://martinfowler.com/eaaDev/EventAggregator.html) pattern. The CDP4-COMET-SDK is used to develop GUI applications that should be loosely coupled. Multiple event sources and sinks need to be able to send and receive events, without being aware of eachother.
 
  An Event Aggregator can also generalize the event, converting events that are specific to a source object into a more generic event. That way the observers of the aggregators don't need to register for as many individual event types. This simplifies the registration process for observers, at the cost of being notified of events that may not have any material effect on the observer.
 

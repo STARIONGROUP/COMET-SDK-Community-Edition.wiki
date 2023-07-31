@@ -1,17 +1,13 @@
-> COMET is the new name for what was previously called the CDP4. We are transitioning the applications and software libraries. The code and documentation will still refer to CDP4 in a number of places while we are updating.
-
 ## Target Frameworks
 
-The COMET-SDK provides support for the following target frameworks:
-* net45
-* net451
-* net452
-* net46
-* net461
+The CDP4-COMET-SDK provides support for the following target frameworks:
 * net462
 * net47
-* netstandard1.6
+* net471
+* net472
+* net48
 * netstandard2.0
+* netstandard2.1
 
 ## Query* methods
 
