@@ -144,3 +144,5 @@ To implement this feature, 3 new QueryParameters have been added :
 This feature is only enable when a Get request is done against an Iteration. Here is an example of a valid url for the CherryPick feature : 
 
 `http[s]://cdp4services-public.cdp4.org/EngineeringModel/9ec982e4-ef72-4953-aa85-b158a95d8d56/iteration/e163c5ad-f32b-4387-b805-f4b34600bc2c?classkind=[PARAMETER;ELEMENTDEFINITION]&category=[3QV4ayC1TkObkCdSSmdvow;GZsFz1wjvkiHo5qJQsjj4A]&cherryPick=true`
+
+Remarks : The Response will contains all Things that match the ClassKind and Category filter with all container of those Things
