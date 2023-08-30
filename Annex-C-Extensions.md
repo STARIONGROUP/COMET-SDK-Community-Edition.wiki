@@ -131,3 +131,16 @@ In order to support integration tests defined in the [[ECSS-E-TM-10-25 Annex C -
 ## JSON Exchange File Format
 
 > The CDP4-COMET does not provide any JSON Exchange File Format extensions at this time.
+
+## CherryPick 
+A Cherry Picking feature has been implemented. This feature enable to query a subset of an Iteration, based on some ClassKind and Category filters.
+
+To implement this feature, 3 new QueryParameters have been added :
+
+* cherryPick : A boolean (false/true) that is used to enable the feature
+* classkind : A collection of ClassKind names, in UpperCase, that is requested to retrieve
+* category: A collection of Category [ShortGuid (A UUID that have been shorten)](https://richardkundl.github.io/shortguid/) that Thing have to be Categorized by.
+
+This feature is only enable when a Get request is done against an Iteration. Here is an example of a valid url for the CherryPick feature : 
+
+`http[s]://cdp4services-public.cdp4.org/EngineeringModel/9ec982e4-ef72-4953-aa85-b158a95d8d56/iteration/e163c5ad-f32b-4387-b805-f4b34600bc2c?classkind=[PARAMETER;ELEMENTDEFINITION]&category=[3QV4ayC1TkObkCdSSmdvow;GZsFz1wjvkiHo5qJQsjj4A]&cherryPick=true`
