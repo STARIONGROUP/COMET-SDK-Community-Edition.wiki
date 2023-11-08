@@ -24,9 +24,22 @@ The following PersonAccessRightKind enumeration literals exist:
 | READ | read-only access |
 | MODIFY | modify access |
 | READ IF PARTICIPANT | read-only access to information contained in EngineeringModelSetups where the authenticated Person is a Participant |
-| MODIFY IF PARTICIPANT | modify access to information contained in EngineeringModelSetups where the authenticated Person is a Participant |
-|  MODIFY OWN PERSON | modify access to the Person data of the actual authenticated person (i.e. user) |
+| MODIFY IF PARTICIPANT | modify access to information contained in EngineeringModelSetups where the authenticated Person is a Participant (see *1] below for an exception about this) |
+| MODIFY OWN PERSON | modify access to the Person data of the actual authenticated person (i.e. user) |
 
+*1] => Exception to this rule is when MODIFY IF PARTICIPANT is set for the EngineeringModelSetup itself. From version SDK 24.2.0 on, in that case an authenticated user can also create a new EngineeringModelSetup, even when the authenticated user is not a Participant of any EngineeringModelSetup.
+This can be checked using a specific method in the CDP4Dal.PermissionService: CanCreateOverride() as an **extra** step besides a normal CanWrite() check.
+
+```C#
+    ...
+      this.PermissionService.CanWrite(ClassKind.EngineeringModelSetup, this.SiteDirectoryObject)
+      ||    
+      this.PermissionService.CanCreateOverride(ClassKind.EngineeringModelSetup, ClassKind.SiteDirectory);
+    ...
+```
+
+
+#### Default access
 Each class in the [[COMET-Data-Model]] has so called _default access rights_ defined for the PersonPermission. In the COMET-SDK this translates to a constant that is defined for that class.
 
 ```C#
