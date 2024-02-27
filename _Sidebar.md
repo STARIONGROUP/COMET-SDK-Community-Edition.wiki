@@ -76,6 +76,10 @@
 1. [[Overview|CDP4WspDal Overview]]
 1. [[Examples|CDP4WspDal Examples]]
 
+## CDP4ServicesMessaging
+
+1. [[Overview|CDP4ServicesMessaging]]
+
 ## Build and Release
 1. [[Build and Release|Build-And-Release]]
 

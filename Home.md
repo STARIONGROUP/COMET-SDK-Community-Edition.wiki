@@ -14,6 +14,7 @@ The CDP4-COMET-SDK provides the following components:
   * CDP4JsonFileDal
   * CDP4ServicesDal
   * CDP4WspDal
+  * CDP4ServicesMessaging
 
 ### ECSS-E-TM-10-25A
 
@@ -49,6 +50,7 @@ CDP4Dal | [![NuGet Badge](https://buildstats.info/nuget/CDP4Dal-CE)](https://bui
 CDP4JsonFileDal | [![NuGet Badge](https://buildstats.info/nuget/CDP4JsonFileDal-CE)](https://buildstats.info/nuget/CDP4JsonFileDal-CE)
 CDP4ServicesDal | [![NuGet Badge](https://buildstats.info/nuget/CDP4ServicesDal-CE)](https://buildstats.info/nuget/CDP4ServicesDal-CE)
 CDP4WspDal | [![NuGet Badge](https://buildstats.info/nuget/CDP4WspDal-CE)](https://buildstats.info/nuget/COMETWspDal-CE)
+CDP4ServicesMessaging | [![NuGet Badge](https://buildstats.info/nuget/CDP4ServicesMessaging-CE)](https://buildstats.info/nuget/CDP4ServicesMessaging-CE)
 
 ## Build status
 
