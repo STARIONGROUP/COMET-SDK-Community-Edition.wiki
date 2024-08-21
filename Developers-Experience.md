@@ -11,16 +11,14 @@ The solution contains a .DotSettings file that contains the core developer team'
 
 In order to get started with CDP4-COMET-SDK development, [download VS2019](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16) and open the .sln file to load all the projects.
 
-## Continous Integration
+## Build status
 
-AppVeyor is used to build and test the C# CDP4-COMET-SDK
+GitHub actions are used to build and test the libraries
 
 Branch | Build Status
 ------- | :------------
-Master |  [![Build status](https://ci.appveyor.com/api/projects/status/393r6isv68rlpr51/branch/master?svg=true)](https://ci.appveyor.com/project/rheagroup/cdp4-sdk-community-edition/branch/master)
-Development |  [![Build status](https://ci.appveyor.com/api/projects/status/393r6isv68rlpr51/branch/development?svg=true)](https://ci.appveyor.com/project/rheagroup/cdp4-sdk-community-edition/branch/development)
-
-[![Build history](https://buildstats.info/appveyor/chart/rheagroup/cdp4-sdk-community-edition)](https://ci.appveyor.com/project/rheagroup/cdp4-sdk-community-edition/history)
+Master | ![Build Status](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/actions/workflows/CodeQuality.yml/badge.svg?branch=master)
+Development | ![Build Status](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/actions/workflows/CodeQuality.yml/badge.svg?branch=development)
 
 ## SonarQube Status:
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=STARIONGROUP_CDP4-SDK-Community-Edition&metric=alert_status)](https://sonarcloud.io/dashboard?id=STARIONGROUP_CDP4-SDK-Community-Edition)
