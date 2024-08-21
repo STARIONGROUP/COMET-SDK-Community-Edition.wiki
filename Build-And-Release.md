@@ -2,7 +2,7 @@
 
 The CDP4-COMET SDK libraries are developed using Visual Studio 2022.
 
-The following tools are used by the RHEA development team:
+The following tools are used by the Starion development team:
 
   - Visual Studio 2022 Professional (Community Edtion will work as well)
   - Resharper Ultimate 2023.1 or later
@@ -20,7 +20,7 @@ The CDP4-COMET SDK solution contains two *build* configurations:
 When new code is pushed to the GitHub repository, an azure pipeline builds the solution and pushes pre-release nugets to a pre-release nuget feed.
 
 ```
-https://pkgs.dev.azure.com/RHEAGROUP/CDP-SDK/_packaging/cdp4-sdk-pre-release/nuget/v3/index.json
+https://pkgs.dev.azure.com/STARIONGROUP/CDP-SDK/_packaging/cdp4-sdk-pre-release/nuget/v3/index.json
 ```
 
 A manual build can be created as well, follow the steps to create pre-release nugets that are not optimized using the **Debug** configuration or a release nugets using the **Release** configuration:

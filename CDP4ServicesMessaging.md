@@ -16,11 +16,11 @@ For any exchange type, the message receival acknowledgement is set to automatic 
 
 ### Issues
 
-[Open Issues](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/issues?q=is%3Aissue+is%3Aopen+label%3Aservices-messaging)
+[Open Issues](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/issues?q=is%3Aissue+is%3Aopen+label%3Aservices-messaging)
 
 ## Purpose
 
-Beyond exchanging messages in a network between services, the CDP4ServicesMessaging, provides a ```ThingMessageProducer``` and a ```ThingMessageConsumer```. These two distinct services are designed to specifically send and receive [ThingsChangedMessage](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/2d0f45006c650a86e13963c4c4f45294dcf47e03/CDP4ServicesMessaging/Messages/ThingsChangedMessage.cs)s which carries a collections of things that have been either deleted, created or updated.
+Beyond exchanging messages in a network between services, the CDP4ServicesMessaging, provides a ```ThingMessageProducer``` and a ```ThingMessageConsumer```. These two distinct services are designed to specifically send and receive [ThingsChangedMessage](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/2d0f45006c650a86e13963c4c4f45294dcf47e03/CDP4ServicesMessaging/Messages/ThingsChangedMessage.cs)s which carries a collections of things that have been either deleted, created or updated.
 
 The ```ThingMessageProducer``` and a ```ThingMessageConsumer``` depends on an implementation of the ```ICdp4MessageSerializer``` w.
 

@@ -1,22 +1,22 @@
 ## Introduction
 
-A **Plain Old CLR Object** or POCO is an object that is a constituent of a de-referenced object graph. POCO's are used in  end-user applications such as the [CDP4-COMET-IME](https://github.com/RHEAGROUP/COMET-IME-Community-Edition) where the full object graph is used to represent information to the end-user and to implement business logic of end-user applications. Each class defined in the [[COMET Data Model]] is implemented, by means of code-generation and hand-coding, as a POCO and a [[DTO]]. All POCO's are code-generated as `partial` classes in the `AutoGenPoco` solution folder. Hand-coded logic is coded in class files with the same namespace and name in the `Poco` solution folder.
+A **Plain Old CLR Object** or POCO is an object that is a constituent of a de-referenced object graph. POCO's are used in  end-user applications such as the [CDP4-COMET-IME](https://github.com/STARIONGROUP/COMET-IME-Community-Edition) where the full object graph is used to represent information to the end-user and to implement business logic of end-user applications. Each class defined in the [[COMET Data Model]] is implemented, by means of code-generation and hand-coding, as a POCO and a [[DTO]]. All POCO's are code-generated as `partial` classes in the `AutoGenPoco` solution folder. Hand-coded logic is coded in class files with the same namespace and name in the `Poco` solution folder.
 
 In the CDP4-COMET-SDK [[DTO]] instances are converted to [[POCO]] instances where properties of the [[DTO]]s that represent relationships, implemented as unique identifiers, are transformed into actual pointers to other [[POCO]] instances that match those unique identifiers. [[POCO]] instances are stored in the [[Cache]] for _easy access_, and to compute updates to these objects by means of comparing the cached object and a temporary [[POCO]] that is updated by means of GUI interaction. 
 
 ## Thing
 
-In the [[CDP4-COMET Data Model]] there is one abstract super class from which all classes in the domain model derive. This is the [Thing](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/Thing.cs) class. A `Thing` POCO has a property called `ClassKind`, which is an assertion of the `ClassKind` of this Thing, denoting its actual class. The [ClassKind](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ClassKind.cs) enumeration is part of the [[COMET Data Model]] and is used include type information for serialization as well as for the specification of Permissions.
+In the [[CDP4-COMET Data Model]] there is one abstract super class from which all classes in the domain model derive. This is the [Thing](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/Thing.cs) class. A `Thing` POCO has a property called `ClassKind`, which is an assertion of the `ClassKind` of this Thing, denoting its actual class. The [ClassKind](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/ClassKind.cs) enumeration is part of the [[COMET Data Model]] and is used include type information for serialization as well as for the specification of Permissions.
 
-The [[COMET Data Model]] contains more concepts to facilitate Concurrent Design than are prescribed by [[ECSS E TM 10 25A Annex A]]. These extensions also derive from the `Thing` class and are processed by the [CDP4-COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition). The CDP4-COMET extensions to [[ECSS E TM 10 25A Annex A]] are decorated with the [[CDPVersion|Meta-Data#cdp-version]] C# Attribute.
+The [[COMET Data Model]] contains more concepts to facilitate Concurrent Design than are prescribed by [[ECSS E TM 10 25A Annex A]]. These extensions also derive from the `Thing` class and are processed by the [CDP4-COMET Web Services](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition). The CDP4-COMET extensions to [[ECSS E TM 10 25A Annex A]] are decorated with the [[CDPVersion|Meta-Data#cdp-version]] C# Attribute.
 
 Each `Thing` has a reference to the [[Cache]] that contains that `Thing` and to the `URI` of the data-source that it originated from.
 
 ## Containment
 
-[[ECSS-E-TM-10-25A-Annex-A]] specifies an abstract super class called [TopContainer](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/TopContainer.cs). The following definition applies to the `TopContainer` class:
+[[ECSS-E-TM-10-25A-Annex-A]] specifies an abstract super class called [TopContainer](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenPoco/TopContainer.cs). The following definition applies to the `TopContainer` class:
 
-> Representation of a top container. A concrete subclass of [TopContainer](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenDto/TopContainer.cs) must be instantiated as a singleton in a dataset. This singleton instance is the top containing object of all objects in the composite tree of objects in the dataset, and therefore also the natural first entry point for navigating to all data contained in the dataset through composite structure.
+> Representation of a top container. A concrete subclass of [TopContainer](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenDto/TopContainer.cs) must be instantiated as a singleton in a dataset. This singleton instance is the top containing object of all objects in the composite tree of objects in the dataset, and therefore also the natural first entry point for navigating to all data contained in the dataset through composite structure.
 
 The containment tree is expressed in the [[COMET Data Model]] by means of [composite aggregation](https://en.wikipedia.org/wiki/Class_diagram#Aggregation). Classes that are contained by another class in the [[COMET Data Model]] are decorated by the [[Container|meta-data#ContainerAttribute]] C# attribute. The [[Container|meta-data#ContainerAttribute]] attribute has 2 properties:
   - the `ClassType` that specifies the `Type` of the container,
@@ -47,7 +47,7 @@ public const ParticipantAccessRightKind DefaultParticipantAccess = ParticipantAc
 
 ## Data Model Properties
 
-Properties defined by the [[COMET Data Model]] are all decorated in the POCO's with the [[UmlInformation|https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/wiki/Meta-Data#umlinformationattribute]] C# annotation providing meta-data regarding that property. 
+Properties defined by the [[COMET Data Model]] are all decorated in the POCO's with the [[UmlInformation|https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/wiki/Meta-Data#umlinformationattribute]] C# annotation providing meta-data regarding that property. 
 
 ### Derived properties
 

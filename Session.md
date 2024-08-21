@@ -1,16 +1,16 @@
 ## Introduction
 
-The [Session](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/Session.cs) class is the core class of the COMET-SDK for API developers that wish to develop C# applications that need to interface with ECSS-E-TM-10-25A [[Annex C]]. It provides a layer of abstraction for the `IDal` interface that exposes the methods that can be used to **Create**, **Read**, **Update** and **Delete** objects from an [[Annex C]] data-source. 
+The [Session](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/Session.cs) class is the core class of the COMET-SDK for API developers that wish to develop C# applications that need to interface with ECSS-E-TM-10-25A [[Annex C]]. It provides a layer of abstraction for the `IDal` interface that exposes the methods that can be used to **Create**, **Read**, **Update** and **Delete** objects from an [[Annex C]] data-source. 
 
 > The `ISession` interface works with [[POCO]] instances, the `IDal` interface works with [[DTO]] instances.
 
 ## Credentials
 
-The [Credentials](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/DAL/Credentials.cs) class is used to capture information required to connect to a data-source. It carries the username, password and URI of the data-source. The `Credentials` are used to instantiate a `Sesssion` object and cannot be changed while the `Session` is active.
+The [Credentials](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/DAL/Credentials.cs) class is used to capture information required to connect to a data-source. It carries the username, password and URI of the data-source. The `Credentials` are used to instantiate a `Sesssion` object and cannot be changed while the `Session` is active.
 
 ## ISession interface
 
-The `Session` class implements the [ISession](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/ISession.cs) interface that exposes the following core methods:
+The `Session` class implements the [ISession](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/ISession.cs) interface that exposes the following core methods:
 
 | method  | description | async |
 | ------- | ----------- | ----- |
@@ -29,7 +29,7 @@ The `ISession` interface exposes more convenience methods that are explained in 
 The `Session` class constructor expects 2 arguments, an instance of `IDal` and an instance of `Credential`. The `IDal` interface represents a [[Data Access Layer|Dal]] implementation used to perform operations on a ECSS-E-TM-10-25 Annex C data-source.
 
 ```C#
-var uri = new Uri("https://cdp4services-public.rheagroup.com");
+var uri = new Uri("https://cdp4services-public.cdp4.org");
 var credentials = new Credentials("some-user-name", "some-password", uri);
 var dal = new CdpServicesDal();
 

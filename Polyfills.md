@@ -11,9 +11,9 @@ The CDP4-COMET-SDK provides support for the following target frameworks:
 
 ## Query* methods
 
-The `Type` class does not expose the same API in the different target frameworks. A [polyfill class](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Polyfills/TypePolyfills.cs) is made available to provide exentions methods on the `Type` class to harmonize the implementation for all the target frameworks of the COMET-SDK.
+The `Type` class does not expose the same API in the different target frameworks. A [polyfill class](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Polyfills/TypePolyfills.cs) is made available to provide exentions methods on the `Type` class to harmonize the implementation for all the target frameworks of the COMET-SDK.
 
-Methods and properties that are not available using the same .NET libraries or namespaces for all the target frameworks are prefixed with the word `Query`. These methods are implemented in the same [file](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Polyfills/TypePolyfills.cs). Compiler directives are used to differentiate between the implementations that are valid for the different target frameworks specified above.
+Methods and properties that are not available using the same .NET libraries or namespaces for all the target frameworks are prefixed with the word `Query`. These methods are implemented in the same [file](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Polyfills/TypePolyfills.cs). Compiler directives are used to differentiate between the implementations that are valid for the different target frameworks specified above.
 
 An example:
 

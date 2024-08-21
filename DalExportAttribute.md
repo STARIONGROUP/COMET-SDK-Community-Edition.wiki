@@ -8,7 +8,7 @@ The DalExportAttribute has 4 properties:
   - CDPVersion: The version of the [[COMET Data Model]] that is supported by the data-source that this Dal is used to connect to
   - DalType: the type of Dal, this can either be `Web` or `File`
 
-The [COMETServicesDal](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4ServicesDal/CdpServicesDal.cs) implementation is decorated as follows:
+The [COMETServicesDal](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4ServicesDal/CdpServicesDal.cs) implementation is decorated as follows:
 
 ```C#
 [DalExport("CDP4 Services", "A CDP4 Services Data Access Layer", "1.1.0", DalType.Web)]
@@ -23,7 +23,7 @@ As can be seen, this Dal can only be used with data-sources that support `versio
 
 ## AvailableDals
 
-The [AvailableDals](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/AvailableDals.cs) class is used to provide a convenient way to get access to all the Dal implementations that have been dynamically loaded. The [CDP4-COMET-IME](https://github.com/RHEAGROUP/COMET-IME-Community-Edition) makes use of this mechanism to let the user select the plugin to use to connect to a web-based or file-based data-source.
+The [AvailableDals](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/AvailableDals.cs) class is used to provide a convenient way to get access to all the Dal implementations that have been dynamically loaded. The [CDP4-COMET-IME](https://github.com/STARIONGROUP/COMET-IME-Community-Edition) makes use of this mechanism to let the user select the plugin to use to connect to a web-based or file-based data-source.
 
 ```C#
 var availableDals = ServiceLocator.Current.GetInstance<AvailableDals>();

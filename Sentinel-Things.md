@@ -1,6 +1,6 @@
 ## SentinelThingProvider
 
-The [[Assembler]] is responsible for converting [[DTO]] instances that are returned by an [[Annex C]] data-ource into [[POCO]] instances. These [[POCO]] isntances are added to the [[Cache]], all the value properties are set and the reference properties are resolved. The reference properties are pointers to other [[POCO]] instances that should also reside in the [[Cache]]. The [[Assembler]] invokes the `ValidatePoco` on each [[POCO]] once it has been resolved. Unresolved reference properties will return `null` when the getter is called, in this case the [SentinelThingProvider](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenSentinel/SentinelThingProvider.cs) is used to provide sentinel instances of `Thing`s.
+The [[Assembler]] is responsible for converting [[DTO]] instances that are returned by an [[Annex C]] data-ource into [[POCO]] instances. These [[POCO]] isntances are added to the [[Cache]], all the value properties are set and the reference properties are resolved. The reference properties are pointers to other [[POCO]] instances that should also reside in the [[Cache]]. The [[Assembler]] invokes the `ValidatePoco` on each [[POCO]] once it has been resolved. Unresolved reference properties will return `null` when the getter is called, in this case the [SentinelThingProvider](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/AutoGenSentinel/SentinelThingProvider.cs) is used to provide sentinel instances of `Thing`s.
 
 ## Sentinel Thing
 

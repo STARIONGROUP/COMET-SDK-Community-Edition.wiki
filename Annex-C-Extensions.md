@@ -11,15 +11,15 @@ CDP4-COMET is compliant to ECSS-E-TM-10-25 [[Annex A|ECSS-E-TM-10-25A-Annex-A]],
   - MessagePack Respnse - C2
   - JSON Exchange File Format - C3
 
-These extensions have been implemented on the [[CDP4-COMET Web Services|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition]] and the [[CDP4ServicesDal-Overview]].
+These extensions have been implemented on the [[CDP4-COMET Web Services|https://github.com/STARIONGROUP/CDP4-WebServices-Community-Edition]] and the [[CDP4ServicesDal-Overview]].
 
 ## JSON REST API
 
 ### HTTP Headers
 
-The [CDP4-COMET Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) are able to include or exclude the [[CDP4 Data Model]] classes in the response of a GET or POST request. HTTTP headers are used to communicate to the [CDP4-COMET Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) that the client supports CDP4-COMET concepts and what [[version|Meta-Data#cdp-version]] is supported. The `Accept-CDP` HTTP header is used to let the [CDP4-COMET Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) know that CDP4-COMET extensions are accepted by the client that is making the GET or POST requests.
+The [CDP4-COMET Web Services](https://github.com/STARIONGROUP/CDP4-WebServices-Community-Edition) are able to include or exclude the [[CDP4 Data Model]] classes in the response of a GET or POST request. HTTTP headers are used to communicate to the [CDP4-COMET Web Services](https://github.com/STARIONGROUP/CDP4-WebServices-Community-Edition) that the client supports CDP4-COMET concepts and what [[version|Meta-Data#cdp-version]] is supported. The `Accept-CDP` HTTP header is used to let the [CDP4-COMET Web Services](https://github.com/STARIONGROUP/CDP4-WebServices-Community-Edition) know that CDP4-COMET extensions are accepted by the client that is making the GET or POST requests.
 
-A response from the [CDP4-COMET Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) will always contain the following HTTP Headers:
+A response from the [CDP4-COMET Web Services](https://github.com/STARIONGROUP/CDP4-WebServices-Community-Edition) will always contain the following HTTP Headers:
 
   - CDP4-Server: The header that is used to communicate the version of the server that is being used
   - CDP4-Common: The header that specifies the version of the CDP4Common library that is being used
@@ -118,15 +118,15 @@ Here after is defined in more details the copy operation.
 
 ### Restore and Reseed
 
-In order to support integration tests defined in the [[ECSS-E-TM-10-25 Annex C - Integration test suite|https://github.com/RHEAGROUP/ecss-10-25-annexc-integration-tests]] 2 routes have been added to Annex C.2 with the following purpose:
+In order to support integration tests defined in the [[ECSS-E-TM-10-25 Annex C - Integration test suite|https://github.com/STARIONGROUP/ecss-10-25-annexc-integration-tests]] 2 routes have been added to Annex C.2 with the following purpose:
 
   - An "upload an Annex C.3 compliant seed file" service. The seed file forms the basis for the tests and is the known state of the data set on which the tests have been based. By uploading such a seed file the complete data set is reset to the state described in the seed file.
   - A "restore" service that restores the dataset on the service to the last seeded file.
 
 | Method | Request | Notes |
 | ------ | ------- | ---- |
-| POST --form |  http[s]://cdp4services-public.cdp4.org/Data/Exchange | Upload an ECSS-E-TM-10-25A Annex C.3 exchange archive that will seed the datastore. This feature Can be disabled in CDP4-COMET Server [[configuration file|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/wiki/Configuration]]. |
-| POST   | http[s]://cdp4services-public.cdp4.org/Data/Restore | restore/reseed of the datastore (e.g. for rollback or testing) to the previously provided ECSS-E-TM-10-25A Annex C.3 exchange archive. This feature Can be disabled in CDP4-COMET Server [[configuration file|https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition/wiki/Configuration]]. |
+| POST --form |  http[s]://cdp4services-public.cdp4.org/Data/Exchange | Upload an ECSS-E-TM-10-25A Annex C.3 exchange archive that will seed the datastore. This feature Can be disabled in CDP4-COMET Server [[configuration file|https://github.com/STARIONGROUP/CDP4-WebServices-Community-Edition/wiki/Configuration]]. |
+| POST   | http[s]://cdp4services-public.cdp4.org/Data/Restore | restore/reseed of the datastore (e.g. for rollback or testing) to the previously provided ECSS-E-TM-10-25A Annex C.3 exchange archive. This feature Can be disabled in CDP4-COMET Server [[configuration file|https://github.com/STARIONGROUP/CDP4-WebServices-Community-Edition/wiki/Configuration]]. |
 
 ## JSON Exchange File Format
 

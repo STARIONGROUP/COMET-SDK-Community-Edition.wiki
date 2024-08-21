@@ -21,7 +21,7 @@ The [[CDP4-COMET Data Model|COMET Data Model]] XMI is used as source to generate
   - CDP4JsonSerializer [[DTO-Serialization]]
   - CDP4JsonSerializer [[DTO-Deserialization]]
 
-The RHEA Group maintains an internal C# XMI/UML model parser that is used to create an in memory representation of a UML model that can be queried an iterated. [DotLiquid](http://dotliquidmarkup.org/) is used to generate C# class files, SQL schema, etc.
+The Starion Group maintains an internal C# XMI/UML model parser that is used to create an in memory representation of a UML model that can be queried an iterated. [DotLiquid](http://dotliquidmarkup.org/) is used to generate C# class files, SQL schema, etc.
 
 ---
 <p align="center">[[« CDP4-COMET Data Model|COMET Data Model]]&nbsp;&nbsp;—&nbsp;&nbsp;[[Documentation overview|Documentation]]&nbsp;&nbsp;—&nbsp;&nbsp;[[CDP4-COMET Reference Manual »|Reference-Manual]]</p>

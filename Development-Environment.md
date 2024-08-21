@@ -9,5 +9,5 @@ Nuget is used to manage the CDP4-COMET-SDK dependencies. These dependencies are 
 ## .NET Framework
 
 Installs list of supported .NET Framework developer packages from this location [[docs.microsoft.com|https://docs.microsoft.com/en-us/dotnet/framework/install/guide-for-developers]].
-Check the list of target .NET Framework packages on [[https://github.com/RHEAGROUP|https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/wiki/Polyfills]].
+Check the list of target .NET Framework packages on [[https://github.com/STARIONGROUP|https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/wiki/Polyfills]].
 

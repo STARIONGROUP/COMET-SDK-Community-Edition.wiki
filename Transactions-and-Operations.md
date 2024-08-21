@@ -2,7 +2,7 @@
 
 [[Annex C]] specifies the protocol that is to be used to read and write from an ECSS-E-TM-10-25 compliant data-source. The part of the protocol that deals with **write** operations is designed so that only properties of objects that have been updated need to be sent to the data-source. This is applicable to both value properties, and reference properties, including reference properties that represent [[COMET-Data-Model Containment|COMET-Data-Model#containment]] relationships.
 
-The CDP4-COMET-SDK provides an API that makes it straightforward to perform writes to an [[Annex C]] data-source using the [ThingTransaction](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Operations/ThingTransaction.cs), the [OperationContainer](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Operations/OperationContainer.cs) and [Operation](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Operations/Operation.cs) classes. The `ThingTransaction` works with [[POCO]] classes and the [[Cache]]; the `OperationContainer` and `Operation` classes work on the basis of [[DTO]] classes.
+The CDP4-COMET-SDK provides an API that makes it straightforward to perform writes to an [[Annex C]] data-source using the [ThingTransaction](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Operations/ThingTransaction.cs), the [OperationContainer](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Operations/OperationContainer.cs) and [Operation](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Operations/Operation.cs) classes. The `ThingTransaction` works with [[POCO]] classes and the [[Cache]]; the `OperationContainer` and `Operation` classes work on the basis of [[DTO]] classes.
 
 ## ThingTransaction
 
@@ -16,9 +16,9 @@ Multiple `Things` can be added, updated and deleted using a single `ThingTransac
 
 [[Annex C]] specifies that write operations, in case of the JSON REST API by means of an HTTP POST request, are only allowed on 2 different routes: The `SiteDirectory` route and the `Iteration` route. This means that all data that is somehow a part of the `SiteDirectory` [[CDP4-COMET Data Model Containment|COMET-Data-Model#containment]] hierarchy is written to the `SiteDirectory` route. Data that is in the containment hierarchy of an `EngineeringModel` (the other `TopContainer`) is written to one of the `Iteration` routes contained by the `EngineeringModel`.
 
-Even though the `ThingTransaction` is used to perform create, update and deletes on multiple `Things`, these things may not be from a combination of SiteDirectory and an Iteration [[CDP4-COMET Data Model Containment|COMET-Data-Model#containment]] tree. In COMET-SDK terms this is called the [TransactionContext](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Operations/TransactionContext.cs).
+Even though the `ThingTransaction` is used to perform create, update and deletes on multiple `Things`, these things may not be from a combination of SiteDirectory and an Iteration [[CDP4-COMET Data Model Containment|COMET-Data-Model#containment]] tree. In COMET-SDK terms this is called the [TransactionContext](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Operations/TransactionContext.cs).
 
-The [TransactionContextResolver](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Operations/TransactionContextResolver.cs) class is used resolve the `TransactionContext` of a specific `Thing`, the context is used to initialize a `ThingTransaction`.
+The [TransactionContextResolver](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Operations/TransactionContextResolver.cs) class is used resolve the `TransactionContext` of a specific `Thing`, the context is used to initialize a `ThingTransaction`.
 
 > The sample code on this page is constructed around updating an existing Person object.
 
@@ -40,7 +40,7 @@ The following sample code demonstrates how to register the addittion of an `Emai
     // create a new EmailAddress object
     var emailAddress = new EmailAddress();
     emailAddress.VcardType = VcardEmailAddressKind.WORK;
-    emailAddress.Value = "info@rheagroup.com";
+    emailAddress.Value = "info@stariongroup.eu";
 
     // create a clone of the Person object that we want to add the EmailAddres to
     var personClone = person.Clone(false);
@@ -61,7 +61,7 @@ Lets assume that the `Person` object already contains a `TelephoneNumber`, the f
 At the same time we can also update some value properties of the `Person` object. Since the `Person` object is already registered with the `ThingTransaction` we do not need to register it again.
 
 ```C#
-    personClone.Organization = "RHEA";
+    personClone.Organization = "Starion";
 ```
 
 ## OperationContainer and Operation
@@ -75,7 +75,7 @@ To execute the operations on an [[Annex C]] data-source, the `OperationContainer
 > An [[Annex C]] data-source will always return the updated objects as a response to write operation. The advantage of using the Session class is that the [[Cache]] is updated with the returned results coming from the data-source. 
 
 ```C#
-    var uri = new Uri("https://cdp4services-public.rheagroup.com");
+    var uri = new Uri("https://cdp4services-public.cdp4.org");
     var credentrials = new Credentials("some-user-name", "some-password", uri);
     var dal = new CdpServicesDal();
 
@@ -89,7 +89,7 @@ To execute the operations on an [[Annex C]] data-source, the `OperationContainer
 A lower level Dal implementation is of course also possible.
 
 ```C#
-    var uri = new Uri("https://cdp4services-public.rheagroup.com");
+    var uri = new Uri("https://cdp4services-public.cdp4.org");
     var credentrials = new Credentials("some-user-name", "some-password", uri);
     var dal = new CdpServicesDal();
 

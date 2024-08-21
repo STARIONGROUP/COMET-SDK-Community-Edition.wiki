@@ -24,7 +24,7 @@ With the `Listen<T>` message, a listener can subscribe to any messages of type *
 
 ### SessionEvent
 
-The generic `SendMessage` method is used to send [SessionEvent](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/Events/SessionEvent.cs) that are used to notify listeners when a [[Session]] is opened or closed using the [[Dal]]
+The generic `SendMessage` method is used to send [SessionEvent](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/Events/SessionEvent.cs) that are used to notify listeners when a [[Session]] is opened or closed using the [[Dal]]
 
 ```C#
 // subscribe to SessionEvent messages
@@ -34,7 +34,7 @@ CDPMessageBus.Current.Listen<SessionEvent>().Subscribe(x =>
     });
 
 // create a session object
-var uri = new Uri("https://cdp4services-public.rheagroup.com");
+var uri = new Uri("https://cdp4services-public.cdp4.org");
 var credentials = new Credentials("some-user-name", "some-password", uri);
 var dal = new CdpServicesDal();
 var session = new Session(dal, credentials);
@@ -52,7 +52,7 @@ The `SendObjectChangeEvent` is a method specialized in sending [[POCO]] update m
 public void SendObjectChangeEvent(Thing thing, EventKind eventKind)
 ```
 
-The **thing** and **eventkind** are the payload of the [ObjectChangedEvent](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/Events/ObjectChangedEvent.cs) that is being sent when this method is used.
+The **thing** and **eventkind** are the payload of the [ObjectChangedEvent](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/Events/ObjectChangedEvent.cs) that is being sent when this method is used.
 
 ```C#
 var thing = new ElementDefinition();
