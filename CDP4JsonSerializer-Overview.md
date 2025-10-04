@@ -1,8 +1,8 @@
 ## Introduction
 
-The CDP4JsonSerializer library is used to serialize and deserialize the classess that are defined in the [[COMET Data Model]]. It makes use of the popular high-performance JSON framework for .NET [Json.NET](https://www.newtonsoft.com/json) to process JSON. The CDP4JsonSerializer library exposes `ICdp4JsonSerializer` interface and `Cdp4JsonSerializer` class that can be used to serialize or deserialize any object. It the objects are [[DTO]] objects or a [[Classless-DTO]] the CDP4JsonSerializer makes used of optimized serialization and deserialization code that does not rely on reflection but on [[hard coded|Code Generation]] mappings between the properties of the classes and properties of JSON objects.
+The CDP4JsonSerializer library is used to serialize and deserialize the classess that are defined in the [[COMET Data Model]]. It makes use of the popular high-performance [system.text.json](https://www.nuget.org/packages/System.Text.Json) nuget package to process JSON. The CDP4JsonSerializer library exposes `ICdp4JsonSerializer` interface and `Cdp4JsonSerializer` class that can be used to serialize or deserialize any object. It the objects are [[DTO]] objects or a [[Classless-DTO]] the CDP4JsonSerializer makes used of optimized serialization and deserialization code that does not rely on reflection but on [[hard coded|Code Generation]] mappings between the properties of the classes and properties of JSON objects.
 
-The CDP4JsonSerializer is used by the [COMET-IME](https://github.com/STARIONGROUP/COMET-IME-Community-Edition) and the [COMET&reg; Web Services](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition).
+The CDP4JsonSerializer is used by the [CDP4-COMET-IME](https://github.com/STARIONGROUP/COMET-IME-Community-Edition) and the [CDP4-COMET Web Services](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition).
 
 ## IMetaDataProvider and Version
 

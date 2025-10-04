@@ -11,12 +11,12 @@ var dtos = serializer.Deserialize(stream);
 
 ## CDP4-COMET Optimized Deserialization 
 
-The [Json.NET](https://www.newtonsoft.com/json) library provides means to customize and control how objects are deserialized. The [JsonSerializer](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonSerializer.htm) is used for deserialization, using the [JsonConverter](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonConverter.htm) for optimized [[DTO]] and [[Classless-DTO]] deserialization.
+The [system.text.json](https://www.nuget.org/packages/System.Text.Json) library provides means to customize and control how objects are deserialized.
 
 ### ThingSerializer
 
-The [ThingSerializer](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4JsonSerializer/JsonConverter/ThingSerializer.cs) derives from the [JsonConverter](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonConverter.htm). The `ReadJson` method and and `CanConvert` are overriden to deserialize to a [[DTO]]. The static [DtoFactory](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4JsonSerializer/AutoGenDtoDeserializer/DtoFactory.cs) implements the `ToDto` extension method that _converts_ a [JObject](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_Linq_JObject.htm) to a [[DTO]] using the any of the `*MapResolver` static classes.
+The [ThingSerializer](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4JsonSerializer/JsonConverter/ThingSerializer.cs) derives from `JsonConverter<T>`. The `Read` method and and `CanConvert` are overriden to deserialize to a [[DTO]]. The static [DtoFactory](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4JsonSerializer/AutoGenDtoDeserializer/DtoFactory.cs) implements the `ToDto` extension method that _converts_ a `JsonElement` to a [[DTO]] using the any of the `*Resolver` static classes.
 
 ### ClasslessDtoSerializer
 
-The [ClasslessDtoSerializer](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4JsonSerializer/JsonConverter/ClasslessDtoSerializer.cs) derives from the [JsonConverter](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonConverter.htm). The `ReadJson` method and and `CanConvert` are overriden to deserialize to a [[Classless-DTO]].
+The [ClasslessDtoSerializer](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/blob/master/CDP4JsonSerializer/JsonConverter/ClasslessDtoSerializer.cs) derives from `JsonConverter<T>`. The `Read` method and and `CanConvert` are overriden to deserialize to a [[Classless-DTO]].
